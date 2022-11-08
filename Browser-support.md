@@ -62,7 +62,7 @@ When `runtimeCompat` contains browsers not supporting `<script type="module"></s
 <!-- this is NOT what jsenv does -->
 <script
  type="module"
-  src="/dist/main.js"
+ src="/dist/main.js"
 ></script>
 <script
   nomodule
@@ -94,6 +94,3 @@ Jsenv do not handle polyfills.
 
 For example to be compatible with browsers that do not support Promise,
 the Promise polyfill must be added (suggestion: using https://polyfill.io)
-
-[^perf_impact_footnote]: "main.js" and "main.nomodule.js" have comparable speed
-[^size_impact_footnote]: "main.js" and "main.nomodule.js" have comparable sizes. Even more when considering bundling, minification and compression.
