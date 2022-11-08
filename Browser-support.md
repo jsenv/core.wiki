@@ -14,7 +14,7 @@ The table below presents the largest support that can be obtained.
 | Safari on IOS     | 12+        | 6+          |
 | Samsung Internet  | 9.2+       | 1+          |
 
-## Browser support during development
+## During development
 
 Using a browser not matching the browser support during dev means it will likely be unable to run the code.
 
@@ -23,7 +23,7 @@ If you need to reproduce what happens for people using old browsers:
 1. Generate a build first (usually `npm run build`)
 2. Start a server for build files (usually `npm run build:serve`)
 
-## Browser support after build
+## After build
 
 As said before, by default support after build is the same as during dev.
 If you need to support older browsers you must use a parameter called "runtimeCompat".
