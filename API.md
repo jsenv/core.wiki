@@ -35,6 +35,10 @@ By default, dev server injects an orange ribbon at the top right of HTML files. 
 
 ### Advanced parameters 
 
+#### clientAutoreload
+
+Can be used to prevent autoreload when a file changes. It controls both partial reload (hot module replacement) and full reload.
+
 #### clientFiles
 
 `clientFiles` is an object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
