@@ -15,7 +15,7 @@ Each demo contains preconfigured scripts:
 > Executing "npm install" in web demos can take time.
 > It is because in these demos tests are runned in headless browsers that needs to be installed first.
 
-It's possible to skip the prompt when using one of the following commands
+The following commands can be used to skip the prompt
 
 | Command                                     |
 | ------------------------------------------- |
