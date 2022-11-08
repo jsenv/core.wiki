@@ -11,13 +11,13 @@ export const createAJsenvPlugin = () => {
     destroy: () => {},
     resolveUrl: (reference, context) => {},
     redirectUrl: (reference, context) => {},
-    fetchUrlContent: (urlInfo, context) => {},
-    transformUrlContent: (urlInfo, context) => {},
+    fetchUrlContent: async (urlInfo, context) => {},
+    transformUrlContent: async (urlInfo, context) => {},
     transformUrlSearchParams: (reference, context) => {},
     formatUrl: (reference, context) => {},
-    finalizeUrlContent: (urlInfo, context) => {},
-    bundle: (urlInfos, context) => {},
-    optimizeUrlContent: (urlInfo, context) => {},
+    finalizeUrlContent: async (urlInfo, context) => {},
+    bundle: async (urlInfos, context) => {},
+    optimizeUrlContent: async (urlInfo, context) => {},
   }
 }
 ```
@@ -105,7 +105,6 @@ export const createMyPlugin = () => {
 }
 ```
 
-
 ## fetchUrlContent
 
 Retrieve a content + contentType from an url. Among other things, this is used internally to read file from disk.
@@ -123,6 +122,28 @@ export const createMyPlugin = () => {
             content,
             contentType: "text/javascript"
           }
+        }
+     }
+  }
+}
+```
+
+## transformUrlContent
+
+Allow to modify the original content fetched from an url. This could typically be used to transform JSX into js.
+
+```js
+import { readFileSync } from "node:fs"
+
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     transformUrlContent: (urlInfo) => {
+        const originalContent = urlInfo.content
+        const content = originalContent.toUpperCase()
+        return {
+          content,
+          sourcemap: null,
         }
      }
   }
