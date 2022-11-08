@@ -51,11 +51,11 @@ By default, dev server injects an orange ribbon at the top right of HTML files. 
 
 Dev server is compatible with source mappings: it generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
-Value    | Description
-------------------------------------------------------------------------------------------
-`"inline"` | Generate source mappings and inline them in a sourcemap comment base64
-`"file"`   | Generate separate files for source mappings with comment pointing on that file
-`"none"`   | Source mappings are not generated; also disables sourcemap comment injection
+| Value      | Description                                                                    |
+| ---------- | ------------------------------------------------------------------------------ |
+| `"inline"` | Generate source mappings and inline them in a sourcemap comment base64         |
+| `"file"`   | Generate separate files for source mappings with comment pointing on that file |
+| `"none"`   | Source mappings are not generated; also disables sourcemap comment injection   |
 
 The default value is `"inline"`
 
