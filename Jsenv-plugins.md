@@ -218,3 +218,12 @@ Enabling the plugin above would transform code as follows:
 + import "./dist/demo.js"
 ```
 
+## bundle
+
+This hook is called only during build. It is used by jsenv to bundle js module files with rollup and css files with parcel.
+
+## optimizeUrlContent
+
+This hook is called only during build. It is used by jsenv to minify files using terser, parcel, and html-minifier
+
+
