@@ -193,3 +193,28 @@ Enabling the plugin above would transform code as follows:
 - import "./demo.js"
 + import "./demo.js?foo=bar"
 ```
+
+## formatUrl
+
+This hook allow to control the final url that will be in the code.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     formatUrl: (reference) => {
+        if (reference.specifier.includes("demo.js")) {
+          return "dist/demo.js"
+        }
+     }
+  }
+}
+```
+
+Enabling the plugin above would transform code as follows:
+
+```diff
+- import "./demo.js"
++ import "./dist/demo.js"
+```
+
