@@ -28,13 +28,13 @@ The name of the plugin, used for log and debug purposes.
 
 ## appliesDuring
 
-Controls if the plugin applies or is ignored:
+Controls if the plugin applies or is ignored.
 
 | value   | effect                                 |
 | ------- | -------------------------------------- |
-| "\*"    | applied during dev and build           |
-| "dev"   | applied by the dev server (during dev) |
-| "build" | applied during the build               |
+| `"\*"`    | applied during dev and build           |
+| `"dev"`   | applied by the dev server (during dev) |
+| `"build"` | applied during the build               |
 
 ## init
 
@@ -48,6 +48,6 @@ export const createMyPlugin = () => {
 }
 ``` 
 
-Usually the logic to initialize the plugin goes at the beginning of the factory function (createMyPlugin).
+Usually the logic around the plugin goes at the beginning of the factory function (`createMyPlugin` in the code above).
 `init` can be used when the logic needs to access params available in `context` such as `rootDirectoryUrl`.
 
