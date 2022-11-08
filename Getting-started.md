@@ -1,5 +1,3 @@
-# Getting started
-
 The following command can be used to create a jsenv project on a machine.
 
 ```console
