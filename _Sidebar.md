@@ -1,2 +1,3 @@
 - [Getting started](Getting-started)
 - [Browser support](Browser-support)
+- [Assets and workers](Assets-and-workers)
