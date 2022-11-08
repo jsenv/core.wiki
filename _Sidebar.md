@@ -1,3 +1,8 @@
 - [Getting started](Getting-started)
 - [Browser support](Browser-support)
 - [Assets and workers](Assets-and-workers)
+  - [General notes](General-notes)
+  - [HTML](HTML)
+  - [CSS](CSS)
+  - [JS module](Js-module)
+  - [JS classic](Js-classic)
