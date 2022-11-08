@@ -8,6 +8,7 @@ export const createAJsenvPlugin = () => {
     name: "my_plugin",
     appliesDuring: "*",
     init: (context) => {},
+    destroy: () => {},
     resolveUrl: (reference, context) => {},
     redirectUrl: (reference, context) => {},
     fetchUrlContent: (urlInfo, context) => {},
@@ -17,7 +18,6 @@ export const createAJsenvPlugin = () => {
     finalizeUrlContent: (urlInfo, context) => {},
     bundle: (urlInfos, context) => {},
     optimizeUrlContent: (urlInfo, context) => {},
-    destroy: () => {},
   }
 }
 ```
@@ -61,7 +61,7 @@ export const createMyPlugin = () => {
     init: (context) => {
       timeout = setTimeout(() => {
         console.log(context.rootDirectoryUrl)
-      })     
+      }, 1000)     
     },
     destroy: () => {
       clearTimeout(timeout)
