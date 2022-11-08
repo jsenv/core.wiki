@@ -22,7 +22,7 @@ By default, when dev server is requested at the root url (/) it serves an HTML p
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
 
-`explorer` parameter can be used to customize the groups and associate files with each group. The pattern matching is documented in https://github.com/jsenv/jsenv-core/tree/main/packages/url-meta#common-pattern-example.
+`explorer` parameter can be used to customize the groups and associate files with each group. The ability to use `*` and `**` is detailed in https://github.com/jsenv/jsenv-core/tree/main/packages/url-meta#common-pattern-example.
 
 ### Advanced parameters 
 
