@@ -57,6 +57,10 @@ By default, dev server injects an orange ribbon at the top right of HTML files. 
 
 ### Main parameters
 
+#### runtimeCompat
+
+This parameter can also be passed to startDevServer. When this happens dev server uses this information to warn in case dev server uses code that would be supported during dev but not after build
+
 ### Advanced parameters 
 
 # startBuildServer
