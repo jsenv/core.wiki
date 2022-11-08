@@ -49,7 +49,7 @@ By default, dev server injects an orange ribbon at the top right of HTML files. 
 
 #### sourcemaps
 
-Dev server is compatible with source mappings: it generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
+Dev server generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
 | Value      | Description                                                                    |
 | ---------- | ------------------------------------------------------------------------------ |
