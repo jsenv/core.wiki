@@ -78,7 +78,7 @@ Controls how a reference is resolved to an url. Among other things, this is used
 ```js
 export const createMyPlugin = () => {
   return {
-     name: "my_plugin',
+     name: "my_plugin",
      resolveUrl: (reference) => {
         if (reference.specifier === "react") {
           return "file:///Users/dmail/node_modules/react/index.js"
@@ -95,7 +95,7 @@ Allow to redirect a resolved url. Among other things, this is used internally to
 ```js
 export const createMyPlugin = () => {
   return {
-     name: "my_plugin',
+     name: "my_plugin",
      resolveUrl: (reference) => {
         if (!reference.url.endsWith(".js")) {
           return `${reference.url}.js`
@@ -106,6 +106,25 @@ export const createMyPlugin = () => {
 ```
 
 
+## fetchUrlContent
 
+Retrieve a content + contentType from an url. Among other things, this is used internally to read file from disk.
 
+```js
+import { readFileSync } from "node:fs"
 
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     fetchUrlContent: (urlInfo) => {
+        if (urlInfo.url.startsWith("file:")) {
+          const content = readFileSync(new URL(urlInfo.url), { encoding: "utf8" })
+          return {
+            content,
+            contentType: "text/javascript"
+          }
+        }
+     }
+  }
+}
+```
