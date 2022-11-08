@@ -49,13 +49,15 @@ By default, dev server injects an orange ribbon at the top right of HTML files. 
 
 #### sourcemaps
 
-By default dev server inject source mappings into files using a comment encoded in base64. `sourcemaps` can configured source mappings behaviour using one of the following values: 
+Dev server is compatible with source mappings: it generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
 Value    | Description
--------- | ----------
-"inline" | The default value, use base64 comment
-"file"   | Generate separate files for source mappings with comment pointing on that file
-"none"   | Source mappings are not generated; also disables sourcemap comment injection
+------------------------------------------------------------------------------------------
+`"inline"` | Generate source mappings and inline them in a sourcemap comment base64
+`"file"`   | Generate separate files for source mappings with comment pointing on that file
+`"none"`   | Source mappings are not generated; also disables sourcemap comment injection
+
+The default value is `"inline"`
 
 # executeTestPlan
 
