@@ -29,7 +29,7 @@ Controls if the plugin applies or is ignored.
 
 | value   | effect                                 |
 | ------- | -------------------------------------- |
-| `"\*"`    | applied during dev and build           |
+| `"*"`    | applied during dev and build           |
 | `"dev"`   | applied by the dev server (during dev) |
 | `"build"` | applied during the build               |
 
