@@ -50,13 +50,14 @@ export const createMyPlugin = () => {
 }
 ```
 
-Sometimes this logic depends on info available in `context`, such as `rootDirectoryUrl`. In that case the combination of `init` and `destroy` and be used as shown below:
+In rare cases this logic depends on info available in `context`, such as `rootDirectoryUrl`. In that case the combination of `init` and `destroy` and be used as shown below:
 
 ```js
 export const createMyPlugin = () => {
   let timeout
   
   return {
+    name: "my_plugin",
     init: (context) => {
       timeout = setTimeout(() => {
         console.log(context.rootDirectoryUrl)
