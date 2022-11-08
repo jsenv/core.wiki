@@ -18,7 +18,7 @@ devServer.stop()
 
 #### plugins
 
-`plugins` is an array of custom jsenv plugin that will be used by the dev server.
+`plugins` is an array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev server.
 
 #### explorer
 
