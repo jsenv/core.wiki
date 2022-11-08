@@ -13,5 +13,6 @@
   - [executeTestPlan](API#executeTestPlan)
   - [build](API#build)
   - [startBuildServer](API#startBuildServer)
-- [Plugins](Jsenv-plugins)
+- [Jsenv plugins](Jsenv-plugins)
+- [Jsenv plugin API](Plugin-API)
 
