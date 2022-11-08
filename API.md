@@ -30,8 +30,9 @@ By default, when dev server is requested at the root url (/) it serves an HTML p
 
 #### ribbon
 
-By default, dev server injects an orange ribbon at the top right of HTML files. `ribbon` can be used to disable the injection of this ribbon.
+Can be used to disable the orange ribbon (see screenshot below) injected on HTML files.
 
+![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
 
 ### Advanced parameters 
 
