@@ -16,7 +16,11 @@ devServer.stop()
 
 `rootDirectoryUrl` is a string or an url object leading to your project directory. This parameter is **required**, an example value could be `"file:///Users/dmail/demo/"`.
 
-### explorer
+#### plugins
+
+`plugins` is an array of custom jsenv plugin that will be used by the dev server.
+
+#### explorer
 
 By default, when dev server is requested at the root url (/) it serves an HTML page listing a subset of files from the root directory. This behaviour is resumed in the following screenshot:
 
@@ -24,7 +28,24 @@ By default, when dev server is requested at the root url (/) it serves an HTML p
 
 `explorer` parameter can be used to customize the groups and associate files with each group. The ability to use `*` and `**` is detailed in https://github.com/jsenv/jsenv-core/tree/main/packages/url-meta#common-pattern-example.
 
+#### ribbon
+
+By default, dev server injects an orange ribbon at the top right of HTML files. `ribbon` can be used to disable the injection of this ribbon.
+
+
 ### Advanced parameters 
+
+#### clientFiles
+
+`clientFiles` is an object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
+
+```json
+{
+  "./src/": true,
+  "./tests/": true,
+  "./package.json": true,
+}
+```
 
 # executeTestPlan
 
