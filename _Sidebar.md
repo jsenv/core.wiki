@@ -1,0 +1,2 @@
+- [Getting started](Getting-started)
+- [Browser support](Browser-support)
