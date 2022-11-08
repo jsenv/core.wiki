@@ -7,3 +7,4 @@
   - [JS module](Assets-and-workers#js-module)
   - [JS classic](Assets-and-workers#js-classic)
 - [Import resolution](Import-resolution)
+- [NPM package](NPM-package)
