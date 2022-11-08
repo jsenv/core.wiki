@@ -71,6 +71,40 @@ export const createMyPlugin = () => {
 }
 ``` 
 
+## resolveUrl
+
+Controls how a reference is resolved to an url. Among other things, this is used internally to implement node module resolution.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin',
+     resolveUrl: (reference) => {
+        if (reference.specifier === "react") {
+          return "file:///Users/dmail/node_modules/react/index.js"
+        }
+     }
+  }
+}
+```
+
+## redirectUrl
+
+Allow to redirect a resolved url. Among other things, this is used internally to implement filesystem magic redirection (auto append file extension).
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin',
+     resolveUrl: (reference) => {
+        if (!reference.url.endsWith(".js")) {
+          return `${reference.url}.js`
+        }
+     }
+  }
+}
+```
+
 
 
 
