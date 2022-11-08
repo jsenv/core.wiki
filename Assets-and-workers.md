@@ -76,7 +76,7 @@ body {
 ```
 
 > **Note**  
-> "@import" not yet allowed with [CSS import assertion](#CSS-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed
+> "@import" cannot be used with [CSS import assertion](#CSS-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed
 
 ## JS module
 
@@ -140,7 +140,7 @@ const worker = new Worker(new URL("/worker.js", import.meta.url), {
 })
 ```
 
-Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register) and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker).
+Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
 
 ### JSON import assertion
 
@@ -180,7 +180,7 @@ img.src = imageUrl
 document.body.appendChild(img)
 ```
 
-It's also possible to lazy load other files using [window.fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+It's also possible to lazy load other files using [window.fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)<sup>↗</sup>
 
 ```js
 const jsonUrl = new URL("./data.json", document.currentScript.src)
