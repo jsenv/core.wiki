@@ -15,7 +15,6 @@ export const createAJsenvPlugin = () => {
     transformUrlContent: async (urlInfo, context) => {},
     transformUrlSearchParams: (reference, context) => {},
     formatUrl: (reference, context) => {},
-    finalizeUrlContent: async (urlInfo, context) => {},
     bundle: async (urlInfos, context) => {},
     optimizeUrlContent: async (urlInfo, context) => {},
   }
@@ -88,6 +87,13 @@ export const createMyPlugin = () => {
 }
 ```
 
+The resolved url will be updated in the code meaning the plugin above has the following effect on code:
+
+```diff
+- import "react"
++ import "/node_modules/react/index.js"
+```
+
 ## redirectUrl
 
 Allow to redirect a resolved url. Among other things, this is used internally to implement filesystem magic redirection (auto append file extension).
@@ -103,6 +109,13 @@ export const createMyPlugin = () => {
      }
   }
 }
+```
+
+The plugin above has the following effect on code:
+
+```diff
+- import "file"
++ import "file.js"
 ```
 
 ## fetchUrlContent
@@ -133,14 +146,12 @@ export const createMyPlugin = () => {
 Allow to modify the original content fetched from an url. This could typically be used to transform JSX into js.
 
 ```js
-import { readFileSync } from "node:fs"
-
 export const createMyPlugin = () => {
   return {
      name: "my_plugin",
      transformUrlContent: (urlInfo) => {
         const originalContent = urlInfo.content
-        const content = originalContent.toUpperCase()
+        const content = originalContent.replace("foo", "bar")
         return {
           content,
           sourcemap: null,
@@ -148,4 +159,37 @@ export const createMyPlugin = () => {
      }
   }
 }
+```
+
+Enabling the plugin above would transform code as follows:
+
+```diff
+- console.log("foo")
++ console.log("bar")
+```
+
+## transformUrlSearchParams
+
+This hook allow to inject url search params into a reference.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     transformUrlSearchParams: (reference) => {
+        if (reference.specifier.includes("demo.js")) {
+          return {
+            foo: "bar"
+          }
+        }
+     }
+  }
+}
+```
+
+Enabling the plugin above would transform code as follows:
+
+```diff
+- import "./demo.js"
++ import "./demo.js?foo=bar"
 ```
