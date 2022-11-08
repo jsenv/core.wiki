@@ -9,8 +9,8 @@
 - [Import resolution](Import-resolution)
 - [NPM package](NPM-package)
 - [API](API)
-  - startDevServer(API#startDevServer)
-  - executeTestPlan(API#executeTestPlan)
-  - build(API#build)
-  - startBuildServer(API#startBuildServer)
+  - [startDevServer](API#startDevServer)
+  - [executeTestPlan](API#executeTestPlan)
+  - [build](API#build)
+  - [startBuildServer](API#startBuildServer)
 
