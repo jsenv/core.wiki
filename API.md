@@ -18,9 +18,11 @@ devServer.stop()
 
 #### port
 
+Can be used to control the port listened by the dev server (default is 3456). Pass `0` to listen a random available port.
+
 #### protocol
 
-By default dev server starts in http, it's possible to start a server in https as shown below:
+Can be used to start dev server in https as shown below:
 
 ```js
 import { startDevServer } from "@jsenv/core"
