@@ -36,18 +36,41 @@ Controls if the plugin applies or is ignored.
 | `"dev"`   | applied by the dev server (during dev) |
 | `"build"` | applied during the build               |
 
-## init
+## initilization
+
+Usually the logic around the plugin goes at the beginning of the factory function
 
 ```js
 export const createMyPlugin = () => {
+  // some logic, helper functions, etc...
+  
+  return {
+    name: "my_plugin"
+  }
+}
+```
+
+Sometimes this logic depends on info available in `context`, such as `rootDirectoryUrl`. In that case the combination of `init` and `destroy` and be used as shown below:
+
+```js
+export const createMyPlugin = () => {
+  let timeout
+  
   return {
     init: (context) => {
-      console.log(context.rootDirectoryUrl)
+      timeout = setTimeout(() => {
+        console.log(context.rootDirectoryUrl)
+      })     
+    },
+    destroy: () => {
+      clearTimeout(timeout)
+      timeout = null
     }
   }
 }
 ``` 
 
-Usually the logic around the plugin goes at the beginning of the factory function (`createMyPlugin` in the code above).
-`init` can be used when the logic needs to access params available in `context` such as `rootDirectoryUrl`.
+
+
+
 
