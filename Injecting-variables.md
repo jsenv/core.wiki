@@ -1,6 +1,4 @@
-## jsenvPluginInjectGlobals
-
-Inject values that becomes accessible to JavaScript on window.
+Transform HTML or JavaScript to inject values on window. JavaScrpipt becomes capable toThe goal is then to read these info  JavaScript. that becomes accessible to JavaScript on window.
 Usage example:
 
 ```js
@@ -38,12 +36,6 @@ startDevServer({
    ```diff
    + Object.assign(window, { DEMO: true })
    ```
-
-## jsenvPluginCommonJs
-
-## jsenvPluginPreact
-
-## jsenvPluginReact
 
 
 
