@@ -8,4 +8,4 @@ Welcome to the jsenv-core wiki!
 | [Import resolution](Import-resolution)   | Import resolution inside js modules            |
 | [NPM package](NPM-package)               | How to use a NPM package (especially commonjs) |
 | [API](API)                               | Functions and parameters                       |
-
+| [Jsenv plugins](Jsenv-plugins)           | Official jsenv plugins                         |
