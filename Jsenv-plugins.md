@@ -1,6 +1,6 @@
 ## jsenvPluginInjectGlobals
 
-Inject JS globals into HTML or JS.
+Inject JS globals into HTML or JS file contents.
 
 ```js
 import { jsenvPluginInjectGlobals } from "@jsenv/core"
