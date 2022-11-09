@@ -1,5 +1,3 @@
-This documentation shows how to influence code behaviour
-
 ## import.meta.dev
 
 ```js
@@ -23,10 +21,9 @@ But it's possible to set `window.__BACKEND_URL__` to a custom value:
 ```js
 import { jsenvInjectGlobals } from "@jsenv/core"
 
-const htmlFileUrl = new URL("./main.html", import.meta.url)
 export const plugins = [
   jsenvInjectGlobals({
-    [htmlFileUrl]: async (urlInfo, context) => {
+    "./main.html": async (urlInfo, context) => {
       return {
         __BACKEND_URL__: context.scenarios.dev ? "http://localhost:8000/" : "https://example.com"
       }
@@ -49,7 +46,7 @@ export const plugins = [
      console.log(window.__BACKEND_URL__)
    ```
 
-## JS placeholders
+## Placeholders
 
 ```js
 console.log(__DEMO_PLACEHOLDER__)
@@ -59,26 +56,16 @@ Executing code above would throw `ReferenceError: __DEMO_PLACEHOLDER__ is not de
 But it's possible to set `__DEMO_PLACEHOLDER__` to a custom value:
 
 ```js
-import { replacePlaceholders } from "@jsenv/core"
-
-const jsFileUrl = new URL("./demo.js", import.meta.url)
-const createMyJsenvPlugin = () => {
-  return {
-    name: "my_plugin",
-    appliesDuring: "*",
-    transformUrlContent: (urlInfo, context) => {
-      if (urlInfo.url === jsFileUrl.href) {
-        const { content, sourcemap } = replacePlaceholders(urlInfo.content, {
-          __DEMO_PLACEHOLDER__: JSON.stringify("Hello world")
-        })
-        return { content, sourcemap }
-     }
-    }
-  }
-}
+import { jsenvPluginPlaceholders } from "@jsenv/core"
 
 export const plugins = [
-  createMyJsenvPlugin()
+  jsenvPluginPlaceholders({
+    "./demo.js": (urlInfo, context) => {
+      return {
+        __DEMO_PLACEHOLDER__: "Hello world"
+      }
+    }
+  })
 ]
 ```
 
