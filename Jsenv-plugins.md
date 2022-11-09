@@ -42,6 +42,32 @@ Enable js files to do this:
 console.log(__ENV__)
 ```
 
+## jsenvPluginCommonJs
+
+Transform file content written in commonjs into js modules. 
+
+```js
+import { jsenvPluginCommonJs } from "@jsenv/core"
+
+export const plugins = [
+  jsenvPluginCommonJs({
+    include: {
+      "./file.js": true,
+    }
+  }),
+]
+```
+
+```diff
+- require("./file.js")
+- module.exports.answer = 42
+- console.log(process.env.NODE_ENV)
+
++ import("./file.js")
++ export const answer = 42
++ console.log("development") // would be "production" after build
+```
+
 ## jsenvPluginPreact
 
 ```js
