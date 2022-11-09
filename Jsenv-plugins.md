@@ -58,6 +58,8 @@ export const plugins = [
 ]
 ```
 
+Example of code converted from commonjs to js module:
+
 ```diff
 - require("./file.js")
 - module.exports.answer = 42
@@ -66,6 +68,17 @@ export const plugins = [
 + import("./file.js")
 + export const answer = 42
 + console.log("development") // would be "production" after build
+```
+
+Usually it's a package (a node module) that is written in commonjs format.
+In that case configure `include` like this:
+
+```js
+jsenvPluginCommonJs({
+  include: {
+    "/**/node_modules/react/": true,
+  }
+})
 ```
 
 ## jsenvPluginPreact
