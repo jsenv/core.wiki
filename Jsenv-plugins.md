@@ -1,0 +1,72 @@
+## jsenvPluginInjectGlobals
+
+Inject JS globals into HTML or JS.
+
+```js
+import { jsenvPluginInjectGlobals } from "@jsenv/core"
+
+export const plugins = [
+  jsenvPluginInjectGlobals({
+    "./main.js": (urlInfo, context) => {
+      return { __ENV__: context.scenarios.dev ? "dev" : "build" }
+    },
+  }),
+]
+```
+
+Enable js files to do this:
+
+```js
+console.log(window.__ENV__)
+```
+
+## jsenvPluginPlaceholders
+
+Replace placeholders declared in file contents.
+
+```js
+import { jsenvPluginPlaceholders } from "@jsenv/core"
+
+export const plugins = [
+  jsenvPluginPlaceholders({
+    "./main.js": (urlInfo, context) => {
+      return { __ENV__: context.scenarios.dev ? "dev" : "build" }
+    },
+  }),
+]
+```
+
+Enable js files to do this:
+
+```js
+console.log(__ENV__)
+```
+
+## jsenvPluginPreact
+
+```js
+import { jsenvPluginPreact } from "@jsenv/plugin-preact"
+
+export const plugins = [jsenvPluginPreact()]
+```
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsxDEV } from "preact-jsx-runtime"` in jsx files during dev
+3. Inject `import { jsx } from "preact-jsx-runtime"` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Inject preact devtools during dev
+6. Inject name on preact hooks for preact devtools
+
+## jsenvPluginReact
+
+```js
+import { jsenvPluginReact } from "@jsenv/plugin-react"
+
+export const plugins = [jsenvPluginReact()]
+```
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsx } from "react/jsx-dev-runtime"` in jsx files during dev
+3. Inject `import { jsx } from "react/jsx-runtime"` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Transpiles react packages from commonjs to js modules
