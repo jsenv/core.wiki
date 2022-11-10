@@ -238,6 +238,17 @@ dist/
 
 #### base
 
+A string used to prefix all asset url specifiers.
+
+Using `base: "https://cdn.example.com"` have the following effect on url specifiers
+
+```diff
+- import "/js/file.js"
++ import "https://cdn.example.com/js/file.js"
+```
+
+☝️ This would happen for every url specifiers, not only for import inside js modules but also html, css, ...
+
 #### sourcemaps
 
 ## startBuildServer
