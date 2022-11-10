@@ -85,12 +85,6 @@ Dev server generate source mappings and put a comment into the generated files t
 
 The default value is `"inline"`
 
-# executeTestPlan
-
-### Main parameters
-
-### Advanced parameters 
-
 # build
 
 ### Main parameters
@@ -102,6 +96,12 @@ This parameter can also be passed to startDevServer. When configured the dev ser
 ### Advanced parameters 
 
 # startBuildServer
+
+### Main parameters
+
+### Advanced parameters 
+
+# executeTestPlan
 
 ### Main parameters
 
