@@ -85,8 +85,34 @@ The default value is `"inline"`
 
 ## build
 
+```js
+import { build } from "@jsenv/core"
+
+const buildResult = await build({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  entryPoints: {
+    "./src/main.html": "main.html"
+  }
+})
+```
+
+### rootDirectoryUrl
+
+`rootDirectoryUrl` is a string or an url object leading to your project directory.
+
+### buildDirectoryUrl
+
+`buildDirectoryUrl` is a string or an url object leading to a directory where files will be written.
+
+### entryPoints
+
+`entryPoints` is an object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory.
+
 ### runtimeCompat
 
+Code generated will be compatible with runtime versions declared by `runtimeCompat`.
+Read more in [Browser-support#after-build](Browser-support#after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
 ### Advanced parameters 
