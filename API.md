@@ -211,12 +211,15 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 
 A string representing where assets files are written in the build directory. 
 
-For a build directory named "dist" a build would end up with the following file structure:
+For a build directory named "dist" a typical build end up with a file structure similar to:
 
 ```
 dist/
   js/
+    main.js
+    app.js
   css/
+    main.css
   main.html
 ```
 
@@ -226,7 +229,10 @@ Using `assetsDirectory: "assets/"` would change that structure to:
 dist/
   assets/
     js/
+      main.js
+      app.js
     css/
+      main.css
   main.html
 ```
 
