@@ -251,6 +251,8 @@ Using `base: "https://cdn.example.com"` have the following effect on url specifi
 
 #### sourcemaps
 
+Same as [startDevServer#sourcemaps](startDevServer#sourcemaps) but default value is `"none"`.
+
 ## startBuildServer
 
 ### Advanced parameters 
