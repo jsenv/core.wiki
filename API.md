@@ -119,7 +119,21 @@ Code generated will be compatible with runtime versions declared by `runtimeComp
 Read more in [Browser-support#after-build](Browser-support#after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
-### Advanced parameters 
+### plugins
+
+### bundling
+
+### minification
+
+### versioning
+
+### Advanced parameters
+
+#### base
+
+#### assetsDirectory
+
+#### sourcemaps
 
 ## startBuildServer
 
