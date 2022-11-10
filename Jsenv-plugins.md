@@ -46,8 +46,12 @@ console.log(__ENV__)
 
 Transform file content written in commonjs into js modules. 
 
+```console
+npm i --save-dev @jsenv/plugin-commonjs
+```
+
 ```js
-import { jsenvPluginCommonJs } from "@jsenv/core"
+import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 
 export const plugins = [
   jsenvPluginCommonJs({
@@ -83,6 +87,10 @@ jsenvPluginCommonJs({
 
 ## jsenvPluginPreact
 
+```console
+npm i --save-dev @jsenv/plugin-preact
+```
+
 ```js
 import { jsenvPluginPreact } from "@jsenv/plugin-preact"
 
@@ -97,6 +105,10 @@ export const plugins = [jsenvPluginPreact()]
 6. Inject name on preact hooks for preact devtools
 
 ## jsenvPluginReact
+
+```console
+npm i --save-dev @jsenv/plugin-react
+```
 
 ```js
 import { jsenvPluginReact } from "@jsenv/plugin-react"
