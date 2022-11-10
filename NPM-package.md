@@ -52,8 +52,6 @@ According to module format deduced at step 1, do one of the following:
   npm install --save-dev @jsenv/plugin-commonjs
   ```
 
-  In _jsenv.config.mjs_:
-
   ```js
   import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 
@@ -66,11 +64,12 @@ According to module format deduced at step 1, do one of the following:
   ]
   ```
 
- 
+  Read more in [jsenvPluginCommonJs](Jsenv-plugins#jsenvplugincommonjs)
 
 - Global
 
-  Import and simply read what was written on `window`. See the example below applied to jQuery.
+  Import and simply read what was written on `window`.
+  See the example below applied to jQuery.
 
   ```js
   import "jquery"
