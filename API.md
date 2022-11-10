@@ -1,5 +1,7 @@
 ## startDevServer
 
+Starts a server for source files. Saving a source file trigger a partial or full page reload.
+
 ```js
 import { startDevServer } from "@jsenv/core"
 
@@ -84,6 +86,8 @@ Dev server generate source mappings and put a comment into the generated files t
 The default value is `"inline"`
 
 ## build
+
+Generate an optimized version of source files into a directory.
 
 ```js
 import { build } from "@jsenv/core"
