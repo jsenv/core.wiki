@@ -125,6 +125,25 @@ Array of custom [jsenv plugins](https://github.com/jsenv/jsenv-core/wiki/Jsenv-p
 
 ### bundling
 
+Bundling consists into regrouping the content of many files into a file. As a result the number of files after build is drastically smaller. By default jsenv bundle js modules using rollup and css files using parcel.
+
+Disable bundling for everything: 
+
+```js
+{
+  bundling: false
+}
+```
+
+Disable bundling only for js modules:
+
+```js
+bundling: {
+  js_module: false,
+  css: true
+}
+```
+
 ### minification
 
 ### versioning
