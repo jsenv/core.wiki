@@ -39,7 +39,7 @@ startDevServer({
 
 ### plugins
 
-`plugins` is an array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev server.
+Array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev server while serving files.
 
 ### explorer
 
@@ -120,6 +120,8 @@ Read more in [Browser-support#after-build](Browser-support#after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
 ### plugins
+
+Array of custom [jsenv plugins](https://github.com/jsenv/jsenv-core/wiki/Jsenv-plugins) that will be used while building files.
 
 ### bundling
 
