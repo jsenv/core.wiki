@@ -207,11 +207,32 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-### Advanced parameters
+#### assetsDirectory
+
+A string representing where assets files are written in the build directory. 
+
+By default the build directory structure is as follow:
+
+```console
+js/
+css/
+json/
+other/
+main.html
+```
+
+Passing `assetsDirectory: "assets/"` would change the build directory structure to:
+
+```js
+assets/
+  js/
+  css/
+  json/
+  other/
+main.html
+```
 
 #### base
-
-#### assetsDirectory
 
 #### sourcemaps
 
