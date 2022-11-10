@@ -117,7 +117,8 @@ Object describing project entry points. Keys are relative path leading to files,
 
 ### runtimeCompat
 
-Object describing the desired compatibility with runtime versions.  Code generated will be compatible with these runtime versions.
+Object describing the desired compatibility with runtime versions. 
+Code generated will be compatible with these runtime versions.
 Read more in [Browser-support#after-build](Browser-support#after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
@@ -127,17 +128,21 @@ Array of custom [jsenv plugins](https://github.com/jsenv/jsenv-core/wiki/Jsenv-p
 
 ### bundling
 
-Boolean or object controlling if files are bundled. Bundling drastically reduces the number of files after build by concatenating file contents. Js modules are bundled with rollup and css with parcel.
+Boolean or object controlling if files are bundled.
+Bundling drastically reduces the number of files after build by concatenating file contents. 
+
+| File type | bundler used                                                   |
+| --------- | -------------------------------------------------------------- |
+| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
+| css       | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup> |
 
 Use `false` to disable bundling for everything: 
 
 ```js
-{
-  bundling: false
-}
+bundling: false
 ```
 
-Use an object to selectively control what is bundled:
+Use an object to configure what is bundled:
 
 ```js
 bundling: {
@@ -147,6 +152,34 @@ bundling: {
 ```
 
 ### minification
+
+Boolean or object controlling if file content is minified. Minification decreases file size. 
+
+| File type                | Minifier used                                                        |
+| ------------------------ | -------------------------------------------------------------------- |
+| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
+| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
+| css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
+| json                     | JSON.stringify                                                       |
+
+Use `false` to disable minification for everything: 
+
+```js
+minification: false
+```
+
+Use an object to configure what is minified
+
+```js
+minification: {
+  html: false,
+  css: true,
+  js_classic: true,
+  js_module: true,
+  json: false,
+  svg: false,
+}
+```
 
 ### versioning
 
