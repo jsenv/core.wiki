@@ -251,8 +251,13 @@ Same as [startDevServer#sourcemaps](#sourcemaps) but default value is `"none"`.
 
 ## startBuildServer
 
-### Advanced parameters 
+```js
+import { startBuildServer } from "@jsenv/core"
+```
 
 ## executeTestPlan
 
-### Advanced parameters 
+```js
+import { executeTestPlan } from "@jsenv/core"
+```
+ 
