@@ -1,7 +1,7 @@
 Jsenv resolve url found in files like a browser would: `new URL(specifier, baseUrl)`.  
-Inside js modules, the url resolution is augmented with [Node ESM resolution algorithm](#node-esm-resolution-algorithm) and [FileSystem magic redirection](#filesystem-magic-redirection).
+Inside js modules, the url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
 
-## Node ESM resolution algorithm
+## Node ESM resolution
 
 Without it, the code below would throw in a browser:
 
