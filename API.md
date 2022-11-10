@@ -207,7 +207,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-#### assetsDirectory
+### assetsDirectory
 
 A string representing where assets files are written in the build directory. 
 
@@ -236,22 +236,20 @@ dist/
   main.html
 ```
 
-#### base
+### base
 
 A string used to prefix all asset url specifiers.
 
-Using `base: "https://cdn.example.com"` have the following effect on url specifiers
+Using `base: "https://cdn.example.com"` puts base in front of every url specifiers. Applies to an import inside a js module it would have the following effect: 
 
 ```diff
 - import "/js/file.js"
 + import "https://cdn.example.com/js/file.js"
 ```
 
-☝️ This would happen for every url specifiers, not only for import inside js modules but also html, css, ...
+### sourcemaps
 
-#### sourcemaps
-
-Same as [startDevServer#sourcemaps](startDevServer#sourcemaps) but default value is `"none"`.
+Same as [startDevServer#sourcemaps](#startDevServer) but default value is `"none"`.
 
 ## startBuildServer
 
