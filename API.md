@@ -183,6 +183,32 @@ minification: {
 
 ### versioning
 
+Boolean controlling if url specifiers are versioned inside build file contents.
+
+Effect of disabling versioning on a js module:
+
+```diff
+- import "/js/file.js?v=16e5f70d"
++ import "/js/file.js"
+```
+
+It's also possible to control how url are versioned using `versioningMethod`
+
+```diff
+import { build } from "@jsenv/core"
+
+build({
++ versioningMethod: "filename"
+})
+```
+
+Effect on versioningMethod on js module:
+
+```diff
+- import "/js/file.js?v=16e5f70d"
++ import "/js/file-16e5f70d.js"
+```
+
 ### Advanced parameters
 
 #### base
