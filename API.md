@@ -77,7 +77,7 @@ Dev server generate source mappings and put a comment into the generated files t
 
 | Value      | Description                                                                    |
 | ---------- | ------------------------------------------------------------------------------ |
-| `"inline"` | Generate source mappings and inline them in a sourcemap comment base64         |
+| `"inline"` | Generate source mappings and inline them in base64 into a sourcemap comment    |
 | `"file"`   | Generate separate files for source mappings with comment pointing on that file |
 | `"none"`   | Source mappings are not generated; also disables sourcemap comment injection   |
 
@@ -87,7 +87,7 @@ The default value is `"inline"`
 
 ### runtimeCompat
 
-This parameter can also be passed to startDevServer. When configured the dev server uses runtimeCompat to warn in case code is supported during dev but not after build.
+This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
 ### Advanced parameters 
 
