@@ -1,6 +1,6 @@
 ## startDevServer
 
-Starts a server for source files. Saving a source file trigger a partial or full page reload.
+Starts a server for source files; saving a source file trigger a partial or full page reload.
 
 ```js
 import { startDevServer } from "@jsenv/core"
