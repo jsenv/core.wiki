@@ -194,8 +194,6 @@ Effect of disabling versioning on a js module:
 
 ### versioningMethod
 
-String controlling how url are versioned.
-
 When versioningMethod is not specified the version is injected as url search param
 
 ```js
