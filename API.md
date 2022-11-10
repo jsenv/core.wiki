@@ -192,17 +192,17 @@ Effect of disabling versioning on a js module:
 + import "/js/file.js"
 ```
 
-It's also possible to control how url are versioned using `versioningMethod`
+### versioningMethod
 
-```diff
-import { build } from "@jsenv/core"
+String controlling how url are versioned.
 
-build({
-+ versioningMethod: "filename"
-})
+When versioningMethod is not specified the version is injected as url search param
+
+```js
+import "/js/file.js?v=16e5f70d"
 ```
 
-Effect on versioningMethod on js module:
+When versioningMethod is `"filename"` the version is part of the file name in the build directory.
 
 ```diff
 - import "/js/file.js?v=16e5f70d"
