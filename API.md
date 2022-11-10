@@ -57,13 +57,11 @@ Boolean that can be used to disable orange ribbon injected on HTML files:
 
 ![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
 
-### Advanced parameters 
-
-#### clientAutoreload
+### clientAutoreload
 
 Boolean that can be used to prevent autoreload when a file changes. It controls both partial reload (hot module replacement) and full reload.
 
-#### clientFiles
+### clientFiles
 
 Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
 
@@ -75,7 +73,7 @@ Object used to configure the list of files watched by the dev server. This param
 }
 ```
 
-#### sourcemaps
+### sourcemaps
 
 Dev server generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
@@ -249,7 +247,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ### sourcemaps
 
-Same as [startDevServer#sourcemaps](#startDevServer) but default value is `"none"`.
+Same as [startDevServer#sourcemaps](#sourcemaps) but default value is `"none"`.
 
 ## startBuildServer
 
