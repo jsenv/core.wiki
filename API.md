@@ -14,15 +14,15 @@ devServer.stop()
 
 ### rootDirectoryUrl
 
-`rootDirectoryUrl` is a string or an url object leading to your project directory. This parameter is **required**, an example value could be `"file:///Users/dmail/demo/"`.
+String or url leading to your project directory. This parameter is **required**.
 
 ### port
 
-Can be used to control the port listened by the dev server (default is 3456). Pass `0` to listen a random available port.
+Number listened by the dev server (default is 3456). `0` listen a random available port.
 
 ### protocol
 
-Can be used to start dev server in https as shown below:
+`"http"` or `"https"` (default is `"http"`). Can be used to start dev server in https:
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -43,15 +43,17 @@ Array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev serv
 
 ### explorer
 
+Object that can be used to customize group of files displayed by dev server root page.
+
 By default, when dev server is requested at the root url (/) it serves an HTML page listing a subset of files from the root directory. This behaviour is resumed in the following screenshot:
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
 
-`explorer` parameter can be used to customize the groups and associate files with each group. The ability to use `*` and `**` is detailed in https://github.com/jsenv/jsenv-core/tree/main/packages/url-meta#common-pattern-example.
+Passing `false` disables explorer and dev server will try to serve `index.html` instead.
 
 ### ribbon
 
-Can be used to disable the orange ribbon (see screenshot below) injected on HTML files.
+Boolean that can be used to disable orange ribbon injected on HTML files:
 
 ![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
 
@@ -59,11 +61,11 @@ Can be used to disable the orange ribbon (see screenshot below) injected on HTML
 
 #### clientAutoreload
 
-Can be used to prevent autoreload when a file changes. It controls both partial reload (hot module replacement) and full reload.
+Boolean that can be used to prevent autoreload when a file changes. It controls both partial reload (hot module replacement) and full reload.
 
 #### clientFiles
 
-`clientFiles` is an object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
+Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
 
 ```json
 {
@@ -103,19 +105,19 @@ const buildResult = await build({
 
 ### rootDirectoryUrl
 
-`rootDirectoryUrl` is a string or an url object leading to your project directory.
+String or a url object leading to your project directory.
 
 ### buildDirectoryUrl
 
-`buildDirectoryUrl` is a string or an url object leading to a directory where files will be written.
+String or url object leading to a directory where files will be written.
 
 ### entryPoints
 
-`entryPoints` is an object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory.
+Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory.
 
 ### runtimeCompat
 
-Code generated will be compatible with runtime versions declared by `runtimeCompat`.
+Object describing the desired compatibility with runtime versions.  Code generated will be compatible with these runtime versions.
 Read more in [Browser-support#after-build](Browser-support#after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
@@ -125,9 +127,9 @@ Array of custom [jsenv plugins](https://github.com/jsenv/jsenv-core/wiki/Jsenv-p
 
 ### bundling
 
-Bundling consists into regrouping the content of many files into a file. As a result the number of files after build is drastically smaller. By default jsenv bundle js modules using rollup and css files using parcel.
+Boolean or object controlling if files are bundled. Bundling drastically reduces the number of files after build by concatenating file contents. Js modules are bundled with rollup and css with parcel.
 
-Disable bundling for everything: 
+Use `false` to disable bundling for everything: 
 
 ```js
 {
@@ -135,7 +137,7 @@ Disable bundling for everything:
 }
 ```
 
-Disable bundling only for js modules:
+Use an object to selectively control what is bundled:
 
 ```js
 bundling: {
