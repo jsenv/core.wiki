@@ -33,7 +33,7 @@ export const plugins = [
 ```
 
 - The code above assumes your project have an html file named "main.html".
-- `plugins` must be passed to [startDevServer](API#startDevServer) and [build](API#build) functions.
+- `plugins` must be passed to [startDevServer](JavaScript-API#startDevServer) and [build](JavaScript-API#build).
 - Injecting globals into an HTML file results into a script tag injected asap (in `<head>`).
    ```diff
    + <script>
@@ -70,7 +70,7 @@ export const plugins = [
 ```
 
 - The code above assumes js file containing placeholders is named "demo.js"
-- `plugins` must be passed to [startDevServer](API#startDevServer) and [build](API#build) functions.
+- `plugins` must be passed to [startDevServer](JavaScript-API#startDevServer) and [build](JavaScript-API#build).
 
 
 
