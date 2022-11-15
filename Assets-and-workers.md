@@ -106,6 +106,7 @@ document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
 
 ```js
 const cssFileUrl = new URL("./style.css", import.meta.url)
+// import.meta.resolve("./style.css") works too
 
 const link = document.createElement("link")
 link.rel = "stylesheet"
@@ -117,6 +118,7 @@ document.head.appendChild(link)
 
 ```js
 const imageUrl = new URL("./img.png", import.meta.url)
+// import.meta.resolve("./img.png") works too
 
 const img = document.createElement("img")
 img.src = imageUrl
@@ -131,6 +133,7 @@ Depending how the worker file is written one of the 2 solutions below must be us
 
 ```js
 const worker = new Worker(new URL("/worker.js", import.meta.url))
+// import.meta.resolve("/worker.js") works too
 ```
 
 #### Module worker
@@ -139,6 +142,7 @@ const worker = new Worker(new URL("/worker.js", import.meta.url))
 const worker = new Worker(new URL("/worker.js", import.meta.url), {
   type: "module",
 })
+// import.meta.resolve("/worker.js") works too
 ```
 
 Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
@@ -171,7 +175,7 @@ console.log(text)
 
 ## JS classic
 
-When js is executed by `<script></script>` and not `<script type="module"></script>`, import is not available. In that case `document.currentScript.src` can be used as substitute of `import.meta.url`. So all the solutions involving urls raised in the js modules parts are still available.
+`document.currentScript.src` can be used as substitute of `import.meta.url` when js is executed by `<script></script>`.
 
 ```js
 const imageUrl = new URL("./img.png", document.currentScript.src)
