@@ -28,11 +28,11 @@ The way to use a NPM package depends on how it's written. Especially the file yo
 
 Check the files exported by the package, how they are written and deduce the module format.
 
-| Code found in the file      | Module format |
-| --------------------------- | ------------- |
-| `import`, `export`          | ESModule      |
-| `require`, `module.exports` | CommonJS      |
-| `window.name = value`       | Global        |
+| Code found in the file      | Module format                            |
+| --------------------------- | ---------------------------------------- |
+| `import`, `export`          | ESModule                                 |
+| `require`, `module.exports` | CommonJS                                 |
+| `window.name = value`       | Global (also called UMD, or IFFE)        |
 
 If several format are available, choose the one you want to use.
 
