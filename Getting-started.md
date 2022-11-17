@@ -24,7 +24,7 @@ The following commands can be used to skip the prompt
 | `npm create jsenv@latest -- --web-react`    |
 | `npm create jsenv@latest -- --node-package` |
 
-See also [create-jsenv/demo-web](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/) source files.
+See also [create-jsenv/demo-web/](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/) files.
 They give a nice overview of how jsenv integrates in a simple project.
 
 
