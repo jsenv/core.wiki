@@ -1,4 +1,4 @@
-## import.meta.dev
+# import.meta.dev
 
 ```js
 if (import.meta.env) {
@@ -9,7 +9,7 @@ else {
 }
 ```
 
-## JS Globals
+# JS Globals
 
 ```js
 console.log(window.__BACKEND_URL__)
@@ -46,7 +46,7 @@ export const plugins = [
      console.log(window.__BACKEND_URL__)
    ```
 
-## Placeholders
+# Placeholders
 
 ```js
 console.log(__DEMO_PLACEHOLDER__)
