@@ -1,6 +1,5 @@
-Jsenv plugins are objects that can be used to hook into jsenv. 
-
-The code below exports a function creating a jsenv plugin. The plugin shows all the properties and methods that have a special meaning for jsenv.
+Jsenv plugins are objects that can be used to hook into jsenv.
+Example of a jsenv plugin: 
 
 ```js
 export const createAJsenvPlugin = () => {
@@ -18,6 +17,13 @@ export const createAJsenvPlugin = () => {
   }
 }
 ```
+
+☝️ This plugin has no effect; it just shows all properties that have a special meaning for jsenv.
+In this code a few methods are receiving arguments:
+
+- [context](#context)
+- [reference](#reference)
+- [urlInfo](#urlInfo)
 
 # Properties
 
@@ -223,3 +229,59 @@ Enabling the plugin above would transform code as follows:
 - import "./demo.js"
 + import "./dist/demo.js"
 ```
+
+# Arguments
+
+## context
+
+It is an object containing some useful information. See some examples below:
+
+```js
+export const createAJsenvPlugin = () => {
+  return {
+    name: "my_plugin",
+    init: (context) => {
+      console.log(context.rootDirectoryUrl) // logs the rootDirectoryUrl
+      if (context.dev) {
+        console.log("executed by dev server")
+      }
+      if (context.build) {
+        console.log("executed by build")
+      }
+      if (context.isSupportedOnCurrentClients("script_type_module")) {
+        console.log("script type module are supported")
+      }
+    },
+  }
+}
+```
+
+## reference
+
+
+An object representing a reference to an url.
+
+For example if code references "file.js" within "main.js" as follows:
+
+```js
+import "./file.js"
+```
+
+A corresponding reference object is created that looks like this:
+
+```js
+{
+  specifier: "./file.js",
+  specifierStart: 7,
+  specifierEnd: 18,
+  specifierLine: 1,
+  specifierColumn: 7,
+  type: "js_import",
+  subtype: "import_static",
+  expectedContentType: "text/javascript",
+  expectedType: "js_module",
+  parentUrl: "file:///Users/dmail/demo/main.js",
+}
+```
+
+## urlInfo
