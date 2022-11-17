@@ -40,39 +40,39 @@ If several format are available, choose the one you want to use.
 
 According to module format deduced at step 1, do one of the following:
 
-- ESModule
+### ESModule
 
-  For most cases you're good to go.
+Nothing special to do, can be imported directly.
 
-- CommonJS
+### CommonJS
 
-  A browser cannot execute code written in CommonJS, it was invented by and for Node.js. You need to convert code to import/export.
+A browser cannot execute code written in CommonJS, it was invented by and for Node.js. You need to convert code to import/export.
 
-  ```console
-  npm install --save-dev @jsenv/plugin-commonjs
-  ```
+```console
+npm install --save-dev @jsenv/plugin-commonjs
+```
 
-  ```js
-  import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
+```js
+import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 
-  export const plugins = [
-    jsenvPluginCommonJs({
-      include: {
-        "/**/node_modules/amazing-package/": true,
-      },
-    }),
-  ]
-  ```
+export const plugins = [
+  jsenvPluginCommonJs({
+    include: {
+      "/**/node_modules/amazing-package/": true,
+    },
+  }),
+]
+```
 
-  Read more in [jsenvPluginCommonJs](Jsenv-plugins#jsenvplugincommonjs)
+Read more in [jsenvPluginCommonJs](Jsenv-plugins#jsenvplugincommonjs)
 
-- Global
+### Global
 
-  Import and simply read what was written on `window`.
-  See the example below applied to jQuery.
+Import and simply read what was written on `window`.
+See the example below applied to jQuery.
 
-  ```js
-  import "jquery"
+```js
+import "jquery"
 
-  const jquery = window.$
-  ```
+const jquery = window.$
+```
