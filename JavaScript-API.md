@@ -1,3 +1,11 @@
+Jsenv exports 4 functions meant to be used directly in the project.
+
+- [startDevServer](#startDevServer)
+- [build](#build)
+- [startBuildServer](#startBuildServer)
+- [executeTestPlan](#executeTestPlan)
+
+
 # startDevServer
 
 Starts a server for source files; saving a source file trigger a partial or full page reload.
