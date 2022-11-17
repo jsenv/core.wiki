@@ -32,7 +32,7 @@ Check the files exported by the package, how they are written and deduce the mod
 | --------------------------- | ---------------------------------------- |
 | `import`, `export`          | ESModule                                 |
 | `require`, `module.exports` | CommonJS                                 |
-| `window.name = value`       | Global (also called UMD, or IFFE)        |
+| `window.name = value`       | Global (also called UMD, or IIFE)        |
 
 If several format are available, choose the one you want to use.
 
@@ -68,11 +68,25 @@ Read more in [jsenvPluginCommonJs](Jsenv-plugins#jsenvplugincommonjs)
 
 ### Global
 
-Import and simply read what was written on `window`.
-See the example below applied to jQuery.
+Import and simply read what was written on `window`. As in the example below applied to jQuery.
 
 ```js
 import "jquery"
 
 const jquery = window.$
+```
+
+#### Global and this 
+
+In a js module this at the top level is undefined.<br />
+Because of this some packages throw when imported with an error saying `Cannot set property 'xxx' of undefined`.
+
+This happens for hls.js for instance, see [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup>.
+
+In this situation `?as_js_module` can be added as shown below:
+
+```js
+import "hls.js?as_js_module"
+
+window.Hls
 ```
