@@ -295,18 +295,17 @@ Example of an url info object:
 
 ```js
 {
-  originalContentEtag: null,
-  contentEtag: null,
-  isWatched: false,
-  isValid: () => false,
-  dependencies: new Set(),
-  dependents: new Set(),
-  type: "js_module",
-  contentType: "text/javascript",
   url: "file:///Users/dmail/demo/main.js",
-  originalContent: `import "./file.js"`,
+  contentType: "text/javascript",
+  type: "js_module",
+  isWatched: true,
   content: `import "./file.js"`,
+  contentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
+  dependencies: new Set(["file:///Users/dmail/demo/file.js"]),
+  dependents: new Set(["file:///Users/dmail/demo/main.html"]),
   sourcemap: null,
+  originalContent: `import "./file.js"`,
+  originalContentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
   headers: {}, // dev server will send these headers to client during dev
 }
 ```
