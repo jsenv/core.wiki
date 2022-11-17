@@ -1,10 +1,11 @@
-Jsenv exports 4 functions meant to be used directly in the project.
+The JavaScript API is constituted by 4 functions:
 
 - [startDevServer](#startDevServer)
 - [build](#build)
 - [startBuildServer](#startBuildServer)
 - [executeTestPlan](#executeTestPlan)
 
+For a concrete usage example, see [create-jsenv/demo-web/scripts/](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/scripts/).
 
 # startDevServer
 
