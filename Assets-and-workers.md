@@ -1,8 +1,8 @@
 Or how to reference files within a file.
 
-## General notes
+# General notes
 
-### Leading slash
+## Leading slash
 
 It's recommended to prefer leading slash instead of `"../"`:
 
@@ -14,11 +14,11 @@ It's recommended to prefer leading slash instead of `"../"`:
 - :+1: create consistent specifiers
 - :+1: escape `"../../"` hell.
 
-### External urls
+## External urls
 
 External urls, like `https://fonts.googleapis.com/css2?family=Roboto`, are preserved during dev and in the build files.
 
-### Browser compatibility
+## Browser compatibility
 
 This page showcases code using recent features. Keep in mind that when a feature is not supported by a browser during dev or after build, code is transformed by jsenv to become compatible. This includes most remarkably:
 
@@ -27,7 +27,7 @@ This page showcases code using recent features. Keep in mind that when a feature
 - import assertions
 - document.adoptedStylesheets
 
-## HTML
+# HTML
 
 Inside HTML files the following way to reference files are supported:
 
@@ -64,7 +64,7 @@ Inside HTML files the following way to reference files are supported:
 To sum up, everything part of the web standard is supported.
 This includes [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
 
-## CSS
+# CSS
 
 Inside CSS files the following ways to reference files are supported:
 
@@ -79,12 +79,12 @@ body {
 > **Note**  
 > "@import" cannot be used with [CSS import assertion](#CSS-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed
 
-## JS module
+# JS module
 
 Js module refers to js executed in a context where is has access to `import` and `import.meta`.<br />
 In these files the following is supported:
 
-### CSS import assertion
+## CSS import assertion
 
 ```js
 import sheet from "./style.css" assert { type: "css" }
@@ -102,7 +102,7 @@ const sheet = await import("./style.css", {
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
 ```
 
-### CSS urls
+## CSS urls
 
 ```js
 const cssUrl = new URL("./style.css", import.meta.url)
@@ -119,7 +119,7 @@ Or
 + const cssUrl = import.meta.resolve("./style.css")
 ```
 
-### Image urls
+## Image urls
 
 ```js
 const imageUrl = new URL("./img.png", import.meta.url)
@@ -135,11 +135,11 @@ Or
 + const imageUrl = import.meta.resolve("./img.png")
 ```
 
-### Worker urls
+## Worker urls
 
 Depending how the worker file is written one of the 2 solutions below must be used
 
-#### Classic worker
+### Classic worker
 
 ```js
 const worker = new Worker(
@@ -154,7 +154,7 @@ Or
 +   import.meta.resolve("/worker.js")
 ```
 
-#### Module worker
+### Module worker
 
 ```js
 const worker = new Worker(
@@ -166,7 +166,7 @@ const worker = new Worker(
 
 Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
 
-### JSON import assertion
+## JSON import assertion
 
 ```js
 import data from "./data.json" assert { type: "json" }
@@ -184,7 +184,7 @@ const jsonModule = await import("./data.json", {
 console.log(jsonModule.default)
 ```
 
-### Text import assertion
+## Text import assertion
 
 ```js
 import text from "./data.txt" assert { type: "text" }
@@ -192,7 +192,7 @@ import text from "./data.txt" assert { type: "text" }
 console.log(text)
 ```
 
-## JS classic
+# JS classic
 
 `document.currentScript.src` can be used as substitute of `import.meta.url` when js is executed by `<script></script>`.
 
