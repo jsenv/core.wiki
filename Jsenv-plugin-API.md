@@ -19,6 +19,8 @@ export const createAJsenvPlugin = () => {
 }
 ```
 
+# Properties
+
 ## name
 
 The name of the plugin, used for log and debug purposes.
@@ -27,11 +29,13 @@ The name of the plugin, used for log and debug purposes.
 
 Controls if the plugin applies or is ignored.
 
-| value   | effect                                 |
-| ------- | -------------------------------------- |
-| `"*"`    | applied during dev and build           |
+| value     | effect                                 |
+| --------- | -------------------------------------- |
+| `"*"`     | applied during dev and build           |
 | `"dev"`   | applied by the dev server (during dev) |
 | `"build"` | applied during the build               |
+
+If `appliesDuring` is not set or is `undefined`, the plugin will apply during dev and build (same as `*`)
 
 ## initilization
 
@@ -47,7 +51,8 @@ export const createMyPlugin = () => {
 }
 ```
 
-In rare cases this logic depends on info available in `context`, such as `rootDirectoryUrl`. In that case the combination of `init` and `destroy` and be used as shown below:
+In rare cases this logic depends on info available in `context`, such as `rootDirectoryUrl`.
+In that case the combination of `init` and `destroy` and be used as shown below:
 
 ```js
 export const createMyPlugin = () => {
@@ -66,7 +71,10 @@ export const createMyPlugin = () => {
     }
   }
 }
-``` 
+```
+
+Finally when `init` returns `false` the plugin will be ignored.
+This allows to control if a plugin applies according to [context](#context).
 
 ## resolveUrl
 
