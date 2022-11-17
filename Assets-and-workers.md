@@ -81,7 +81,7 @@ body {
 
 ## JS module
 
-Js module refers to js executed in a context where is has access to `import` and `import.meta.url`.<br />
+Js module refers to js executed in a context where is has access to `import` and `import.meta`.<br />
 In these files the following is supported:
 
 ### CSS import assertion
@@ -105,24 +105,34 @@ document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
 ### CSS urls
 
 ```js
-const cssFileUrl = new URL("./style.css", import.meta.url)
-// import.meta.resolve("./style.css") works too
-
+const cssUrl = new URL("./style.css", import.meta.url)
 const link = document.createElement("link")
 link.rel = "stylesheet"
-link.href = cssFileUrl
+link.href = cssUrl
 document.head.appendChild(link)
+```
+
+Or
+
+```diff
+- const cssUrl = new URL("./style.css", import.meta.url)
++ const cssUrl = import.meta.resolve("./style.css")
 ```
 
 ### Image urls
 
 ```js
 const imageUrl = new URL("./img.png", import.meta.url)
-// import.meta.resolve("./img.png") works too
-
 const img = document.createElement("img")
 img.src = imageUrl
 document.body.appendChild(img)
+```
+
+Or
+
+```diff
+- const imageUrl = new URL("./img.png", import.meta.url)
++ const imageUrl = import.meta.resolve("./img.png")
 ```
 
 ### Worker urls
@@ -132,18 +142,27 @@ Depending how the worker file is written one of the 2 solutions below must be us
 #### Classic worker
 
 ```js
-const worker = new Worker(new URL("/worker.js", import.meta.url))
-// import.meta.resolve("/worker.js") works too
+const worker = new Worker(
+  new URL("/worker.js", import.meta.url)
+)
+```
+
+Or
+
+```diff
+-   new URL("/worker.js", import.meta.url)
++   import.meta.resolve("/worker.js")
 ```
 
 #### Module worker
 
 ```js
-const worker = new Worker(new URL("/worker.js", import.meta.url), {
-  type: "module",
-})
-// import.meta.resolve("/worker.js") works too
+const worker = new Worker(
+  new URL("/worker.js", import.meta.url),
+  { type: "module" }
+)
 ```
+
 
 Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
 
@@ -183,16 +202,6 @@ const imageUrl = new URL("./img.png", document.currentScript.src)
 const img = document.createElement("img")
 img.src = imageUrl
 document.body.appendChild(img)
-```
-
-It's also possible to lazy load other files using [window.fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)<sup>↗</sup>
-
-```js
-const jsonUrl = new URL("./data.json", document.currentScript.src)
-
-const response = await window.fetch(jsonUrl)
-const json = await response.json()
-console.log(json)
 ```
 
 Finally when js is inline into html, use `window.location` instead of `document.currentScript.src`.
