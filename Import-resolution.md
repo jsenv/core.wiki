@@ -1,7 +1,7 @@
 Jsenv resolve url found in files like a browser would: `new URL(specifier, baseUrl)`.  
 Inside js modules, the url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
 
-## Node ESM resolution
+# Node ESM resolution
 
 Without it, the code below would throw in a browser:
 
@@ -35,7 +35,7 @@ await startDevServer({
 })
 ```
 
-## FileSystem magic redirection
+# FileSystem magic redirection
 
 The code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
