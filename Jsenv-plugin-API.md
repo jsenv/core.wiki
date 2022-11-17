@@ -285,3 +285,28 @@ A corresponding reference object is created that looks like this:
 ```
 
 ## urlInfo
+
+An object representing a resource and its content.
+
+Resource content is populated by [fetchUrlContent](#fetchUrlContent).
+Content can be transformed during [transformUrlContent](#transformUrlContent).
+
+Example of an url info object:
+
+```js
+{
+  originalContentEtag: null,
+  contentEtag: null,
+  isWatched: false,
+  isValid: () => false,
+  dependencies: new Set(),
+  dependents: new Set(),
+  type: "js_module",
+  contentType: "text/javascript",
+  url: "file:///Users/dmail/demo/main.js",
+  originalContent: `import "./file.js"`,
+  content: `import "./file.js"`,
+  sourcemap: null,
+  headers: {}, // dev server will send these headers to client during dev
+}
+```
