@@ -344,9 +344,9 @@ await executeTestPlan({
 })
 ```
 
-## Controlling allocated time
+## Allocated time
 
-Each file is given 30s to execute by default.
+Each file is given 30s to execute. 
 If this duration is exceeded the browser tab (or node process/worker thread) is closed and executiong is considered as failed. 
 This duration can be configured as shown below:
 
