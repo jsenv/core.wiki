@@ -323,9 +323,49 @@ Value           | Example
 `"json"`        | `new URL("file.json", import.meta.url)`
 `"webmanifest"` | [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup>
 
+
+Hooks receiving `urlInfo` as first argument can use a special notation as shown below:
+
+```js
+return {
+  name: "my_plugin",
+  transformUrlContent: (urlInfo) => {
+    if (urlInfo.type === "js_module") {
+      console.log("js_module")
+    }
+    else if (urlInfo.type === "js_classic") {
+      console.log("js_classic")
+    }
+    else {
+      console.log("something else")
+    }
+  }
+}
+```
+
+Can be written as follows:
+
+```js
+return {
+  name: "my_plugin",
+  transformUrlContent: {
+    js_module: (urlInfo) => {
+      console.log("js_module")
+    },
+    js_classic: (urlInfo) => {
+      console.log("js_classic")
+    },
+    "*": (urlInfo) => {
+      console.log("something else")
+    }
+  }
+}
+```
+
+
 ### urlInfo.subtype
 
-A string, it subcategorize the url content.
+A string or `undefined`.
 
 Value              | Example
 ------------------ | ------------------------
