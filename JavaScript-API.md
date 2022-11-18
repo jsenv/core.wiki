@@ -290,7 +290,22 @@ Same as [startDevServer#protocol](#protocol)
 
 # executeTestPlan
 
+Execute a list of files and log how it goes.
+
 ```js
-import { executeTestPlan } from "@jsenv/core"
+import { executeTestPlan, chromium } from "@jsenv/core"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  testPlan: {
+    "./test/**/*.test.html": {
+      chromium: {
+        runtime: chromium,
+      },
+    },
+  },
+})
 ```
+
+☝️ Code above execute all files endings by `".test.html"` on chromium (uses [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> to start a headless chromium)
  
