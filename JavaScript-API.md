@@ -299,13 +299,70 @@ await executeTestPlan({
   rootDirectoryUrl: new URL("./", import.meta.url),
   testPlan: {
     "./test/**/*.test.html": {
-      chromium: {
-        runtime: chromium,
-      },
+      chromium: { runtime: chromium },
     },
   },
 })
 ```
 
 ☝️ Code above execute all files endings by `".test.html"` on chromium (uses [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> to start a headless chromium)
+
+## Executing files on Node.js
+
+```diff
+- import { executeTestPlan, chromium } from "@jsenv/core"
++ import { executeTestPlan, chromium, nodeWorkerThread } from "@jsenv/core"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  testPlan: {
+    "./tests/**/*.test.html": {
+      chromium: { runtime: chromium },
+    },
++   "./tests/**/*.test.mjs": {
++     node: { runtime: nodeWorkerThread },
++   }
+  },
+})
+``` 
+
+## Executing files on more browsers
+
+```diff
+- import { executeTestPlan, chromium } from "@jsenv/core"
++ import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/core"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  testPlan: {
+    "./tests/**/*.test.html": {
+      chromium: { runtime: chromium },
++     firefox: { runtime: firefox },
++     webkit: { runtime: webkit },
+    },
+  },
+})
+```
+
+## Controlling allocated time
+
+Each file is given 30s to execute by default.
+If this duration is exceeded the browser tab (or node process/worker thread) is closed and executiong is considered as failed. 
+This duration can be configured as shown below:
+
+```diff
+import { executeTestPlan, chromium } from "@jsenv/core"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  testPlan: {
+    "./test/**/*.test.html": {
+-      chromium: { runtime: chromium },
++      chromium: { runtime: chromium, allocatedMs: 60_000 }
+    },
+  },
+})
+```
+
+☝️ Code above changes the default allocated time to 60s.
  
