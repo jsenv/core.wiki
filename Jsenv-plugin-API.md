@@ -310,6 +310,38 @@ Example of an url info object:
 }
 ```
 
+### reference.type
+
+A string, each value map to a way to reference an url.
+
+| value                    | example                                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `"http_request"`         | dev server receives a request                                                                                           |
+| `"entry_point"`          | build resolves an entry point, see [entryPoints](#entryPoints)                                                          |
+| `"link_href"`            | `<link href="./favicon.ico">`                                                                                           |
+| `"script_src"`           | `<script src="./file.js">`                                                                                              |
+| `"a_href"`               | `<a href="./file.pdf">`                                                                                                 |
+| `"iframe_src"`           | `<iframe src="./file.html">`                                                                                            |
+| `"img_src"`              | `<img src="./file.png">`                                                                                                |
+| `"img_srcset"`           | `<img srcset="./file_480w.jpg 480w, ./file_800w.jpg 800w">`                                                             |
+| `"source_src"`           | `<source src="./file.mp3">`                                                                                             |
+| `"source_srcset"`        | `<source srcset="./file_480w.jpg 480w, ./file_800w.jpg 800w">`                                                          |
+| `"image_href"`           | `<image href="./file.svg">`                                                                                             |
+| `"use_href"`             | `<use href="./file.svg">`                                                                                               |
+| `"css_@import"`          | `@import "/file.css"`                                                                                                   |
+| `"css_url"`              | `background-image: url("/file.jpg")`                                                                                    |
+| `"js_import"`            | `import "./file.js"`                                                                                                    |
+| `"js_url"`               | `new URL("./file.json", import.meta.url)`                                                                               |
+| `"js_inline_content"`    | `JSON.parse("{data: 42}")`                                                                                              |
+| `"sourcemap_comment"`    | `//*# sourceMappingURL=./file.map`                                                                                      |
+| `"webmanifest_icon_src"` | icon found inside [webmanifest](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> |
+| `"package_json"`         | Represent the implicit dependency to a package.json when importing from node_modules                                    |
+
+Hooks receiving `reference` as first argument can use a special notation as shown below:
+
+
+
+
 ### urlInfo.type
 
 A string, it categorize content that can be found in `urlInfo.content`.
