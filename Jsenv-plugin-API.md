@@ -288,7 +288,7 @@ A corresponding reference object is created that looks like this:
 
 A string, each value map to a way to reference an url.
 
-| value                    | example                                                                                                                 |
+| reference.type                    | Example                                                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | `"http_request"`         | dev server receives a request                                                                                           |
 | `"entry_point"`          | build resolves an entry point, see [entryPoints](#entryPoints)                                                          |
@@ -380,7 +380,7 @@ Example of an url info object:
 
 A string, it categorize content that can be found in `urlInfo.content`.
 
-Value           | Example
+urlInfo.type    | Example
 --------------- | ---------------------------------------------------------------
 `"html"`        | `<iframe src="file.html">`
 `"css"`         | `<link rel="stylesheet" href="file.css" />`
