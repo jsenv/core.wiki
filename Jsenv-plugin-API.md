@@ -309,3 +309,26 @@ Example of an url info object:
   headers: {}, // dev server will send these headers to client during dev
 }
 ```
+
+### urlInfo.type
+
+A string, it categorize content that can be found in `urlInfo.content`.
+
+Value           | Example
+--------------- | ---------------------------------------------------------------
+`"html"`        | `<iframe src="file.html">`
+`"css"`         | `<link rel="stylesheet" href="file.css" />`
+`"js_classic"`  | `<script src="file.js">`
+`"js_module"`   | `<script type="module" src="file.js">`
+`"json"`        | `new URL("file.json", import.meta.url)`
+`"webmanifest"` | [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup>
+
+### urlInfo.subtype
+
+A string, it subcategorize the url content.
+
+Value              | Example
+------------------ | ------------------------
+`"worker"`         | `new Worker(import.meta.resolve("worker.js"))`
+`"service_worker"` | `navigator.serviceWorker.register(import.meta.resolve("sw.js"))`
+`"shared_worker"`  | `new SharedWorker(import.meta.resolve("shared_worker.js"))`
