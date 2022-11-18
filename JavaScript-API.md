@@ -260,9 +260,33 @@ Same as [startDevServer#sourcemaps](#sourcemaps) but default value is `"none"`.
 
 # startBuildServer
 
+Start a server for build files; Acts as a server for static files without any logic.
+
 ```js
 import { startBuildServer } from "@jsenv/core"
+
+const buildServer = await startBuildServer({
+  rootDirectoryUrl: new URL("./src/", import.meta.url),
+  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  port: 8000,
+})
 ```
+
+## buildDirectoryUrl
+
+A string or url leading to the directory where build files are written.
+
+## rootDirectoryUrl
+
+Same as [startDevServer#rootDirectoryUrl](#rootDirectoryUrl)
+
+## port
+
+Same as [startDevServer#port](#port)
+
+## protocol
+
+Same as [startDevServer#protocol](#protocol)
 
 # executeTestPlan
 
