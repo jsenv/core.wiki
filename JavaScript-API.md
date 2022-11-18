@@ -274,7 +274,7 @@ const buildServer = await startBuildServer({
 
 ## buildDirectoryUrl
 
-A string or url leading to the directory where build files are written.
+A string or url leading to the directory where build files are written. This parameter is **required**.
 
 ## rootDirectoryUrl
 
