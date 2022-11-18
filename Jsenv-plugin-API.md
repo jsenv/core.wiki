@@ -284,32 +284,6 @@ A corresponding reference object is created that looks like this:
 }
 ```
 
-## urlInfo
-
-An object representing a resource and its content.
-
-Resource content is populated by [fetchUrlContent](#fetchUrlContent).
-Content can be transformed during [transformUrlContent](#transformUrlContent).
-
-Example of an url info object:
-
-```js
-{
-  url: "file:///Users/dmail/demo/main.js",
-  contentType: "text/javascript",
-  type: "js_module",
-  isWatched: true,
-  content: `import "./file.js"`,
-  contentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
-  dependencies: new Set(["file:///Users/dmail/demo/file.js"]),
-  dependents: new Set(["file:///Users/dmail/demo/main.html"]),
-  sourcemap: null,
-  originalContent: `import "./file.js"`,
-  originalContentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
-  headers: {}, // dev server will send these headers to client during dev
-}
-```
-
 ### reference.type
 
 A string, each value map to a way to reference an url.
@@ -339,8 +313,68 @@ A string, each value map to a way to reference an url.
 
 Hooks receiving `reference` as first argument can use a special notation as shown below:
 
+```js
+return {
+  name: "my_plugin",
+  resolveUrl: (reference) => {
+    if (reference.type === "js_import") {
+      console.log("js_import")
+    }
+    else if (reference.type === "js_url") {
+      console.log("js_url")
+    }
+    else {
+      console.log("something else")
+    }
+  }
+}
+```
+
+Can be written as follows:
+
+```js
+return {
+  name: "my_plugin",
+  resolveUrl: { 
+    js_import: (reference) => {
+      console.log("js_import")
+    },
+    js_url: (reference) => {
+      console.log("js_url")
+    },
+    "*": (reference) => {
+      onsole.log("something else")
+    }
+  }
+}
+```
 
 
+## urlInfo
+
+An object representing a resource and its content.
+
+Resource content is populated by [fetchUrlContent](#fetchUrlContent).
+Content can be transformed during [transformUrlContent](#transformUrlContent).
+
+Example of an url info object:
+
+```js
+{
+  url: "file:///Users/dmail/demo/main.js",
+  contentType: "text/javascript",
+  type: "js_module",
+  isWatched: true,
+  content: `import "./file.js"`,
+  contentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
+  dependencies: new Set(["file:///Users/dmail/demo/file.js"]),
+  dependents: new Set(["file:///Users/dmail/demo/main.html"]),
+  sourcemap: null,
+  originalContent: `import "./file.js"`,
+  originalContentEtag: `"12-WVFjnh0qBV6Fmkl3MwQURkLdIwI"`,
+  headers: {}, // dev server will send these headers to client during dev
+}
+```
 
 ### urlInfo.type
 
@@ -393,7 +427,6 @@ return {
   }
 }
 ```
-
 
 ### urlInfo.subtype
 
