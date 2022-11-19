@@ -1,4 +1,4 @@
-Official jsenv plugins: written and maintained by jsenv.
+Official plugins written and maintained by jsenv.
 
 # jsenvPluginInjectGlobals
 
