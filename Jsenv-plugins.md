@@ -1,4 +1,6 @@
-## jsenvPluginInjectGlobals
+List the officials jsenv plugins (written abd maintained by jsenv organization).
+
+# jsenvPluginInjectGlobals
 
 Inject JS globals into HTML or JS file contents.
 
@@ -20,7 +22,7 @@ Enable js files to do this:
 console.log(window.__ENV__)
 ```
 
-## jsenvPluginPlaceholders
+# jsenvPluginPlaceholders
 
 Replace placeholders declared in file contents.
 
@@ -42,7 +44,7 @@ Enable js files to do this:
 console.log(__ENV__)
 ```
 
-## jsenvPluginCommonJs
+# jsenvPluginCommonJs
 
 Transform file content written in commonjs into js modules. 
 
@@ -85,7 +87,7 @@ jsenvPluginCommonJs({
 })
 ```
 
-## jsenvPluginPreact
+# jsenvPluginPreact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -104,7 +106,7 @@ export const plugins = [jsenvPluginPreact()]
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-## jsenvPluginReact
+# jsenvPluginReact
 
 ```console
 npm i --save-dev @jsenv/plugin-react
