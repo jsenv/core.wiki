@@ -1,4 +1,6 @@
-Jsenv plugins are objects that can be used to hook into jsenv.
+This page is addressed to people who seeks information on jsenv plugin internals.
+
+Jsenv plugins are objects that can be used to hook into jsenv during dev and/or build.
 Example of a jsenv plugin: 
 
 ```js
