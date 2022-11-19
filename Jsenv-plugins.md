@@ -1,5 +1,11 @@
 Official plugins written and maintained by jsenv.
 
+- [jsenvPluginInjectGlobals](#jsenvPluginInjectGlobals)
+- [jsenvPluginPlaceholders](#jsenvPluginPlaceholders)
+- [jsenvPluginCommonJs](#jsenvPluginCommonJs)
+- [jsenvPluginPreact](#jsenvPluginPreact)
+- [jsenvPluginReact](#jsenvPluginReact)
+
 # jsenvPluginInjectGlobals
 
 Inject JS globals into HTML or JS file contents.
