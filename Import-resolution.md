@@ -1,7 +1,7 @@
 Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file:
 
 ```css
-background-image: url(./bunny.jpg);
+background-image: url("./bunny.jpg");
 ```
 
 is resolved by standard url resolution:
