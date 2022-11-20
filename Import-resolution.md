@@ -1,10 +1,22 @@
-Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file is resolved by standard url resolution: `new URL("./bunny.png", baseUrl)`.
+Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file:
 
 ```css
 background-image: url(./bunny.jpg);
 ```
+
+is resolved by standard url resolution:
+
+```js
+new URL("./bunny.png", baseUrl)
+```
  
-Inside js modules, the url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
+Inside js modules url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
+
+Example of js module reference:
+
+```js
+import { something } from "amazing-package"
+```
 
 # Node ESM resolution
 
