@@ -45,7 +45,7 @@ If you don't use NPM packages you can disable node esm resolution
 import { startDevServer } from "@jsenv/core"
 
 await startDevServer({
-  rootDirectoryUrl: new URL('../', import.meta.url),
+  rootDirectoryUrl: new URL("../", import.meta.url),
 + urlResolution: {
 +    js_module: { node_esm: false },
 + },
@@ -66,7 +66,7 @@ import "./file"
 import "./file.js"
 ```
 
-If not needed, magic file extension can be disabled.
+If not needed, magic redirection can be disabled.
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -78,4 +78,4 @@ await startDevServer({
 ```
 
 > **Warning**
-> File system magic redirection must be enabled when dependencies are using import without extensions.
+> File system magic redirection must be enabled if a dependency (code inside node_modules) is using import without extensions.
