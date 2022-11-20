@@ -1,4 +1,9 @@
-Jsenv resolve url found in files like a browser would: `new URL(specifier, baseUrl)`.  
+Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file is resolved by standard url resolution: `new URL("./bunny.png", baseUrl)`.
+
+```css
+background-image: url(./bunny.jpg);
+```
+ 
 Inside js modules, the url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
 
 # Node ESM resolution
