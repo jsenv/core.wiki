@@ -37,14 +37,15 @@ Inside HTML files the following way to reference files are supported:
   <head>
     <title>Title</title>
     <meta charset="utf-8" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto"
-      crossorigin="anonymous"
-    />
     <link rel="preload" href="./image.jpg" />
     <link rel="preload" href="./script.js" as="script" />
     <link rel="modulepreload" href="./module.js" />
+    <link
+      rel="stylesheet"
+    
+  href="https://fonts.googleapis.com/css2?family=Roboto"
+      crossorigin="anonymous"
+    />
   </head>
 
   <body>
@@ -72,7 +73,7 @@ Inside CSS files the following ways to reference files are supported:
 @import "./file.css";
 
 body {
-  background-image: url(../../logo.png);
+  background-image: url(./logo.png);
 }
 ```
 
