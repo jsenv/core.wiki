@@ -140,7 +140,7 @@ Or
 
 Depending how the worker file is written one of the 2 solutions below must be used
 
-### Classic worker
+1. Classic worker
 
 ```js
 const worker = new Worker(
@@ -148,14 +148,7 @@ const worker = new Worker(
 )
 ```
 
-Or
-
-```diff
--   new URL("/worker.js", import.meta.url)
-+   import.meta.resolve("/worker.js")
-```
-
-### Module worker
+2. Module worker
 
 ```js
 const worker = new Worker(
@@ -164,8 +157,14 @@ const worker = new Worker(
 )
 ```
 
-
 Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
+
+Here again `import.meta.resolve` can be used
+
+```diff
+-   new URL("/worker.js", import.meta.url)
++   import.meta.resolve("/worker.js")
+```
 
 ## JSON import assertion
 
