@@ -55,7 +55,7 @@ Array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev serv
 
 Object that can be used to customize group of files displayed by dev server root page.
 
-By default, when dev server is requested at the root url (/) it serves an HTML page listing a subset of files from the root directory. This behaviour is resumed in the following screenshot:
+By default, when dev server is requested at the root url (/) it serves an HTML page listing a subset of files from the root directory. This behaviour is explained in the following screenshot:
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
 
