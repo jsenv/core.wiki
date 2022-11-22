@@ -24,7 +24,7 @@ You need to do the following:
 
 ## 1. Check package exports
 
-The way to use a NPM package depends on how it's written. Especially the file you will import from this package.
+The way to use a NPM package depends on how it's written. Especially the file that will imported from this package.
 
 Check the files exported by the package, how they are written and deduce the module format.
 
@@ -46,7 +46,7 @@ Nothing special to do, can be imported directly.
 
 ### CommonJS
 
-A browser cannot execute code written in CommonJS, it was invented by and for Node.js. You need to convert code to import/export.
+A browser cannot execute code written in CommonJS, it was invented by and for Node.js. Code must be converted to import/export.
 
 ```console
 npm install --save-dev @jsenv/plugin-commonjs
@@ -78,10 +78,9 @@ const jquery = window.$
 
 #### Global and this 
 
-In a js module this at the top level is undefined.<br />
-Because of this some packages throw when imported with an error saying `Cannot set property 'xxx' of undefined`.
+Some packages throw when imported with an error saying `Cannot set property 'xxx' of undefined`. This happens because, in a js module, this at the top level is undefined.
 
-This happens for hls.js for instance, see [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup>.
+See [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup> for example.
 
 In this situation `?as_js_module` can be added as shown below:
 
