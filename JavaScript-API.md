@@ -73,7 +73,7 @@ Boolean that can be used to prevent autoreload when a file changes. It controls 
 
 ## clientFiles
 
-Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of :
+Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of:
 
 ```json
 {
@@ -97,7 +97,7 @@ The default value is `"inline"`
 
 # build
 
-Generate an optimized version of source files into a directory.
+Generates an optimized version of source files into a directory.
 
 ```js
 import { build } from "@jsenv/core"
@@ -203,7 +203,7 @@ Effect of disabling versioning on a js module:
 
 ## versioningMethod
 
-When versioningMethod is not specified the version is injected as url search param
+When versioningMethod is not specified, the version is injected as url search param
 
 ```js
 import "/js/file.js?v=16e5f70d"
