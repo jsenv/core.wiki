@@ -31,7 +31,8 @@ Number listened by the dev server (default is 3456). `0` listen a random availab
 
 ## protocol
 
-`"http"` or `"https"` (default is `"http"`). Can be used to start dev server in https:
+`"http"` or `"https"`, default is `"http"`.
+In order to enable https on the dev server, use `protocol`, `certificate` and `privateKey` together as follow:
 
 ```js
 import { startDevServer } from "@jsenv/core"
