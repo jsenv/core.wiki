@@ -9,7 +9,7 @@ For a concrete usage example, see [create-jsenv/demo-web/scripts/](https://githu
 
 # startDevServer
 
-Starts a server for source files; saving a source file trigger a partial or full page reload.
+Starts a server for source files; saving a source file triggers a partial or full page reload.
 
 ```js
 import { startDevServer } from "@jsenv/core"
