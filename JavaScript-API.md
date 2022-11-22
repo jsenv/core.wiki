@@ -73,7 +73,7 @@ Boolean that can be used to prevent autoreload when a file changes. It controls 
 
 ## clientFiles
 
-Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of 
+Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of :
 
 ```json
 {
@@ -85,7 +85,7 @@ Object used to configure the list of files watched by the dev server. This param
 
 ## sourcemaps
 
-Dev server generate source mappings and put a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
+Dev server generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
 | Value      | Description                                                                    |
 | ---------- | ------------------------------------------------------------------------------ |
