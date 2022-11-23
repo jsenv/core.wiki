@@ -40,11 +40,11 @@ If several format are available, choose the one you want to use.
 
 According to module format deduced at step 1, do one of the following:
 
-### ESModule
+### 2.1 ESModule
 
 Nothing special to do, can be imported directly.
 
-### CommonJS
+### 2.2 CommonJS
 
 A browser cannot execute code written in CommonJS, it was invented by and for Node.js. Code must be converted to import/export.
 
@@ -66,7 +66,7 @@ export const plugins = [
 
 Read more in [jsenvPluginCommonJs](Jsenv-plugins#jsenvplugincommonjs)
 
-### Global
+### 2.3 Global
 
 Import and simply read what was written on `window`. As in the example below applied to jQuery.
 
@@ -76,7 +76,7 @@ import "jquery"
 const jquery = window.$
 ```
 
-#### Global and this 
+#### 2.3.1 Global and this 
 
 Some packages throw when imported with an error saying `Cannot set property 'xxx' of undefined`. This happens because, in a js module, this at the top level is undefined.
 
@@ -93,10 +93,10 @@ window.Hls
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="Browser-support">< Browser support</a>
+   <a href="F)-Dev-mode-and-variables">< F) Dev mode and variables</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="Jsenv-plugins">> Jsenv plugins</a>
+   <a href="H)-Jsenv-plugins">> H) Jsenv plugins</a>
   </td>
  </tr>
 <table>
