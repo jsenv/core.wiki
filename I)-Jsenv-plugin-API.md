@@ -83,7 +83,7 @@ export const createMyPlugin = () => {
 ```
 
 Finally when `init` returns `false` the plugin will be ignored.
-This allows to control if a plugin applies according to [context](#context).
+This allows to control if a plugin applies according to [2.1 context](#21-context).
 
 ## 1.4 resolveUrl
 
@@ -294,7 +294,7 @@ A string, each value map to a way to reference an url.
 | reference.type                    | Example                                                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | `"http_request"`         | dev server receives a request                                                                                           |
-| `"entry_point"`          | build resolves an entry point, see [entryPoints](#entryPoints)                                                          |
+| `"entry_point"`          | build resolves an entry point, see [B) JavaScript API 2.3 Entry points](B\)-JavaScript-API#23-entrypoints)                                                          |
 | `"link_href"`            | `<link href="./favicon.ico">`                                                                                           |
 | `"script_src"`           | `<script src="./file.js">`                                                                                              |
 | `"a_href"`               | `<a href="./file.pdf">`                                                                                                 |
