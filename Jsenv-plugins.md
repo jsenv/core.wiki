@@ -131,3 +131,14 @@ export const plugins = [jsenvPluginReact()]
 3. Inject `import { jsx } from "react/jsx-runtime"` in jsx files during build
 4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
 5. Transpiles react packages from commonjs to js modules
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="NPM-package">< NPM package</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="Jsenv-plugin-API">> Jsenv plugin API</a>
+  </td>
+ </tr>
+<table>
