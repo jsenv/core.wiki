@@ -357,8 +357,8 @@ return {
 
 An object representing a resource and its content.
 
-Resource content is populated by [fetchUrlContent](#fetchUrlContent).
-Content can be transformed during [transformUrlContent](#transformUrlContent).
+Resource content is populated by [1.6 fetchUrlContent](#16-fetchUrlContent).
+Content can be transformed during [1.7 transformUrlContent](#17-transformUrlContent).
 
 Example of an url info object:
 
