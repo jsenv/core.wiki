@@ -27,13 +27,13 @@ In this code a few methods are receiving arguments:
 - [reference](#reference)
 - [urlInfo](#urlInfo)
 
-# Properties
+# 1. Properties
 
-## name
+## 1.1 name
 
 The name of the plugin, used for log and debug purposes.
 
-## appliesDuring
+## 1.2 appliesDuring
 
 Controls if the plugin applies or is ignored.
 
@@ -45,7 +45,7 @@ Controls if the plugin applies or is ignored.
 
 If `appliesDuring` is not set or is `undefined`, the plugin will apply during dev and build (same as `*`)
 
-## initilization
+## 1.3 init and destroy
 
 Usually the logic around the plugin goes at the beginning of the factory function
 
@@ -84,7 +84,7 @@ export const createMyPlugin = () => {
 Finally when `init` returns `false` the plugin will be ignored.
 This allows to control if a plugin applies according to [context](#context).
 
-## resolveUrl
+## 1.4 resolveUrl
 
 Controls how a reference is resolved to an url. Among other things, this is used internally to implement node module resolution.
 
@@ -108,7 +108,7 @@ The resolved url will be updated in the code meaning the plugin above has the fo
 + import "/node_modules/react/index.js"
 ```
 
-## redirectUrl
+## 1.5 redirectUrl
 
 Allow to redirect a resolved url. Among other things, this is used internally to implement filesystem magic redirection (auto append file extension).
 
@@ -132,7 +132,7 @@ The plugin above has the following effect on code:
 + import "file.js"
 ```
 
-## fetchUrlContent
+## 1.6 fetchUrlContent
 
 Retrieve a content + contentType from an url. Among other things, this is used internally to read file from disk.
 
@@ -155,7 +155,7 @@ export const createMyPlugin = () => {
 }
 ```
 
-## transformUrlContent
+## 1.7 transformUrlContent
 
 Allow to modify the original content fetched from an url. This could typically be used to transform JSX into js.
 
@@ -182,7 +182,7 @@ Enabling the plugin above would transform code as follows:
 + console.log("bar")
 ```
 
-## transformUrlSearchParams
+## 1.8 transformUrlSearchParams
 
 This hook allow to inject url search params into a reference.
 
@@ -208,7 +208,7 @@ Enabling the plugin above would transform code as follows:
 + import "./demo.js?foo=bar"
 ```
 
-## formatUrl
+## 1.9 formatUrl
 
 This hook allow to control the final url that will be in the code.
 
@@ -232,9 +232,9 @@ Enabling the plugin above would transform code as follows:
 + import "./dist/demo.js"
 ```
 
-# Arguments
+# 2. Arguments
 
-## context
+## 2.1 context
 
 It is an object containing some useful information. See some examples below:
 
@@ -258,7 +258,7 @@ export const createAJsenvPlugin = () => {
 }
 ```
 
-## reference
+## 2.2 reference
 
 
 An object representing a reference to an url.
@@ -286,7 +286,7 @@ A corresponding reference object is created that looks like this:
 }
 ```
 
-### reference.type
+### 2.2.1 reference.type
 
 A string, each value map to a way to reference an url.
 
@@ -352,7 +352,7 @@ return {
 ```
 
 
-## urlInfo
+## 2.3 urlInfo
 
 An object representing a resource and its content.
 
@@ -378,7 +378,7 @@ Example of an url info object:
 }
 ```
 
-### urlInfo.type
+### 2.3.1 urlInfo.type
 
 A string, it categorize content that can be found in `urlInfo.content`.
 
@@ -430,7 +430,7 @@ return {
 }
 ```
 
-### urlInfo.subtype
+### 2.3.2 urlInfo.subtype
 
 A string or `undefined`.
 
