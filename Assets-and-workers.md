@@ -1,7 +1,7 @@
 <table>
  <tr>
   <td width="2000px" align="left">
-   <a href="Assets-and-workers">< Assets and workers</a>
+   <a href="JavaScript-API">< JavaScript API</a>
   </td>
   <td nowrap width="2000px" align="right">
    <a href="Import-resolution">> Import resolution</a>
