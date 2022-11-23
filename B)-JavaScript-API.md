@@ -49,7 +49,7 @@ startDevServer({
 
 ## 1.4 plugins
 
-Array of custom [jsenv plugins](Jsenv-plugins) that will be used by the dev server while serving files.
+Array of custom [jsenv plugins](H\)-Jsenv-plugins) that will be used by the dev server while serving files.
 
 ## 1.5 explorer
 
@@ -132,7 +132,7 @@ This parameter can also be passed to startDevServer, in that case dev server use
 
 ## 2.5 plugins
 
-Array of custom [jsenv plugins](https://github.com/jsenv/jsenv-core/wiki/Jsenv-plugins) that will be used while building files.
+Array of custom [jsenv plugins](H\)-Jsenv-plugins) that will be used while building files.
 
 ## 2.6 bundling
 
