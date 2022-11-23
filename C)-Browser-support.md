@@ -101,7 +101,7 @@ the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>â†
    <a href="B)-JavaScript-API">< B) JavaScript API</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="D)-NPM-package">> D) NPM package</a>
+   <a href="D)-Assets-and-workers">> D) Assets and workers</a>
   </td>
  </tr>
 <table>
