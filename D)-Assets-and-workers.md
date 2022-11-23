@@ -77,7 +77,7 @@ body {
 ```
 
 > **Note**  
-> "@import" cannot be used with [CSS import assertion](#CSS-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed
+> "@import" cannot be used with [4.1 CSS import assertion](#41-css-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed<sup>↗</sup>
 
 # 4. JS module
 
