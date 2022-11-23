@@ -4,7 +4,7 @@
    <a href="Home">< Home</a>
   </td>
   <td nowrap width="2000px" align="right">
-   <a href="JavaScript-API">> JavaScript-API</a>
+   <a href="JavaScript-API">> JavaScript API</a>
   </td>
  </tr>
 <table>
