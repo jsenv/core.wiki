@@ -83,10 +83,10 @@ await startDevServer({
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="Assets-and-workers">< Assets and workers</a>
+   <a href="D)-Assets-and-workers">< D) Assets and workers</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="Browser-support">> Browser support</a>
+   <a href="F)-Dev-mode-and-variables">> F) Dev mode and variables</a>
   </td>
  </tr>
 <table>
