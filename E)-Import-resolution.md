@@ -10,7 +10,7 @@ is resolved by standard url resolution:
 new URL("./bunny.png", baseUrl)
 ```
  
-Inside js modules url resolution is augmented with [Node ESM resolution](#node-esm-resolution) and [FileSystem magic redirection](#filesystem-magic-redirection).
+Inside js modules url resolution is augmented with [1. Node ESM resolution](#1-node-esm-resolution) and [2. FileSystem magic redirection](#2-filesystem-magic-redirection).
 
 Example of js module reference:
 
@@ -18,7 +18,7 @@ Example of js module reference:
 import { something } from "amazing-package"
 ```
 
-# Node ESM resolution
+# 1. Node ESM resolution
 
 Without it, the code below would throw in a browser:
 
@@ -52,7 +52,7 @@ await startDevServer({
 })
 ```
 
-# FileSystem magic redirection
+# 2. FileSystem magic redirection
 
 The code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
