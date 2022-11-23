@@ -1,14 +1,3 @@
-<table>
- <tr>
-  <td width="2000px" align="left">
-   <a href="Assets-and-workers">< Assets and workers</a>
-  </td>
-  <td nowrap width="2000px" align="right">
-   <a href="Browser-support">> Browser support</a>
-  </td>
- </tr>
-<table>
-
 Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file:
 
 ```css
@@ -90,3 +79,14 @@ await startDevServer({
 
 > **Warning**
 > File system magic redirection must be enabled if a dependency (code inside node_modules) is using import without extensions.
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="Assets-and-workers">< Assets and workers</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="Browser-support">> Browser support</a>
+  </td>
+ </tr>
+<table>
