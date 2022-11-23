@@ -1,4 +1,4 @@
-# import.meta.dev
+# 1. import.meta.dev
 
 ```js
 if (import.meta.env) {
@@ -9,7 +9,7 @@ else {
 }
 ```
 
-# JS Globals
+# 2. JS Globals
 
 ```js
 console.log(window.__BACKEND_URL__)
@@ -46,7 +46,7 @@ export const plugins = [
      console.log(window.__BACKEND_URL__)
    ```
 
-# Placeholders
+# 3. Placeholders
 
 ```js
 console.log(__DEMO_PLACEHOLDER__)
@@ -70,7 +70,7 @@ export const plugins = [
 ```
 
 - The code above assumes js file containing placeholders is named "demo.js"
-- `plugins` must be passed to [startDevServer](JavaScript-API#startDevServer) and [build](JavaScript-API#build).
+- `plugins` must be passed to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 
 
 
