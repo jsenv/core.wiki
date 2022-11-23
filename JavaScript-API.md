@@ -291,15 +291,15 @@ A string or url leading to the directory where build files are written. This par
 
 ## 3.2 rootDirectoryUrl
 
-Same as [startDevServer#rootDirectoryUrl](#rootDirectoryUrl)
+Same as [startDevServer#rootDirectoryUrl](#11-rootDirectoryUrl)
 
 ## 3.3 port
 
-Same as [startDevServer#port](#2-1-port)
+Same as [startDevServer#port](#12-port)
 
 ## 3.4 protocol
 
-Same as [startDevServer#protocol](#protocol)
+Same as [startDevServer#protocol](#13-protocol)
 
 # 4. executeTestPlan
 
@@ -318,9 +318,10 @@ await executeTestPlan({
 })
 ```
 
-☝️ Code above execute all files endings by `".test.html"` on chromium (uses [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> to start a headless chromium)
+☝️ Code above execute all files endings by `".test.html"` on chromium. 
+[playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used to start a headless chromium.
 
-## 4.1 Executing files on Node.js
+## 4.1 Executing on Node.js
 
 ``` js
 import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
@@ -335,9 +336,9 @@ await executeTestPlan({
 })
 ``` 
 
-## 4.2 Executing files on more browsers
+## 4.2 Executing on more browsers
 
-```diff
+```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/core"
 
 await executeTestPlan({
