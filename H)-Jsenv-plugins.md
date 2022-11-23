@@ -6,7 +6,7 @@ Official plugins written and maintained by jsenv.
 - [4. jsenvPluginPreact](#4-jsenvPluginPreact)
 - [5. jsenvPluginReact](#5-jsenvPluginReact)
 
-Reminder: plugins are enabled via `plugins` parameter of [startDevServer](JavaScript-API#plugins) and [build](JavaScript-API#plugins-1) functions.
+Reminder: plugins are enabled via `plugins` parameter of [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 
 # 1. jsenvPluginInjectGlobals
 
