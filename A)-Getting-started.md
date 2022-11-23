@@ -32,7 +32,7 @@ This command is just a convenient way to copy files into a directory. Check [cre
    <a href="Home">< Home</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="JavaScript-API">> JavaScript API</a>
+   <a href="B)-JavaScript-API">> B) JavaScript API</a>
   </td>
  </tr>
 <table>
