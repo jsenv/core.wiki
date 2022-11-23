@@ -33,7 +33,7 @@ export const plugins = [
 ```
 
 - The code above assumes your project have an html file named "main.html".
-- `plugins` must be passed to [startDevServer](JavaScript-API#startDevServer) and [build](JavaScript-API#build).
+- `plugins` must be passed to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 - Injecting globals into an HTML file results into a script tag injected asap (in `<head>`).
    ```diff
    + <script>
