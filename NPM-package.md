@@ -93,7 +93,7 @@ window.Hls
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="NPM-package">< NPM package</a>
+   <a href="Browser-support">< Browser support</a>
   </td>
   <td width="2000px" align="right" nowrap>
    <a href="Jsenv-plugins">> Jsenv plugins</a>
