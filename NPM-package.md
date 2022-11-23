@@ -89,3 +89,14 @@ import "hls.js?as_js_module"
 
 window.Hls
 ```
+
+<table>
+ <tr>
+  <td width="2000px" align="left">
+   <a href="NPM-package">< NPM package</a>
+  </td>
+  <td nowrap width="2000px" align="right">
+   <a href="Jsenv-plugins">> Jsenv plugins</a>
+  </td>
+ </tr>
+<table>
