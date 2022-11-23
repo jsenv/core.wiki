@@ -127,7 +127,7 @@ Object describing project entry points. Keys are relative path leading to files,
 
 Object describing the desired compatibility with runtime versions. 
 Code generated will be compatible with the version of these runtimes.
-Read more in [Browser-support#after-build](Browser-support#after-build).
+Read more in [C) Browser-support](C\)-Browser-support#2-after-build).
 This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
 ## 2.5 plugins
