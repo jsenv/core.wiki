@@ -1,17 +1,3 @@
-<table>
- <tr>
-  <td nowrap width="2000px" align="left">
-   <a href="Import-resolution">< Import resolution</a>
-  </td>
-  <td nowrap align="center">
-    Browser suppport  
-  </td>
-  <td nowrap width="2000px" align="right">
-   <a href="NPM package">> Import resolution</a>
-  </td>
- </tr>
-<table>
-
 Jsenv browser support splits into "during dev" and "after build".
 By default support after build is the same as during dev.
 But support after build can be extended by configuration.
@@ -108,3 +94,14 @@ Jsenv do not handle polyfills.
 
 For example to be compatible with browsers that do not support Promise,
 the Promise polyfill must be added (suggestion: using https://polyfill.io)
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="Import-resolution">< Import resolution</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="NPM-package">> NPM package</a>
+  </td>
+ </tr>
+<table>
