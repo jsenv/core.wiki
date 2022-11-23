@@ -1,14 +1,3 @@
-<table>
- <tr>
-  <td width="2000px" align="left">
-   <a href="Getting started">< Getting started</a>
-  </td>
-  <td nowrap width="2000px" align="right">
-   <a href="Assets-and-workers">> Assets and workers</a>
-  </td>
- </tr>
-<table>
-
 The JavaScript API is constituted by 4 functions:
 
 - [1. startDevServer](#1-startDevServer)
@@ -373,4 +362,15 @@ await executeTestPlan({
 ```
 
 ☝️ Code above changes the default allocated time to 60s.
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="Getting started">< Getting started</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="Assets-and-workers">> Assets and workers</a>
+  </td>
+ </tr>
+<table>
  
