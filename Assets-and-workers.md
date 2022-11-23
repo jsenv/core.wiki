@@ -1,3 +1,14 @@
+<table>
+ <tr>
+  <td width="2000px" align="left">
+   <a href="Assets-and-workers">< Assets and workers</a>
+  </td>
+  <td nowrap width="2000px" align="right">
+   <a href="Import-resolution">> Import resolution</a>
+  </td>
+ </tr>
+<table>
+
 Or how to reference files within a file.
 
 # General notes
@@ -42,8 +53,7 @@ Inside HTML files the following way to reference files are supported:
     <link rel="modulepreload" href="./module.js" />
     <link
       rel="stylesheet"
-    
-  href="https://fonts.googleapis.com/css2?family=Roboto"
+      href="https://fonts.googleapis.com/css2?family=Roboto"
       crossorigin="anonymous"
     />
   </head>
