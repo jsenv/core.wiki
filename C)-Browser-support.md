@@ -93,15 +93,15 @@ For these reasons jsenv generates a single `<script>` tag.
 Jsenv do not handle polyfills.
 
 For example to be compatible with browsers that do not support Promise,
-the Promise polyfill must be added (suggestion: using https://polyfill.io)
+the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>↗</sup>)
 
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="Import-resolution">< Import resolution</a>
+   <a href="B)-JavaScript-API">< B) JavaScript API</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="NPM-package">> NPM package</a>
+   <a href="D)-NPM-package">> D) NPM package</a>
   </td>
  </tr>
 <table>
