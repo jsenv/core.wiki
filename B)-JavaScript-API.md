@@ -366,10 +366,10 @@ await executeTestPlan({
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="Getting started">< Getting started</a>
+   <a href="A)-Getting started">< A) Getting started</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="Assets-and-workers">> Assets and workers</a>
+   <a href="C)-Assets-and-workers">> C) Assets and workers</a>
   </td>
  </tr>
 <table>
