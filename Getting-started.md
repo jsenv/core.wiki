@@ -1,15 +1,3 @@
-<table>
- <tr>
-  <td width="2000px" align="left">
-   <a href="Home">< Home</a>
-  </td>
-  <td nowrap width="2000px" align="right">
-   <a href="JavaScript-API">> JavaScript API</a>
-  </td>
- </tr>
-<table>
-
-
 The following command can be used to create a jsenv project on a machine.
 
 ```console
@@ -38,6 +26,15 @@ The following commands can be used to skip the prompt
 
 This command is just a convenient way to copy files into a directory. Check [create-jsenv/demo-web](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> to see an example of files constituting a demo.
 
-
+<table>
+ <tr>
+  <td width="2000px" align="left">
+   <a href="Home">< Home</a>
+  </td>
+  <td nowrap width="2000px" align="right">
+   <a href="JavaScript-API">> JavaScript API</a>
+  </td>
+ </tr>
+<table>
 
 
