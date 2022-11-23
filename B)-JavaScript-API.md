@@ -258,7 +258,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ## 2.12 sourcemaps
 
-Same as [startDevServer#sourcemaps](#sourcemaps) but default value is `"none"`.
+Same as [1.9 sourcemaps](#19-sourcemaps) but default value is `"none"`.
 
 # 3. startBuildServer
 
@@ -280,15 +280,15 @@ A string or url leading to the directory where build files are written. This par
 
 ## 3.2 rootDirectoryUrl
 
-Same as [startDevServer#rootDirectoryUrl](#11-rootDirectoryUrl)
+Same as [1.1 rootDirectoryUrl](#11-rootDirectoryUrl)
 
 ## 3.3 port
 
-Same as [startDevServer#port](#12-port)
+Same as [1.2 port](#12-port) but default port is `9779`.
 
 ## 3.4 protocol
 
-Same as [startDevServer#protocol](#13-protocol)
+Same as [1.3 protocol](#13-protocol)
 
 # 4. executeTestPlan
 
