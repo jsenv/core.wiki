@@ -72,7 +72,16 @@ export const plugins = [
 - The code above assumes js file containing placeholders is named "demo.js"
 - `plugins` must be passed to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 
-
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="E)-Import-resolution">< E) Import resolution</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="G)-NPM-package">> G) NPM package</a>
+  </td>
+ </tr>
+<table>
 
 
 
