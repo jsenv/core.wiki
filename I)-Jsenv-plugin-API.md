@@ -439,3 +439,11 @@ Value              | Example
 `"worker"`         | `new Worker(import.meta.resolve("worker.js"))`
 `"service_worker"` | `navigator.serviceWorker.register(import.meta.resolve("sw.js"))`
 `"shared_worker"`  | `new SharedWorker(import.meta.resolve("shared_worker.js"))`
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="H)-Jsenv-plugins">< H) Jsenv-plugins</a>
+  </td>
+ </tr>
+<table>
