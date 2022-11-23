@@ -1,3 +1,15 @@
+<table>
+ <tr>
+  <td width="2000px" align="left">
+   <a href="Home">< Home</a>
+  </td>
+  <td nowrap width="2000px" align="right">
+   <a href="JavaScript-API">> JavaScript-API</a>
+  </td>
+ </tr>
+<table>
+
+
 The following command can be used to create a jsenv project on a machine.
 
 ```console
