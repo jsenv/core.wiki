@@ -1,14 +1,3 @@
-<table>
- <tr>
-  <td width="2000px" align="left">
-   <a href="JavaScript-API">< JavaScript API</a>
-  </td>
-  <td nowrap width="2000px" align="right">
-   <a href="Import-resolution">> Import resolution</a>
-  </td>
- </tr>
-<table>
-
 Or how to reference files within a file.
 
 # General notes
@@ -220,3 +209,14 @@ Finally when js is inline into html, use `window.location` instead of `document.
 - const jsonUrl = new URL("./data.json", document.currentScript.src)
 + const jsonUrl = new URL('./file.json', window.location)
 ```
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="JavaScript-API">< JavaScript API</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="Import-resolution">> Import resolution</a>
+  </td>
+ </tr>
+<table>
