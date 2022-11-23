@@ -1,3 +1,14 @@
+<table>
+ <tr>
+  <td width="2000px" align="left">
+   <a href="Assets-ands-workers">< Assets and workers</a>
+  </td>
+  <td nowrap width="2000px" align="right">
+   <a href="Browser-support">> Browser support</a>
+  </td>
+ </tr>
+<table>
+
 Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file:
 
 ```css
