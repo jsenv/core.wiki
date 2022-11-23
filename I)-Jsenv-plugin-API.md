@@ -1,6 +1,7 @@
 This page is addressed to people who seeks information on jsenv plugin internals.
 
-Jsenv plugins are objects that can be used to hook into jsenv during dev and/or build. They are given via the `plugins` parameter to [startDevServer](JavaScript-API#plugins) and [build](JavaScript-API#plugins-1) functions.
+Jsenv plugins are objects that can be used to hook into jsenv during dev and/or build.
+They are given via the `plugins` parameter to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).<br />
 Example of a jsenv plugin: 
 
 ```js
@@ -23,9 +24,9 @@ export const createAJsenvPlugin = () => {
 ☝️ This plugin has no effect; it just shows all properties that have a special meaning for jsenv.
 In this code a few methods are receiving arguments:
 
-- [context](#context)
-- [reference](#reference)
-- [urlInfo](#urlInfo)
+- [2.1 context](#21-context)
+- [2.2 reference](#22-reference)
+- [2.3 urlInfo](#23-urlInfo)
 
 # 1. Properties
 
