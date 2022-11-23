@@ -28,10 +28,10 @@ This command is just a convenient way to copy files into a directory. Check [cre
 
 <table>
  <tr>
-  <td width="2000px" align="left">
+  <td width="2000px" align="left" nowrap>
    <a href="Home">< Home</a>
   </td>
-  <td nowrap width="2000px" align="right">
+  <td width="2000px" align="right" nowrap>
    <a href="JavaScript-API">> JavaScript API</a>
   </td>
  </tr>
