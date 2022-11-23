@@ -92,10 +92,10 @@ window.Hls
 
 <table>
  <tr>
-  <td width="2000px" align="left">
+  <td width="2000px" align="left" nowrap>
    <a href="NPM-package">< NPM package</a>
   </td>
-  <td nowrap width="2000px" align="right">
+  <td width="2000px" align="right" nowrap>
    <a href="Jsenv-plugins">> Jsenv plugins</a>
   </td>
  </tr>
