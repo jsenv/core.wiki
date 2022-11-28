@@ -3,6 +3,7 @@
 `import.meta.dev` can be used to make code behave differently during dev and after build.<br />
 During build code specific to dev will be removed by [rollup tree shaking](https://rollupjs.org/guide/en/#tree-shaking)<sup>↗</sup>
 
+
 ```js
 if (import.meta.env) {
   console.log("during dev") // logged when executing source files
@@ -23,7 +24,7 @@ console.log(window.__BACKEND_URL__)
 ```
 
 ☝️ Executing code above would log `undefined` by default.
-[jsenvPluginInjectGlobals](H\)-Jsenv-plugins#1-jsenvPluginInjectGlobals) can be used to set `window.__BACKEND_URL__`.
+[jsenvPluginInjectGlobals](H)-Jsenv-plugins#1-jsenvplugininjectglobals) can be used to set `window.__BACKEND_URL__`.
 
 ```js
 import { jsenvInjectGlobals } from "@jsenv/core"
