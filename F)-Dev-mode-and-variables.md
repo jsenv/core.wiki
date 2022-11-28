@@ -23,7 +23,7 @@ For example it can set `window.__BACKEND_URL__`.
 console.log(window.__BACKEND_URL__)
 ```
 
-☝️ Executing code above would log `undefined` by default.
+☝️ Executing code above would log `undefined` by default.<br />
 [jsenvPluginInjectGlobals](H\)-Jsenv-plugins#1-jsenvplugininjectglobals) can be used to set `window.__BACKEND_URL__`.
 
 ```js
