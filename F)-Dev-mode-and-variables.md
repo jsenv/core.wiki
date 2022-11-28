@@ -24,7 +24,7 @@ console.log(window.__BACKEND_URL__)
 ```
 
 ☝️ Executing code above would log `undefined` by default.
-[jsenvPluginInjectGlobals](H)-Jsenv-plugins#1-jsenvplugininjectglobals) can be used to set `window.__BACKEND_URL__`.
+[jsenvPluginInjectGlobals](H\)-Jsenv-plugins#1-jsenvplugininjectglobals) can be used to set `window.__BACKEND_URL__`.
 
 ```js
 import { jsenvInjectGlobals } from "@jsenv/core"
