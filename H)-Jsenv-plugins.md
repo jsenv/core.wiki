@@ -30,10 +30,11 @@ Enable js files to do this:
 console.log(window.__ENV__)
 ```
 
-In this example variables are injected into "main.js". When variables are injected into a js file, code is inserted at the top of the file as follows:
+In this example the plugin would transform `"main.js"` file content as follows:
 
-```js
-window.__ENV__ = "dev"
+```diff
++ window.__ENV__ = "dev"
+console.log(window.__ENV__)
 ```
 
 It's also possible to inject variables into an HTML file. In that case a `<script>` tag is injected into `<head>` as follows:
@@ -43,9 +44,6 @@ It's also possible to inject variables into an HTML file. In that case a `<scrip
   window.__ENV__ = "dev"
 </script>
 ```
-
-Injecting globals into a JS file injects code at the top of the file.
-
 
 # 2. jsenvPluginPlaceholders
 
