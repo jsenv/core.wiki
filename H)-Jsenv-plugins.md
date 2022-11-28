@@ -30,7 +30,14 @@ Enable js files to do this:
 console.log(window.__ENV__)
 ```
 
-Injecting globals into an HTML file injects a script tag into `<head>`.
+In this example variables are injected into "main.js". When variables are injected into a js file, code is inserted at the top of the file as follows:
+
+```js
+window.__ENV__ = "dev"
+```
+
+It's also possible to inject variables into an HTML file. In that case a `<script>` tag is injected into `<head>` as follows:
+
 ```html
 <script>
   window.__ENV__ = "dev"
@@ -38,9 +45,7 @@ Injecting globals into an HTML file injects a script tag into `<head>`.
 ```
 
 Injecting globals into a JS file injects code at the top of the file.
-```js
-window.__ENV__ = "dev"
-```
+
 
 # 2. jsenvPluginPlaceholders
 
