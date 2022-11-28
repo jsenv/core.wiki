@@ -15,9 +15,7 @@ else {
 
 # 2. JS Globals
 
-Jsenv can inject global variables that can be used in JavaScript.
-
-For example it can set `window.__BACKEND_URL__`.
+Jsenv can be used to inject global variables to use in JavaScript. Let's see an example with `window.__BACKEND_URL__`
 
 ```js
 console.log(window.__BACKEND_URL__)
@@ -45,12 +43,15 @@ export const plugins = [
 
 # 3. Placeholders
 
+Placeholders can be used to replace a specific part of a file content.
+Let's see an example with `__DEMO_PLACEHOLDER__`
+
 ```js
 console.log(__DEMO_PLACEHOLDER__)
 ```
 
-Executing code above would throw `ReferenceError: __DEMO_PLACEHOLDER__ is not defined`.  
-But it's possible to set `__DEMO_PLACEHOLDER__` to a custom value:
+☝️ Executing code above would throw `ReferenceError: __DEMO_PLACEHOLDER__ is not defined`.  
+[jsenvPluginPlaceholders](H\)-Jsenv-plugins#2-jsenvpluginplaceholders) can be used to set `__DEMO_PLACEHOLDER__`:
 
 ```js
 import { jsenvPluginPlaceholders } from "@jsenv/core"
