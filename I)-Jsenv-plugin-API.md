@@ -1,10 +1,10 @@
-This page is addressed to people who seeks information on jsenv plugin internals.
+**Disclaimer:** This page is addressed to people who seeks information on jsenv plugin internals.
 
 Jsenv plugins are objects that can be used to hook into jsenv during dev and/or build.
-They are given via the `plugins` parameter to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).<br />
-Example of a jsenv plugin: 
+They are given via `plugins` parameter to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).<br />
 
 ```js
+// Example of a jsenv plugin
 export const createAJsenvPlugin = () => {
   return {
     name: "my_plugin",
@@ -22,11 +22,6 @@ export const createAJsenvPlugin = () => {
 ```
 
 ☝️ This plugin has no effect; it just shows all properties that have a special meaning for jsenv.
-In this code a few methods are receiving arguments:
-
-- [2.1 context](#21-context)
-- [2.2 reference](#22-reference)
-- [2.3 urlInfo](#23-urlInfo)
 
 # 1. Properties
 
@@ -60,7 +55,7 @@ export const createMyPlugin = () => {
 }
 ```
 
-In rare cases this logic depends on info available in `context`, such as `rootDirectoryUrl`.
+In rare cases this logic depends on info available in [2.1 context](#21-context), such as `rootDirectoryUrl`.
 In that case the combination of `init` and `destroy` and be used as shown below:
 
 ```js
@@ -294,7 +289,7 @@ A string, each value map to a way to reference an url.
 | reference.type                    | Example                                                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | `"http_request"`         | dev server receives a request                                                                                           |
-| `"entry_point"`          | build resolves an entry point, see [B) JavaScript API 2.3 Entry points](B\)-JavaScript-API#23-entrypoints)                                                          |
+| `"entry_point"`          | build resolves an entry point, see [entryPoints](B\)-JavaScript-API#23-entrypoints)                                                          |
 | `"link_href"`            | `<link href="./favicon.ico">`                                                                                           |
 | `"script_src"`           | `<script src="./file.js">`                                                                                              |
 | `"a_href"`               | `<a href="./file.pdf">`                                                                                                 |
@@ -393,7 +388,7 @@ urlInfo.type    | Example
 `"webmanifest"` | [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup>
 
 
-Hooks receiving `urlInfo` as first argument can use a special notation as shown below:
+Hooks receiving [2.3 urlInfo](#23-urlInfo) as first argument can use a special notation as shown below:
 
 ```js
 return {
