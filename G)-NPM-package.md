@@ -1,4 +1,4 @@
-Let's say you want to execute the following HTML using a package called "amazing-package".
+Let's say you want to execute the following HTML using a package called `"amazing-package"`.
 
 ```html
 <!DOCTYPE html>
