@@ -89,8 +89,8 @@ export const createMyPlugin = () => {
   return {
      name: "my_plugin",
      resolveUrl: (reference) => {
-        if (reference.specifier === "react") {
-          return "file:///Users/dmail/node_modules/react/index.js"
+        if (reference.specifier === "amazing-package") {
+          return "file:///Users/dmail/node_modules/amazing-package/index.js"
         }
      }
   }
@@ -100,8 +100,8 @@ export const createMyPlugin = () => {
 The resolved url will be updated in the code meaning the plugin above has the following effect on code:
 
 ```diff
-- import "react"
-+ import "/node_modules/react/index.js"
+- import "amazing-package"
++ import "/node_modules/amazing-package/index.js"
 ```
 
 ## 1.5 redirectUrl
@@ -153,7 +153,7 @@ export const createMyPlugin = () => {
 
 ## 1.7 transformUrlContent
 
-Allow to modify the original content fetched from an url. This could typically be used to transform JSX into js.
+Allow to modify the original content fetched from an url.
 
 ```js
 export const createMyPlugin = () => {
@@ -214,7 +214,7 @@ export const createMyPlugin = () => {
      name: "my_plugin",
      formatUrl: (reference) => {
         if (reference.specifier.includes("demo.js")) {
-          return "dist/demo.js"
+          return "/dist/demo.js"
         }
      }
   }
@@ -225,7 +225,7 @@ Enabling the plugin above would transform code as follows:
 
 ```diff
 - import "./demo.js"
-+ import "./dist/demo.js"
++ import "/dist/demo.js"
 ```
 
 # 2. Arguments
