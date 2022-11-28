@@ -30,16 +30,16 @@ Enable js files to do this:
 console.log(window.__ENV__)
 ```
 
-Injecting globals into an HTML file results into a script tag injected asap (in `<head>`).
-```diff
-+ <script>
-+  window.__ENV__ = "dev"
-+ </script>
+Injecting globals into an HTML file injects a script tag into `<head>`.
+```html
+<script>
+  window.__ENV__ = "dev"
+</script>
 ```
 
-Injecting globals into a JS file results into JS injected asap.
-```diff
-+ window.__ENV__ = "dev"
+Injecting globals into a JS file injects code at the top of the file.
+```js
+window.__ENV__ = "dev"
 ```
 
 # 2. jsenvPluginPlaceholders
