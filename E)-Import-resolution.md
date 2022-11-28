@@ -1,4 +1,5 @@
-Reference to files are resolved like a browser would. For example a reference to "bunny.png" in a css file:
+Reference to files are resolved like a browser would.
+<br />For example a reference to "bunny.png" in a css file:
 
 ```css
 background-image: url("./bunny.jpg");
@@ -9,14 +10,8 @@ is resolved by standard url resolution:
 ```js
 new URL("./bunny.png", baseUrl)
 ```
- 
-Inside js modules url resolution is augmented with [1. Node ESM resolution](#1-node-esm-resolution) and [2. FileSystem magic redirection](#2-filesystem-magic-redirection).
 
-Example of js module reference:
-
-```js
-import { something } from "amazing-package"
-```
+But inside js modules the url resolution is augmented with [1. Node ESM resolution](#1-node-esm-resolution) and [2. FileSystem magic redirection](#2-filesystem-magic-redirection).
 
 # 1. Node ESM resolution
 
