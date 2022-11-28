@@ -51,7 +51,7 @@ console.log(__DEMO_PLACEHOLDER__)
 ```
 
 ☝️ Executing code above would throw `ReferenceError: __DEMO_PLACEHOLDER__ is not defined`.  
-[jsenvPluginPlaceholders](H\)-Jsenv-plugins#2-jsenvpluginplaceholders) can be used to set `__DEMO_PLACEHOLDER__`:
+[jsenvPluginPlaceholders](H\)-Jsenv-plugins#2-jsenvpluginplaceholders) can be used to define `__DEMO_PLACEHOLDER__`:
 
 ```js
 import { jsenvPluginPlaceholders } from "@jsenv/core"
