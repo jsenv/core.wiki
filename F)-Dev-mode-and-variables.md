@@ -1,7 +1,7 @@
 # 1. import.meta.dev
 
 `import.meta.dev` can be used to make code behave differently during dev and after build.<br />
-During build code specific to dev will be removed by [rollup tree shaking](https://rollupjs.org/guide/en/#tree-shaking)<sup>↗</sup>
+During build code specific to dev is marked as dead and removed. 
 
 
 ```js
