@@ -18,23 +18,16 @@ import { jsenvPluginInjectGlobals } from "@jsenv/core"
 export const plugins = [
   jsenvPluginInjectGlobals({
     "./main.js": (urlInfo, context) => {
-      return { __ENV__: context.scenarios.dev ? "dev" : "build" }
+      return { __ENV__: context.dev ? "dev" : "build" }
     },
   }),
 ]
 ```
 
-Enable js files to do this:
-
-```js
-console.log(window.__ENV__)
-```
-
-In this example the plugin would transform `"main.js"` file content as follows:
+Code above transforms `"main.js"` file content as follows:
 
 ```diff
 + window.__ENV__ = "dev"
-console.log(window.__ENV__)
 ```
 
 It's also possible to inject variables into an HTML file. In that case a `<script>` tag is injected into `<head>` as follows:
@@ -55,7 +48,7 @@ import { jsenvPluginPlaceholders } from "@jsenv/core"
 export const plugins = [
   jsenvPluginPlaceholders({
     "./main.js": (urlInfo, context) => {
-      return { __ENV__: context.scenarios.dev ? "dev" : "build" }
+      return { __ENV__: context.dev ? "dev" : "build" }
     },
   }),
 ]
