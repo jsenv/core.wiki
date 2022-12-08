@@ -250,7 +250,7 @@ export const createMyPlugin = () => {
 }
 ```
 
-In the client code keepAlive events can be listened as follows:
+Event can be listened by client as follows:
 
 ```js
 window.__server_events__.listenEvents({
