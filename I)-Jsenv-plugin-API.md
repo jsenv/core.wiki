@@ -231,7 +231,7 @@ Enabling the plugin above would transform code as follows:
 + import "/dist/demo.js"
 ```
 
-# 1.10 serverEvents
+## 1.10 serverEvents
 
 This property allows send events from server to client. These events are sent using a websocket.
 
