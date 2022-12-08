@@ -17,6 +17,9 @@ export const createAJsenvPlugin = () => {
     transformUrlContent: async (urlInfo, context) => {},
     transformUrlSearchParams: (reference, context) => {},
     formatUrl: (reference, context) => {},
+    serverEvents: {
+      myEvent: ({ sendServerEvent }) => {}
+    },
   }
 }
 ```
@@ -226,6 +229,35 @@ Enabling the plugin above would transform code as follows:
 ```diff
 - import "./demo.js"
 + import "/dist/demo.js"
+```
+
+# 1.10 serverEvents
+
+This property allows send events from server to client. These events are sent using a websocket.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     serverEvents: {
+       keepAlive: ({ sendServerEvent }) => {
+         setInterval(() => {
+           sendServerEvent({ sendTime: Date.now() })
+         }, 1_000)
+       }
+     }
+  }
+}
+```
+
+In the client code keepAlive events can be listened as follows:
+
+```js
+window.__server_events__.listenEvents({
+  keepAlive: (keepAliveEvent) => {
+    console.log("received keepAlive from server at", keepAliveEvent.data.sendTime)
+  }
+})
 ```
 
 # 2. Arguments
