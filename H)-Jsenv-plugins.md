@@ -3,8 +3,9 @@ Official plugins written and maintained by jsenv.
 - [1. jsenvPluginInjectGlobals](#1-jsenvPluginInjectGlobals)
 - [2. jsenvPluginPlaceholders](#2-jsenvPluginPlaceholders)
 - [3. jsenvPluginCommonJs](#3-jsenvPluginCommonJs)
-- [4. jsenvPluginPreact](#4-jsenvPluginPreact)
-- [5. jsenvPluginReact](#5-jsenvPluginReact)
+- [4. jsenvPluginToolbar](#3-jsenvPluginToolbar)
+- [5. jsenvPluginPreact](#5-jsenvPluginPreact)
+- [6. jsenvPluginReact](#6-jsenvPluginReact)
 
 Reminder: plugins are enabled via `plugins` parameter of [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 
@@ -103,7 +104,33 @@ jsenvPluginCommonJs({
 })
 ```
 
-# 4. jsenvPluginPreact
+# 4. jsenvPluginToolbar
+
+```console
+npm i --save-dev @jsenv/plugin-toolbar
+```
+
+```js
+import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
+
+export const plugins = [jsenvPluginToolbar()]
+```
+
+This plugin will inject the jsenv toolbar on HTML files.
+By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
+
+![Title 2022-12-12 09-42-28](https://user-images.githubusercontent.com/443639/207000431-4948938b-a434-4a19-b80d-af918610382a.png)
+
+When hovering this area, a small strip is displayed
+
+![Title 2022-12-12 09-45-19](https://user-images.githubusercontent.com/443639/207000795-afa7cb84-5e7c-45ae-99e4-8150001db95e.png)
+
+It can be clicked to open the toolbar
+
+![Title 2022-12-12 09-46-14](https://user-images.githubusercontent.com/443639/207001058-3a04a103-8eaf-44ef-bd06-22b4621547dc.png)
+
+
+# 5. jsenvPluginPreact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -122,7 +149,7 @@ export const plugins = [jsenvPluginPreact()]
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-# 5. jsenvPluginReact
+# 6. jsenvPluginReact
 
 ```console
 npm i --save-dev @jsenv/plugin-react
