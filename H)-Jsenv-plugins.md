@@ -3,7 +3,7 @@ Official plugins written and maintained by jsenv.
 - [1. jsenvPluginInjectGlobals](#1-jsenvPluginInjectGlobals)
 - [2. jsenvPluginPlaceholders](#2-jsenvPluginPlaceholders)
 - [3. jsenvPluginCommonJs](#3-jsenvPluginCommonJs)
-- [4. jsenvPluginToolbar](#3-jsenvPluginToolbar)
+- [4. jsenvPluginToolbar](#4-jsenvPluginToolbar)
 - [5. jsenvPluginPreact](#5-jsenvPluginPreact)
 - [6. jsenvPluginReact](#6-jsenvPluginReact)
 
