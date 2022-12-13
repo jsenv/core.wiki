@@ -107,7 +107,7 @@ jsenvPluginCommonJs({
 # 4. jsenvPluginToolbar
 
 Inject a toolbar in html files. 
-This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change.
+This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
 
 ```console
 npm i --save-dev @jsenv/plugin-toolbar
