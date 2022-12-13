@@ -106,6 +106,9 @@ jsenvPluginCommonJs({
 
 # 4. jsenvPluginToolbar
 
+Inject a toolbar in html files. 
+This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change.
+
 ```console
 npm i --save-dev @jsenv/plugin-toolbar
 ```
@@ -116,7 +119,7 @@ import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
 export const plugins = [jsenvPluginToolbar()]
 ```
 
-This plugin will inject the jsenv toolbar on HTML files.
+
 By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
 
 ![Title 2022-12-12 09-42-28](https://user-images.githubusercontent.com/443639/207000431-4948938b-a434-4a19-b80d-af918610382a.png)
@@ -129,6 +132,17 @@ It can be clicked to open the toolbar
 
 ![Title 2022-12-12 09-46-14](https://user-images.githubusercontent.com/443639/207001058-3a04a103-8eaf-44ef-bd06-22b4621547dc.png)
 
+The toolbar is composed as follows:
+
+![Title 2022-12-13 14-03-55](https://user-images.githubusercontent.com/443639/207327042-433329a6-3008-44f1-9b36-d976d574be3d.png)
+
+| Component           | Description                                                           |
+| ------------------- | --------------------------------------------------------------------- |
+| Index button        | Link to the index page                                                |
+| Execution indicator | Displays state of this HTML page execution                           |
+| Server indicator    | Displays state of connection with jsenv dev server                    |
+| Settings button     | Button to open toolbar settings                                       |
+| Close button        | Button to close the toolbar                                           |
 
 # 5. jsenvPluginPreact
 
