@@ -81,7 +81,7 @@ await startDevServer({
    <a href="D)-Assets-and-workers">< D) Assets and workers</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="F)-Dev-mode-and-variables">> F) Dev mode and variables</a>
+   <a href="F)-NPM-package">> F) NPM package</a>
   </td>
  </tr>
 <table>
