@@ -1,28 +1,94 @@
 Official plugins written and maintained by jsenv.
 
-- [1. jsenvPluginInjectGlobals](#1-jsenvPluginInjectGlobals)
-- [2. jsenvPluginPlaceholders](#2-jsenvPluginPlaceholders)
-- [3. jsenvPluginCommonJs](#3-jsenvPluginCommonJs)
-- [4. jsenvPluginToolbar](#4-jsenvPluginToolbar)
-- [5. jsenvPluginPreact](#5-jsenvPluginPreact)
-- [6. jsenvPluginReact](#6-jsenvPluginReact)
+- [1. jsenvPluginBundling](#1-jsenvPluginBundling)
+- [2. jsenvPluginMinification](#2-jsenvPluginMinification)
+- [3. jsenvPluginGlobals](#3-jsenvPluginGlobals)
+- [4. jsenvPluginPlaceholders](#4-jsenvPluginPlaceholders)
+- [5. jsenvPluginCommonJs](#5-jsenvPluginCommonJs)
+- [6. jsenvPluginToolbar](#6-jsenvPluginToolbar)
+- [7. jsenvPluginPreact](#7-jsenvPluginPreact)
+- [8. jsenvPluginReact](#8-jsenvPluginReact)
 
 Reminder: plugins are enabled via `plugins` parameter of [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
 
-# 1. jsenvPluginInjectGlobals
+# 1. jsenvPluginBundling
+
+Boolean or object controlling if files are bundled.
+Bundling drastically reduces the number of files after build by concatenating file contents.
+The following bundlers are used: 
+
+| File type | bundler used                                                   |
+| --------- | -------------------------------------------------------------- |
+| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
+| css       | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup> |
+
+Use `false` to disable bundling for everything: 
+
+```js
+bundling: false
+```
+
+Use an object to configure what is bundled:
+
+```js
+bundling: {
+  js_module: false,
+  css: true
+}
+```
+
+# jsenvPluginMinification
+
+Boolean or object controlling if file content is minified. Minification decreases file size. The following minifiers are used. 
+
+| File type                | Minifier used                                                        |
+| ------------------------ | -------------------------------------------------------------------- |
+| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
+| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
+| css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
+| json                     | JSON.stringify                                                       |
+
+Use `false` to disable minification for everything: 
+
+```js
+minification: false
+```
+
+Use an object to configure what is minified
+
+```js
+minification: {
+  html: false,
+  css: true,
+  js_classic: true,
+  js_module: true,
+  json: false,
+  svg: false,
+}
+```
+
+# 3. jsenvPluginGlobals
 
 Inject JS globals into HTML or JS file contents.
 
-```js
-import { jsenvPluginInjectGlobals } from "@jsenv/core"
+```console
+npm i --save-dev @jsenv/plugin-globals
+```
 
-export const plugins = [
-  jsenvPluginInjectGlobals({
-    "./main.js": (urlInfo, context) => {
-      return { __ENV__: context.dev ? "dev" : "build" }
-    },
-  }),
-]
+```js
+import { startDevServer } from "@jsenv/core"
+import { jsenvPluginGlobals } from "@jsenv/plugin-globals"
+
+startDevServer({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  plugins: [
+    jsenvPluginInjectGlobals({
+      "./main.js": (urlInfo, context) => {
+        return { __ENV__: context.dev ? "dev" : "build" }
+      },
+    }),
+  ],
+})
 ```
 
 Code above transforms `"main.js"` file content as follows:
@@ -39,26 +105,30 @@ It's also possible to inject variables into an HTML file. In that case a `<scrip
 </script>
 ```
 
+It is recommended to use this plugin with both startDevServer and build in order to inject globals both during dev and during build. 
+
 # 2. jsenvPluginPlaceholders
 
 Replace placeholders declared in file contents.
 
-```js
-import { jsenvPluginPlaceholders } from "@jsenv/core"
-
-export const plugins = [
-  jsenvPluginPlaceholders({
-    "./main.js": (urlInfo, context) => {
-      return { __ENV__: context.dev ? "dev" : "build" }
-    },
-  }),
-]
+```console
+npm i --save-dev @jsenv/plugin-placeholders
 ```
 
-Enable js files to do this:
-
 ```js
-console.log(__ENV__)
+import { startDevServer } from "@jsenv/core"
+import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders"
+
+startDevServer({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  plugins: [
+    jsenvPluginPlaceholders({
+      "./main.js": (urlInfo, context) => {
+        return { __ENV__: context.dev ? "dev" : "build" }
+      },
+    }),
+  ],
+})
 ```
 
 # 3. jsenvPluginCommonJs
