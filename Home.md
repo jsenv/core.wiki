@@ -10,7 +10,7 @@ Welcome to the jsenv-core wiki!
 | [F) NPM package](F\)-NPM-package)                       | How to use a NPM package (especially commonjs)       |
 | [G) Jsenv plugins](G\)-Jsenv-plugins)                   | Official jsenv plugins                               |
 | [H) Jsenv plugin API](H\)-Jsenv-plugin-API)             | Document jsenv plugin internals                      |
-| [I) Advanced features](F\)-Advanced-features)           | Advanced features that might be useful               |
+| [I) Advanced features](I\)-Advanced-features)           | Advanced features that might be useful               |
 
 <table>
  <tr>
