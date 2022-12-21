@@ -51,6 +51,20 @@ startDevServer({
 
 Array of custom [jsenv plugins](H\)-Jsenv-plugins) that will be used by the dev server while serving files.
 
+Example:
+
+```js
+import { startDevServer } from "@jsenv/core"
+import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
+
+startDevServer({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  plugins: [
+    jsenvPluginToolbar()
+  ],
+})
+```
+
 ## 1.5 explorer
 
 Object that can be used to customize group of files displayed by dev server root page.
@@ -111,6 +125,26 @@ const buildResult = await build({
 })
 ```
 
+Minification and bundling must be activated using [2.5 plugins](#25-plugins). The resulting code looks as below:
+
+```js
+import { build } from "@jsenv/core"
+import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
+import { jsenvPluginMinification } from "@jsenv/plugin-minification"
+
+const buildResult = await build({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  entryPoints: {
+    "./src/main.html": "main.html"
+  },
+  plugins: [
+    jsenvPluginBundling(),
+    jsenvPluginMinification(),
+  ],
+})
+```
+
 ## 2.1 rootDirectoryUrl
 
 String or a url object leading to your project directory.
@@ -134,63 +168,7 @@ This parameter can also be passed to startDevServer, in that case dev server use
 
 Array of custom [jsenv plugins](H\)-Jsenv-plugins) that will be used while building files.
 
-## 2.6 bundling
-
-Boolean or object controlling if files are bundled.
-Bundling drastically reduces the number of files after build by concatenating file contents.
-The following bundlers are used: 
-
-| File type | bundler used                                                   |
-| --------- | -------------------------------------------------------------- |
-| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
-| css       | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup> |
-
-Use `false` to disable bundling for everything: 
-
-```js
-bundling: false
-```
-
-Use an object to configure what is bundled:
-
-```js
-bundling: {
-  js_module: false,
-  css: true
-}
-```
-
-## 2.7 minification
-
-Boolean or object controlling if file content is minified. Minification decreases file size. The following minifiers are used. 
-
-| File type                | Minifier used                                                        |
-| ------------------------ | -------------------------------------------------------------------- |
-| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
-| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
-| css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
-| json                     | JSON.stringify                                                       |
-
-Use `false` to disable minification for everything: 
-
-```js
-minification: false
-```
-
-Use an object to configure what is minified
-
-```js
-minification: {
-  html: false,
-  css: true,
-  js_classic: true,
-  js_module: true,
-  json: false,
-  svg: false,
-}
-```
-
-## 2.8 versioning
+## 2.6 versioning
 
 Boolean controlling if url specifiers are versioned inside build file contents.
 
@@ -201,7 +179,7 @@ Effect of disabling versioning on a js module:
 + import "/js/file.js"
 ```
 
-## 2.9 versioningMethod
+## 2.7 versioningMethod
 
 When versioningMethod is not specified, the version is injected as url search param
 
@@ -216,7 +194,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-## 2.10 assetsDirectory
+## 2.8 assetsDirectory
 
 A string representing where assets files are written in the build directory. 
 
@@ -245,7 +223,7 @@ dist/
   main.html
 ```
 
-## 2.11 base
+## 2.9 base
 
 A string used to prefix all asset url specifiers.
 
@@ -256,7 +234,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 + import "https://cdn.example.com/js/file.js"
 ```
 
-## 2.12 sourcemaps
+## 2.10 sourcemaps
 
 Same as [1.9 sourcemaps](#19-sourcemaps) but default value is `"none"`.
 
