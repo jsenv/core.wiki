@@ -131,21 +131,27 @@ startDevServer({
 })
 ```
 
-Code above transforms `"main.js"` file content as follows:
+Assuming `"main.js"` content is the following:
+
+```js
+console.log(window.__ENV__)
+```
+
+The plugin would transform file content as follows:
 
 ```diff
 + window.__ENV__ = "dev"
+console.log(window.__ENV__)
 ```
 
-It's also possible to inject variables into an HTML file. In that case a `<script>` tag is injected into `<head>` as follows:
+It's also possible to inject variables into an HTML file.
+In that case a `<script>` tag is injected into `<head>` as follows:
 
 ```html
 <script>
   window.__ENV__ = "dev"
 </script>
 ```
-
-It is recommended to use this plugin with both startDevServer and build in order to inject globals both during dev and during build. 
 
 # 4. jsenvPluginPlaceholders
 
@@ -173,7 +179,18 @@ startDevServer({
 })
 ```
 
-It is recommended to use this plugin with both startDevServer and build in order to inject globals both during dev and during build. 
+Assuming `"main.js"` content is the following:
+
+```js
+console.log(__ENV__)
+```
+
+The plugin would transform file content as follows:
+
+```diff
+- console.log(__ENV__)
++ console.log("dev")
+```
 
 # 5. jsenvPluginCommonJs
 
@@ -219,8 +236,6 @@ jsenvPluginCommonJs({
   }
 })
 ```
-
-It is recommended to use this plugin with both startDevServer and build in order to convert commonJS both during dev and during build. 
 
 # 6. jsenvPluginToolbar
 
