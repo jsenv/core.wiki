@@ -135,7 +135,7 @@ It's also possible to inject variables into an HTML file. In that case a `<scrip
 
 It is recommended to use this plugin with both startDevServer and build in order to inject globals both during dev and during build. 
 
-# 2. jsenvPluginPlaceholders
+# 4. jsenvPluginPlaceholders
 
 Replace placeholders declared in file contents.
 
@@ -159,7 +159,7 @@ startDevServer({
 })
 ```
 
-# 3. jsenvPluginCommonJs
+# 5. jsenvPluginCommonJs
 
 Transform file content written in commonjs into js modules. 
 
@@ -202,7 +202,7 @@ jsenvPluginCommonJs({
 })
 ```
 
-# 4. jsenvPluginToolbar
+# 6. jsenvPluginToolbar
 
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
@@ -242,7 +242,7 @@ The toolbar is composed as follows:
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
 
-# 5. jsenvPluginPreact
+# 7. jsenvPluginPreact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -261,7 +261,7 @@ export const plugins = [jsenvPluginPreact()]
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-# 6. jsenvPluginReact
+# 8. jsenvPluginReact
 
 ```console
 npm i --save-dev @jsenv/plugin-react
