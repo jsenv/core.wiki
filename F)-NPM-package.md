@@ -64,7 +64,7 @@ export const plugins = [
 ]
 ```
 
-Read more in [H) Jsenv plugins](H\)-Jsenv-plugins#3-jsenvPluginCommonJs)
+Read more in [G) Jsenv plugins](G\)-Jsenv-plugins#5-jsenvPluginCommonJs)
 
 ### 2.3 Global
 
