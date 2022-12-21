@@ -9,9 +9,17 @@ Official plugins written and maintained by jsenv.
 - [7. jsenvPluginPreact](#7-jsenvPluginPreact)
 - [8. jsenvPluginReact](#8-jsenvPluginReact)
 
-Reminder: plugins are enabled via `plugins` parameter of [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).
+A plugin is meant to be used either:
+- during dev
+- during build
+- during dev and build
+
+If a plugin meant to apply during dev is passed to the build function it will be ignored. Same for a plugin meant to apply during build passed to the dev server.<br />
+When a plugin is meant to apply both during dev and build, it must be passed to both [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build). 
 
 # 1. jsenvPluginBundling
+
+**applies**: only during build.
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 This plugin enables bundling on the following file types:
@@ -52,8 +60,10 @@ jsenvPluginBundling({
 
 # 2. jsenvPluginMinification
 
+**applies**: only during build.
+
 Minification decreases file size.
-This plugin enables minification on the following file types:
+This plugin enables minification during build on the following file types:
 
 | File type                | Minifier used under the hood                                         |
 | ------------------------ | -------------------------------------------------------------------- |
@@ -97,6 +107,8 @@ jsenvPluginMinification({
 
 # 3. jsenvPluginGlobals
 
+**applies**: during dev and build.
+
 Inject JS globals into HTML or JS file contents.
 
 ```console
@@ -137,6 +149,8 @@ It is recommended to use this plugin with both startDevServer and build in order
 
 # 4. jsenvPluginPlaceholders
 
+**applies**: during dev and build.
+
 Replace placeholders declared in file contents.
 
 ```console
@@ -159,7 +173,11 @@ startDevServer({
 })
 ```
 
+It is recommended to use this plugin with both startDevServer and build in order to inject globals both during dev and during build. 
+
 # 5. jsenvPluginCommonJs
+
+**applies**: during dev and build.
 
 Transform file content written in commonjs into js modules. 
 
@@ -202,7 +220,11 @@ jsenvPluginCommonJs({
 })
 ```
 
+It is recommended to use this plugin with both startDevServer and build in order to convert commonJS both during dev and during build. 
+
 # 6. jsenvPluginToolbar
+
+**applies**: only during dev.
 
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
@@ -216,7 +238,6 @@ import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
 
 export const plugins = [jsenvPluginToolbar()]
 ```
-
 
 By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
 
@@ -244,6 +265,8 @@ The toolbar is composed as follows:
 
 # 7. jsenvPluginPreact
 
+**applies**: during dev and build.
+
 ```console
 npm i --save-dev @jsenv/plugin-preact
 ```
@@ -262,6 +285,8 @@ export const plugins = [jsenvPluginPreact()]
 6. Inject name on preact hooks for preact devtools
 
 # 8. jsenvPluginReact
+
+**applies**: during dev and build.
 
 ```console
 npm i --save-dev @jsenv/plugin-react
