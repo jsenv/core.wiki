@@ -46,25 +46,9 @@ Nothing special to do, can be imported directly.
 
 ### 2.2 CommonJS
 
-A browser cannot execute code written in CommonJS, it was invented by and for Node.js. Code must be converted to import/export.
-
-```console
-npm install --save-dev @jsenv/plugin-commonjs
-```
-
-```js
-import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
-
-export const plugins = [
-  jsenvPluginCommonJs({
-    include: {
-      "/**/node_modules/amazing-package/": true,
-    },
-  }),
-]
-```
-
-Read more in [G) Jsenv plugins](G\)-Jsenv-plugins#5-jsenvPluginCommonJs)
+A browser cannot execute code written in CommonJS, it was invented by and for Node.js.
+Code must be converted to import/export.
+This can be achieved using jsenvPluginCommonJs documented in [G) Jsenv plugins](G\)-Jsenv-plugins#5-jsenvPluginCommonJs)
 
 ### 2.3 Global
 
