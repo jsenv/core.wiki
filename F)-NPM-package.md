@@ -96,7 +96,7 @@ window.Hls
    <a href="F)-Dev-mode-and-variables">< F) Dev mode and variables</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Jsenv-plugins">> H) Jsenv plugins</a>
+   <a href="H)-Jsenv-plugins">> G) Jsenv plugins</a>
   </td>
  </tr>
 <table>
