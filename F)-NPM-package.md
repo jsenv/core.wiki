@@ -77,7 +77,7 @@ window.Hls
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="F)-Dev-mode-and-variables">< F) Dev mode and variables</a>
+   <a href="E)-Import-resolution">< E) Import resolution</a>
   </td>
   <td width="2000px" align="right" nowrap>
    <a href="H)-Jsenv-plugins">> G) Jsenv plugins</a>
