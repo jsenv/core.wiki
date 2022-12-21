@@ -62,6 +62,26 @@ This plugin enables minification on the following file types:
 | css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
 | json                     | JSON.stringify                                                       |
 
+```console
+npm i --save-dev @jsenv/plugin-minification
+```
+
+```js
+import { build } from "@jsenv/core"
+import { jsenvPluginMinification } from "@jsenv/plugin-minification"
+
+const buildResult = await build({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  entryPoints: {
+    "./src/main.html": "main.html"
+  },
+  plugins: [
+    jsenvPluginMinification()
+  ],
+})
+```
+
 Use an object to configure what is minified:
 
 ```js
