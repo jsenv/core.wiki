@@ -50,7 +50,7 @@ jsenvPluginBundling({
 })
 ```
 
-# jsenvPluginMinification
+# 2. jsenvPluginMinification
 
 Minification decreases file size.
 This plugin enables minification on the following file types:
