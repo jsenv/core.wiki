@@ -282,10 +282,10 @@ export const plugins = [jsenvPluginReact()]
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="G)-NPM-package">< G) NPM package</a>
+   <a href="F)-NPM-package">< F) NPM package</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="I)-Jsenv-plugin-API">> I) Jsenv plugin API</a>
+   <a href="H)-Jsenv-plugin-API">> H) Jsenv plugin API</a>
   </td>
  </tr>
 <table>
