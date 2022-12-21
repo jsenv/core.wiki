@@ -208,7 +208,7 @@ import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 export const plugins = [
   jsenvPluginCommonJs({
     include: {
-      "./file.js": true,
+      "./main.js": true,
     }
   }),
 ]
