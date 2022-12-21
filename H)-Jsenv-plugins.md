@@ -13,58 +13,66 @@ Reminder: plugins are enabled via `plugins` parameter of [startDevServer](B\)-Ja
 
 # 1. jsenvPluginBundling
 
-Boolean or object controlling if files are bundled.
 Bundling drastically reduces the number of files after build by concatenating file contents.
-The following bundlers are used: 
+This plugin enables bundling on the following file types:
 
-| File type | bundler used                                                   |
+| File type | bundler used under the hood                                    |
 | --------- | -------------------------------------------------------------- |
 | js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
 | css       | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup> |
 
-Use `false` to disable bundling for everything: 
+```console
+npm i --save-dev @jsenv/plugin-bundling
+```
 
 ```js
-bundling: false
+import { build } from "@jsenv/core"
+import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
+
+const buildResult = await build({
+  rootDirectoryUrl: new URL("./", import.meta.url),
+  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  entryPoints: {
+    "./src/main.html": "main.html"
+  },
+  plugins: [
+    jsenvPluginBundling()
+  ],
+})
 ```
 
 Use an object to configure what is bundled:
 
 ```js
-bundling: {
+jsenvPluginBundling({
   js_module: false,
   css: true
-}
+})
 ```
 
 # jsenvPluginMinification
 
-Boolean or object controlling if file content is minified. Minification decreases file size. The following minifiers are used. 
+Minification decreases file size.
+This plugin enables minification on the following file types:
 
-| File type                | Minifier used                                                        |
+| File type                | Minifier used under the hood                                         |
 | ------------------------ | -------------------------------------------------------------------- |
 | js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
 | html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
 | css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
 | json                     | JSON.stringify                                                       |
 
-Use `false` to disable minification for everything: 
+Use an object to configure what is minified:
 
 ```js
-minification: false
-```
-
-Use an object to configure what is minified
-
-```js
-minification: {
+jsenvPluginMinification({
   html: false,
   css: true,
   js_classic: true,
   js_module: true,
   json: false,
   svg: false,
-}
+})
 ```
 
 # 3. jsenvPluginGlobals
