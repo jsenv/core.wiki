@@ -16,12 +16,7 @@ The table below presents the largest support that can be obtained.
 
 # 1. During development
 
-Using a browser not matching the browser support during dev means it will likely be unable to run the code.
-
-If you need to reproduce what happens for people using old browsers:
-
-1. Generate a build first (usually `npm run build`)
-2. Start a server for build files (usually `npm run build:serve`)
+During dev a browser matching the support should be used. Otherwise browser will likely fail to properly execute the code.
 
 # 2. After build
 
@@ -94,6 +89,10 @@ Jsenv do not handle polyfills.
 
 For example to be compatible with browsers that do not support Promise,
 the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>↗</sup>)
+
+## 2.3 Executing files after build 
+
+A simple file server can be used to serve build files and see the result of a build. Its preconfigured with command `npm run build:serve` in demos.
 
 <table>
  <tr>
