@@ -27,7 +27,7 @@ This plugin enables bundling on the following file types:
 | File type | bundler used under the hood                                    |
 | --------- | -------------------------------------------------------------- |
 | js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
-| css       | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup> |
+| css       | [lightningcss](https://lightningcss.dev/)<sup>↗</sup>          |
 
 ```console
 npm i --save-dev @jsenv/plugin-bundling
@@ -69,7 +69,7 @@ This plugin enables minification during build on the following file types:
 | ------------------------ | -------------------------------------------------------------------- |
 | js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
 | html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
-| css                      | [parcel](https://github.com/parcel-bundler/parcel)<sup>↗</sup>       |
+| css                      | [lightningcss](https://lightningcss.dev/)<sup>↗</sup>                |
 | json                     | JSON.stringify                                                       |
 
 ```console
