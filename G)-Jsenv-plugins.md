@@ -24,10 +24,10 @@ When a plugin is meant to apply both during dev and build, it must be passed to 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 This plugin enables bundling on the following file types:
 
-| File type | bundler used under the hood                                    |
-| --------- | -------------------------------------------------------------- |
-| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>         |
-| css       | [lightningcss](https://lightningcss.dev/)<sup>↗</sup>          |
+| File type | bundler used under the hood                                                |
+| --------- | -------------------------------------------------------------------------- |
+| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>                     |
+| css       | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
 
 ```console
 npm i --save-dev @jsenv/plugin-bundling
@@ -65,12 +65,12 @@ jsenvPluginBundling({
 Minification decreases file size.
 This plugin enables minification during build on the following file types:
 
-| File type                | Minifier used under the hood                                         |
-| ------------------------ | -------------------------------------------------------------------- |
-| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>               |
-| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup> |
-| css                      | [lightningcss](https://lightningcss.dev/)<sup>↗</sup>                |
-| json                     | JSON.stringify                                                       |
+| File type                | Minifier used under the hood                                               |
+| ------------------------ | -------------------------------------------------------------------------- |
+| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>                     |
+| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup>       |
+| css                      | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
+| json                     | White spaces are removed using JSON.stringify                              |
 
 ```console
 npm i --save-dev @jsenv/plugin-minification
