@@ -318,12 +318,13 @@ A corresponding reference object is created that looks like this:
 
 A string, each value map to a way to reference an url.
 
-| reference.type                    | Example                                                                                                                 |
+| reference.type           | Scenario where it gets created                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | `"http_request"`         | dev server receives a request                                                                                           |
-| `"entry_point"`          | build resolves an entry point, see [entryPoints](B\)-JavaScript-API#23-entrypoints)                                                          |
+| `"entry_point"`          | build [entryPoints](<B)-JavaScript-API#23-entrypoints>)                                                                 |
 | `"link_href"`            | `<link href="./favicon.ico">`                                                                                           |
-| `"script_src"`           | `<script src="./file.js">`                                                                                              |
+| `"style"`                | `<style>body { background: red; }<style>`                                                                               |
+| `"script"`               | `<script src="./file.js">`                                                                                              |
 | `"a_href"`               | `<a href="./file.pdf">`                                                                                                 |
 | `"iframe_src"`           | `<iframe src="./file.html">`                                                                                            |
 | `"img_src"`              | `<img src="./file.png">`                                                                                                |
@@ -336,7 +337,7 @@ A string, each value map to a way to reference an url.
 | `"css_url"`              | `background-image: url("/file.jpg")`                                                                                    |
 | `"js_import"`            | `import "./file.js"`                                                                                                    |
 | `"js_url"`               | `new URL("./file.json", import.meta.url)`                                                                               |
-| `"js_inline_content"`    | `JSON.parse("{data: 42}")`                                                                                              |
+| `"js_inline_content"`    | `new Blob([".a { color: red; }"], { type: "text/css" })`                                                                |
 | `"sourcemap_comment"`    | `//*# sourceMappingURL=./file.map`                                                                                      |
 | `"webmanifest_icon_src"` | icon found inside [webmanifest](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> |
 | `"package_json"`         | Represent the implicit dependency to a package.json when importing from node_modules                                    |
