@@ -1,4 +1,4 @@
-Welcome to the jsenv-core wiki!
+Welcome to the jsenv-core documentation wiki!
 
 | Link                                                   | Description                                          |
 | ------------------------------------------------------ | ---------------------------------------------------- |
