@@ -17,8 +17,6 @@ import { startDevServer } from "@jsenv/core"
 const devServer = await startDevServer({
   rootDirectoryUrl: new URL('./', import.meta.url),
 })
-console.log(devServer.origin)
-devServer.stop()
 ```
 
 ## 1.1 rootDirectoryUrl
@@ -73,7 +71,7 @@ By default, when dev server is requested at the root url (/) it serves an HTML p
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
 
-Passing `false` disables explorer and dev server will try to serve `index.html` instead.
+Passing `false` disables explorer and dev server will serve `index.html` instead.
 
 ## 1.6 ribbon
 
@@ -83,7 +81,7 @@ Boolean that can be used to disable orange ribbon injected on HTML files:
 
 ## 1.7 clientAutoreload
 
-Boolean that can be used to prevent autoreload when a file changes. It controls both partial reload (hot module replacement) and full reload.
+Boolean that can be used to disable browser autoreload when a file is saved/modified. It controls both partial reload (hot module replacement) and full reload.
 
 ## 1.8 clientFiles
 
@@ -162,7 +160,6 @@ Object describing project entry points. Keys are relative path leading to files,
 Object describing the desired compatibility with runtime versions. 
 Code generated will be compatible with the version of these runtimes.
 Read more in [C) Browser-support](C\)-Browser-support#2-after-build).
-This parameter can also be passed to startDevServer, in that case dev server uses it to warn in case code is supported during dev but not after build.
 
 ## 2.5 plugins
 
