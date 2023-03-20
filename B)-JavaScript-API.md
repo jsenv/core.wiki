@@ -27,19 +27,19 @@ String or url leading to your project directory. This parameter is **required**.
 
 Number listened by the dev server (default is 3456). `0` listen a random available port.
 
-## 1.3 protocol
+## 1.3 https
 
-`"http"` or `"https"`, default is `"http"`.
-In order to enable https on the dev server, use `protocol`, `certificate` and `privateKey` together as follow:
+In order to enable https on the dev server, use `https` as follow:
 
 ```js
 import { startDevServer } from "@jsenv/core"
 
 startDevServer({
   rootDirectoryUrl: new URL('./', import.meta.url),
-  protocol: "https",
-  certificate: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----",
-  privateKey: "-----BEGIN RSA PRIVATE KEY-----...'-----END RSA PRIVATE KEY-----",
+  https: {
+    certificate: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----",
+    privateKey: "-----BEGIN RSA PRIVATE KEY-----...'-----END RSA PRIVATE KEY-----",
+  },
 })
 ```
 
