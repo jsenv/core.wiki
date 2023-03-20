@@ -261,9 +261,9 @@ Same as [1.1 rootDirectoryUrl](#11-rootDirectoryUrl)
 
 Same as [1.2 port](#12-port) but default port is `9779`.
 
-## 3.4 protocol
+## 3.4 https
 
-Same as [1.3 protocol](#13-protocol)
+Same as [1.3 https](#13-https)
 
 # 4. executeTestPlan
 
