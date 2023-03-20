@@ -60,7 +60,8 @@ jsenvPluginBundling({
 
 ## 1.1 Js module chunks
 
-Build decides the number and the content of files that will be written to the build directory. It's possible to force the content of some js module files to go into specific files using `chunks`.
+The number and the content of files that will be written to the build directory is determined dynamically. It's possible to force the content of some js module files to go into specific build files using `chunks`.
+
 The code below puts content of node modules and `src/a.js` into `vendors.js`
 
 ```js
@@ -75,12 +76,6 @@ jsenvPluginBundling({
   },
 })
 ```
-
-Code found in js module files will be put into a single js module file.
-Dynamic imports are preserved, so that 
-When js module contains a dynamic import a new file is created to preserve code splitting.
-And each dynamic import will create an additional file.
-It's possible to force a subset of files to be put into a dedicated file.
 
 # 2. jsenvPluginMinification
 
