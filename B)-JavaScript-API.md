@@ -284,7 +284,9 @@ await executeTestPlan({
 
 When executing tests on browsers there is a few things to ensure:
 
-1. The following parameters must be used:
+1. `"playwright"` must be in package.json dependencies (`npm i playwright --save-dev`)
+
+2. The following parameters must be used:
 
 Param              | Description                                         | Example 
 ------------------ | --------------------------------------------------- | --------------------------------------------
@@ -292,9 +294,7 @@ testDirectoryUrl   | url to directory containing test files              | `new 
 devServerOrigin    | url listened by the dev server                      | `"http://localhost:3456"`
 devServerModuleUrl | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
 
-⚠️ The test files must be accessible to the dev server, for this reason testDirectoryUrl must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl); it can also be the same directory.
-
-2. `"playwright"` must be in package.json dependencies (`npm i playwright --save-dev`)
+⚠️ testDirectoryUrl must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl) (or be the same directory). This is because dev server will be used to run tests, so test files must be accessible to the dev server.
 
 ## 4.2 Executing on Node.js
 
