@@ -296,24 +296,7 @@ devServerModuleUrl | url of the file responsible to start the dev server | `new 
 
 ⚠️ testDirectoryUrl must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl) (or be the same directory). This is because dev server will be used to run tests, so test files must be accessible to the dev server.
 
-## 4.2 Executing on Node.js
-
-When executing tests on Node.js there is no need for a server. Consequently the directory containing tests can be outside the source directory.
-
-``` js
-import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
-
-await executeTestPlan({
-  testDirectoryUrl: new URL("../tests/", import.meta.url),
-  testPlan: {
-    "./**/*.test.mjs": {
-      node: { runtime: nodeWorkerThread },
-    }
-  },
-})
-``` 
-
-## 4.3 Executing on more browsers
+## 4.2 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/core"
@@ -329,6 +312,23 @@ await executeTestPlan({
   },
 })
 ```
+
+## 4.3 Executing on Node.js
+
+With Node.js there is no server involved so test files can be anywhere and only testDirectoryUrl and testPlan parameters are **required**.
+
+``` js
+import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
+
+await executeTestPlan({
+  testDirectoryUrl: new URL("../tests/", import.meta.url),
+  testPlan: {
+    "./**/*.test.mjs": {
+      node: { runtime: nodeWorkerThread },
+    }
+  },
+})
+``` 
 
 ## 4.4 Allocated time
 
