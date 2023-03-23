@@ -286,11 +286,13 @@ When executing tests on browsers there is a few things to ensure:
 
 1. The following parameters must be used:
 
-Param              | Description
------------------- | -----------
-testDirectoryUrl   | url to directory containing test files; must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl); it can also be the same directory
-devServerOrigin    | url listened by the dev server; Something like `"http://localhost:3456"`
-devServerModuleUrl | url of the file responsible to start the dev server; Usually `new URL("./dev.mjs", import.meta.url)`
+Param              | Description                                         | Example 
+------------------ | --------------------------------------------------- | --------------------------------------------
+testDirectoryUrl   | url to directory containing test files              | `new URL("../src/tests/", import.meta.url)`
+devServerOrigin    | url listened by the dev server                      | `"http://localhost:3456"`
+devServerModuleUrl | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
+
+⚠️ The test files must be accessible to the dev server, for this reason testDirectoryUrl must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl); it can also be the same directory.
 
 2. `"playwright"` must be in package.json dependencies (`npm i playwright --save-dev`)
 
