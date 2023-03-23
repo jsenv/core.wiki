@@ -19,9 +19,9 @@ const devServer = await startDevServer({
 })
 ```
 
-## 1.1 rootDirectoryUrl
+## 1.1 sourceDirectoryUrl
 
-String or url leading to your project directory. This parameter is **required**.
+String or url leading to directory containing source files. This parameter is **required**.
 
 ## 1.2 port
 
