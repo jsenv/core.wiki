@@ -15,7 +15,7 @@ Starts a server for source files; saving a source file triggers a partial or ful
 import { startDevServer } from "@jsenv/core"
 
 const devServer = await startDevServer({
-  rootDirectoryUrl: new URL('./', import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
 })
 ```
 
@@ -35,7 +35,7 @@ In order to enable https on the dev server, use `https` as follow:
 import { startDevServer } from "@jsenv/core"
 
 startDevServer({
-  rootDirectoryUrl: new URL('./', import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   https: {
     certificate: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----",
     privateKey: "-----BEGIN RSA PRIVATE KEY-----...'-----END RSA PRIVATE KEY-----",
@@ -56,7 +56,7 @@ import { startDevServer } from "@jsenv/core"
 import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
 
 startDevServer({
-  rootDirectoryUrl: new URL("../", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginToolbar()
   ],
@@ -83,15 +83,15 @@ Boolean that can be used to disable orange ribbon injected on HTML files:
 
 Boolean that can be used to disable browser autoreload when a file is saved/modified. It controls both partial reload (hot module replacement) and full reload.
 
-## 1.8 clientFiles
+## 1.8 sourceFilesConfig
 
 Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of:
 
 ```json
 {
-  "./src/": true,
-  "./tests/": true,
-  "./package.json": true,
+  "**/*": true, // by default watch everything inside the source directory
+  "**/.*/": false, // directory starting with a dot -> do not watch
+  "**/node_modules/": false, // node_modules directory -> do not watch
 }
 ```
 
@@ -115,11 +115,11 @@ Generates an optimized version of source files into a directory.
 import { build } from "@jsenv/core"
 
 const buildResult = await build({
-  rootDirectoryUrl: new URL("./", import.meta.url),
-  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   entryPoints: {
-    "./src/main.html": "main.html"
-  }
+    "./main.html": "main.html"
+  },
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
 })
 ```
 
@@ -131,11 +131,11 @@ import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
 import { jsenvPluginMinification } from "@jsenv/plugin-minification"
 
 const buildResult = await build({
-  rootDirectoryUrl: new URL("./", import.meta.url),
-  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   entryPoints: {
-    "./src/main.html": "main.html"
+    "./main.html": "main.html"
   },
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginBundling(),
     jsenvPluginMinification(),
@@ -143,9 +143,9 @@ const buildResult = await build({
 })
 ```
 
-## 2.1 rootDirectoryUrl
+## 2.1 sourceDirectoryUrl
 
-String or a url object leading to your project directory.
+String or a url object leading to source files.
 
 ## 2.2 buildDirectoryUrl
 
@@ -243,8 +243,7 @@ Start a server for build files; Acts as a server for static files without any lo
 import { startBuildServer } from "@jsenv/core"
 
 const buildServer = await startBuildServer({
-  rootDirectoryUrl: new URL("./src/", import.meta.url),
-  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   port: 8000,
 })
 ```
@@ -253,15 +252,11 @@ const buildServer = await startBuildServer({
 
 A string or url leading to the directory where build files are written. This parameter is **required**.
 
-## 3.2 rootDirectoryUrl
-
-Same as [1.1 rootDirectoryUrl](#11-rootDirectoryUrl)
-
-## 3.3 port
+## 3.2 port
 
 Same as [1.2 port](#12-port) but default port is `9779`.
 
-## 3.4 https
+## 3.3 https
 
 Same as [1.3 https](#13-https)
 
@@ -273,9 +268,9 @@ Execute a list of files and log how it goes.
 import { executeTestPlan, chromium } from "@jsenv/core"
 
 await executeTestPlan({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
   testPlan: {
-    "./test/**/*.test.html": {
+    "./**/*.test.html": {
       chromium: { runtime: chromium },
     },
   },
@@ -285,30 +280,42 @@ await executeTestPlan({
 ☝️ Code above execute all files endings by `".test.html"` on chromium. 
 [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used to start a headless chromium.
 
-## 4.1 Executing on Node.js
+## 4.1 Executing tests on browsers
+
+When executing tests on browsers there is a few things to ensure:
+
+- The following parameters must be used:
+  - testDirectoryUrl: url to direct containing test files, must be inside [1.1 sourceDirectoryUrl](#12-sourceDirectoryUrl) (it can also be the same directory)
+  - devServerOrigin: the url listened by the dev server; Something like `"http://localhost:3456"`
+  - devServerModuleUrl: the url of the file responsible to start the dev server; Usually `new URL("./dev.mjs", import.meta.url)`
+- `"playwright"` must be in package.json dependencies (`npm i playwright --save-dev`)
+
+## 4.2 Executing on Node.js
+
+When executing tests on Node.js there is no need for a server. Consequently the directory containing tests can be outside the source directory.
 
 ``` js
 import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
 
 await executeTestPlan({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  testDirectoryUrl: new URL("../tests/", import.meta.url),
   testPlan: {
-   "./tests/**/*.test.mjs": {
-    node: { runtime: nodeWorkerThread },
-   }
+    "./**/*.test.mjs": {
+      node: { runtime: nodeWorkerThread },
+    }
   },
 })
 ``` 
 
-## 4.2 Executing on more browsers
+## 4.3 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/core"
 
 await executeTestPlan({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
   testPlan: {
-    "./tests/**/*.test.html": {
+    "./**/*.test.html": {
       chromium: { runtime: chromium },
       firefox: { runtime: firefox },
       webkit: { runtime: webkit },
@@ -317,7 +324,7 @@ await executeTestPlan({
 })
 ```
 
-## 4.3 Allocated time
+## 4.4 Allocated time
 
 Each file is given 30s to execute. 
 If this duration is exceeded the browser tab (or node process/worker thread) is closed and executiong is considered as failed. 
@@ -327,9 +334,9 @@ This duration can be configured as shown below:
 import { executeTestPlan, chromium } from "@jsenv/core"
 
 await executeTestPlan({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
   testPlan: {
-    "./test/**/*.test.html": {
+    "./**/*.test.html": {
       chromium: { runtime: chromium, allocatedMs: 60_000 }
     },
   },
