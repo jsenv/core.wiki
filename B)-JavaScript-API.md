@@ -274,6 +274,8 @@ await executeTestPlan({
       chromium: { runtime: chromium },
     },
   },
+  devServerOrigin: "http://localhost:3456",
+  devServerModuleUrl: new URL("./dev.mjs", import.meta.url),
 })
 ```
 
@@ -310,6 +312,8 @@ await executeTestPlan({
       webkit: { runtime: webkit },
     },
   },
+  devServerOrigin: "http://localhost:3456",
+  devServerModuleUrl: new URL("./dev.mjs", import.meta.url),
 })
 ```
 
@@ -337,13 +341,13 @@ If this duration is exceeded the browser tab (or node process/worker thread) is 
 This duration can be configured as shown below:
 
 ```js
-import { executeTestPlan, chromium } from "@jsenv/core"
+import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
 
 await executeTestPlan({
-  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
+  testDirectoryUrl: new URL("../tests/", import.meta.url),
   testPlan: {
-    "./**/*.test.html": {
-      chromium: { runtime: chromium, allocatedMs: 60_000 }
+    "./**/*.test.mjs": {
+      chromium: { runtime: nodeWorkerThread, allocatedMs: 60_000 }
     },
   },
 })
