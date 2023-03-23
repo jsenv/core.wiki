@@ -42,7 +42,7 @@ project/ -> root directory
 
 Note how source files have a dedicated "src" directory.  
 This helps to maintain codebase well structured and configure tools such as ESLint.  
-The src and dist directory names are just examples; They can be named differently because their location will be passed via parameters as explained in the next part.
+The src and dist directory names are just examples, they can be named differently.
 
 For a simple frontend project, this could result in the following file structure
 
