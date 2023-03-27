@@ -1,6 +1,6 @@
 # 1. File structure 
 
-The following directory structure is recommended. 
+The following directory structure is recommended:
 
 ```console
 project/ -> root directory
@@ -12,7 +12,7 @@ project/ -> root directory
 
 This is just a recommendation, jsenv can be used on other directory structures.
 
-On a project for the web, this could result in the following file structure
+Applied to a web project, the files structure end up as shown below: 
 
 ```console
 project/
