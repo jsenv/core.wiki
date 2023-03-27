@@ -286,6 +286,10 @@ export const createAJsenvPlugin = () => {
 }
 ```
 
+### 2.1.1 context.rootDirectoryUrl
+
+An url string that is sourceDirectoryUrl during dev and buildDirectoryUrl during build.
+
 ## 2.2 reference
 
 
