@@ -80,7 +80,7 @@ window.Hls
    <a href="E)-Import-resolution">< E) Import resolution</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Jsenv-plugins">> G) Jsenv plugins</a>
+   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
   </td>
  </tr>
 <table>
