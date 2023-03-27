@@ -10,11 +10,9 @@ project/ -> root directory
   package.json
 ```
 
-Note how source files have a dedicated "src" directory.  
-This helps to maintain codebase well structured and configure tools such as ESLint.  
-The src and dist directory names are just examples, they can be named differently.
+This is just a recommendation, jsenv can be used on other directory structures.
 
-For a simple frontend project, this could result in the following file structure
+On a project for the web, this could result in the following file structure
 
 ```console
 project/
