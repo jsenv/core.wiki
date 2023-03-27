@@ -11,7 +11,7 @@ is resolved by standard url resolution:
 new URL("./bunny.png", baseUrl)
 ```
 
-This resolution can be augmented with [1. Node ESM resolution](#1-node-esm-resolution) and [2. FileSystem magic redirection](#2-filesystem-magic-redirection).
+This resolution can be augmented with [1. Node ESM resolution](#1-node-esm-resolution) and [2. Filesystem magic redirection](#2-filesystem-magic-redirection).
 
 # 1. Node ESM resolution
 
@@ -33,9 +33,10 @@ Moreover, the whole Node ESM resolution is implemented so the following logic ca
 - [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
 - [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
 
-By default node esm resolution is enabled inside js modules. 
 
-## 1.1 Disable Node ESM resolution
+## 1.1 Configure Node ESM resolution
+
+By default node esm resolution is enabled inside js modules; code below would disable that:
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -48,9 +49,7 @@ await startDevServer({
 })
 ```
 
-## 2.2 Enable Node ESM resolution
-
-It can be enabled on other file types (like html and css) as follows:
+It is possible to control in which files node esm resolution applies, code below would enabled it for HTML and CSS:
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -64,7 +63,7 @@ await startDevServer({
 })
 ```
 
-# 2. FileSystem magic redirection
+# 2. Filesystem magic redirection
 
 The code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
@@ -78,7 +77,7 @@ import "./file"
 import "./file.js"
 ```
 
-
+## 2.1 Disable magic redirection
 
 If not needed, magic redirection can be disabled.
 
@@ -89,6 +88,12 @@ await startDevServer({
   sourceDirectoryUrl: new URL('../', import.meta.url),
 + fileSystemMagicRedirection: false,
 })
+```
+
+## 2.2 Enable magic redirection
+
+```diff
+
 ```
 
 If you don't use NPM packages you can disable node esm resolution
