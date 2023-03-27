@@ -35,7 +35,7 @@ Moreover, the whole Node ESM resolution is implemented so the following logic ca
 
 By default node esm resolution is enabled inside js modules. 
 
-# 1.1 Disable Node ESM resolution
+## 1.1 Disable Node ESM resolution
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -48,7 +48,7 @@ await startDevServer({
 })
 ```
 
-# 2.2 Enable Node ESM resolution
+## 2.2 Enable Node ESM resolution
 
 It can be enabled on other file types (like html and css) as follows:
 
