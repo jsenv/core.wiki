@@ -12,7 +12,7 @@ project/ -> root directory
 
 This is just a recommendation, jsenv can be used on other directory structures.
 
-Applied to a web project, the files structure end up as shown below: 
+A typical web project would have at least the following files:
 
 ```console
 project/
