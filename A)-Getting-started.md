@@ -35,7 +35,7 @@ project/
 node ./scripts/dev.mjs
 ```
 
-But in general it's a good practice to alias them in your package.json 
+But in general it's a good practice to have an npm alias in the package.json 
 
 ```json
 "npm run dev": "node ./scripts/dev.mjs"
