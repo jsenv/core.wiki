@@ -40,7 +40,7 @@ If you don't use NPM packages you can disable node esm resolution
 import { startDevServer } from "@jsenv/core"
 
 await startDevServer({
-  rootDirectoryUrl: new URL("../", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
 + urlResolution: {
 +    js_module: { node_esm: false },
 + },
@@ -67,7 +67,7 @@ If not needed, magic redirection can be disabled.
 import { startDevServer } from "@jsenv/core"
 
 await startDevServer({
-  rootDirectoryUrl: new URL('../', import.meta.url),
+  sourceDirectoryUrl: new URL('../', import.meta.url),
 + fileSystemMagicRedirection: false,
 })
 ```
