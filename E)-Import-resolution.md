@@ -36,7 +36,7 @@ Moreover, the whole Node ESM resolution is implemented so the following logic ca
 
 ## 1.1 Configure Node ESM resolution
 
-By default node esm resolution is enabled inside js modules; code below would disable that:
+Node esm resolution is enabled inside js modules by default; code below would disable that:
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -49,7 +49,7 @@ await startDevServer({
 })
 ```
 
-It is possible to control in which files node esm resolution applies, code below would enabled it for HTML and CSS:
+It is also possible to control in which files node esm resolution applies, code below would enabled it for HTML and CSS:
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -77,9 +77,9 @@ import "./file"
 import "./file.js"
 ```
 
-## 2.1 Disable magic redirection
+## 2.1 Configure magic redirection
 
-If not needed, magic redirection can be disabled.
+Magic redirection is enabled on js modules by default; code below would disable that:
 
 ```diff
 import { startDevServer } from "@jsenv/core"
@@ -89,19 +89,6 @@ await startDevServer({
 + fileSystemMagicRedirection: false,
 })
 ```
-
-## 2.2 Enable magic redirection
-
-```diff
-
-```
-
-If you don't use NPM packages you can disable node esm resolution
-
-```diff
-
-```
-
 
 > **Warning**
 > File system magic redirection must be enabled if a dependency (code inside node_modules) is using import without extensions.
