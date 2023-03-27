@@ -38,11 +38,11 @@ import { build } from "@jsenv/core"
 import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
 
 const buildResult = await build({
-  rootDirectoryUrl: new URL("./", import.meta.url),
-  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   entryPoints: {
-    "./src/main.html": "main.html"
+    "./main.html": "main.html"
   },
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginBundling()
   ],
@@ -62,15 +62,15 @@ jsenvPluginBundling({
 
 The number and the content of files that will be written to the build directory is determined dynamically by default. 
 
-It's possible to control this as shown in the code below where "vendors.js" will be generated with the content of node modules and `src/a.js`
+It's possible to control this as shown in the code below where "vendors.js" will be generated with the content of node modules and `a.js`
 
 ```js
 jsenvPluginBundling({
   js_module: {
     chunks: {
       vendors: {
-        "**/node_modules/": true,
-        "src/a.js": true
+        "file://**/node_modules/": true,
+        "./a.js": true
       },
     }
   },
@@ -100,11 +100,11 @@ import { build } from "@jsenv/core"
 import { jsenvPluginMinification } from "@jsenv/plugin-minification"
 
 const buildResult = await build({
-  rootDirectoryUrl: new URL("./", import.meta.url),
-  buildDirectoryUrl: new URL("./dist/", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   entryPoints: {
-    "./src/main.html": "main.html"
+    "./main.html": "main.html"
   },
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginMinification()
   ],
@@ -139,7 +139,7 @@ import { startDevServer } from "@jsenv/core"
 import { jsenvPluginGlobals } from "@jsenv/plugin-globals"
 
 startDevServer({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginInjectGlobals({
       "./main.js": (urlInfo, context) => {
@@ -187,7 +187,7 @@ import { startDevServer } from "@jsenv/core"
 import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders"
 
 startDevServer({
-  rootDirectoryUrl: new URL("./", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginPlaceholders({
       "./main.js": (urlInfo, context) => {
@@ -251,7 +251,7 @@ In that case configure `include` like this:
 ```js
 jsenvPluginCommonJs({
   include: {
-    "/**/node_modules/react/": true,
+    "file://**/node_modules/react/": true,
   }
 })
 ```
