@@ -27,11 +27,11 @@ If you need to support older browsers you must use a parameter called "runtimeCo
 import { build } from "@jsenv/core"
 
 await build({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
   entryPoints: {
     "./src/main.html": "index.html",
   },
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
 +  runtimeCompat: {
 +    chrome: "55",
 +    edge: "15",
