@@ -1,4 +1,6 @@
-Or how to reference files within a file.
+This page documents "how to reference files within a file".  
+It is useful to check how to reference css within a js module for example.  
+Jsenv supports all standards way to reference a file.
 
 # 1. General notes
 
@@ -61,7 +63,6 @@ Inside HTML files the following way to reference files are supported:
 </html>
 ```
 
-To sum up, everything part of the web standard is supported.
 This includes [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
 
 # 3. CSS
