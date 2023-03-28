@@ -63,7 +63,7 @@ Inside HTML files the following way to reference files are supported:
 </html>
 ```
 
-This includes [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
+☝️ The HTML above does not list everything to keep it concise, but everything is supported including [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
 
 # 3. CSS
 
