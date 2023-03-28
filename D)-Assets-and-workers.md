@@ -1,5 +1,5 @@
 This page documents "how to reference files within a file".  
-It is useful to check how to reference css within a js module for example.  
+It is useful to check how to reference a css file from a js module for example.  
 Jsenv supports all standards way to reference a file.
 
 # 1. General notes
