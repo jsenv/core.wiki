@@ -115,7 +115,7 @@ Allow to redirect a resolved url. Among other things, this is used internally to
 export const createMyPlugin = () => {
   return {
      name: "my_plugin",
-     resolveUrl: (reference) => {
+     redirectUrl: (reference) => {
         if (!reference.url.endsWith(".js")) {
           return `${reference.url}.js`
         }
