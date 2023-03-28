@@ -65,6 +65,35 @@ Inside HTML files the following way to reference files are supported:
 
 ☝️ The HTML above does not list everything to keep it concise, but everything is supported including [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
 
+## 2.1 Inline `<script>` and `<style>`
+
+HTML can put code inside `<script>` and `<style>` tags.  
+JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+  </head>
+
+  <body>
+    <script>
+      console.log("hello world");
+    </script>
+    <script type="module">
+      try {
+        await import("./main.js");
+      }
+      catch(e) {
+        console.error(`error while importing "main.js"`)
+      }
+    </script>
+  </body>
+</html>
+```
+
 # 3. CSS
 
 Inside CSS files the following ways to reference files are supported:
