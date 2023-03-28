@@ -76,6 +76,11 @@ JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
   <head>
     <title>Title</title>
     <meta charset="utf-8" />
+    <style>
+      body {
+        background: green;
+      }
+    </style>
   </head>
 
   <body>
