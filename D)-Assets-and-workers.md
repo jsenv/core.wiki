@@ -68,7 +68,6 @@ Inside HTML files the following way to reference files are supported:
 ## 2.1 Inline `<script>` and `<style>`
 
 HTML can put code inside `<script>` and `<style>` tags.  
-JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
 
 ```html
 <!DOCTYPE html>
@@ -98,6 +97,8 @@ JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
   </body>
 </html>
 ```
+
+JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
 
 # 3. CSS
 
