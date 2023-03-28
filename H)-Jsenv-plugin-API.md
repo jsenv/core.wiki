@@ -469,9 +469,9 @@ A string or `undefined`.
 
 Value              | Example
 ------------------ | ------------------------
-`"worker"`         | `new Worker(import.meta.resolve("worker.js"))`
-`"service_worker"` | `navigator.serviceWorker.register(import.meta.resolve("sw.js"))`
-`"shared_worker"`  | `new SharedWorker(import.meta.resolve("shared_worker.js"))`
+`"worker"`         | `new Worker(import.meta.resolve("./worker.js"))`
+`"service_worker"` | `navigator.serviceWorker.register(import.meta.resolve("./sw.js"))`
+`"shared_worker"`  | `new SharedWorker(import.meta.resolve("./shared_worker.js"))`
 
 
 <table>
