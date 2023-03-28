@@ -268,9 +268,9 @@ Execute a list of files and log how it goes.
 import { executeTestPlan, chromium } from "@jsenv/core"
 
 await executeTestPlan({
-  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
+  sourceDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./**/*.test.html": {
+    "./src/**/*.test.html": {
       chromium: { runtime: chromium },
     },
   },
@@ -292,11 +292,11 @@ When executing tests on browsers there is a few things to ensure:
 
 Param              | Description                                         | Example 
 ------------------ | --------------------------------------------------- | --------------------------------------------
-testDirectoryUrl   | url to directory containing test files              | `new URL("../src/tests/", import.meta.url)`
+rootDirectoryUrl   | url to directory containing test files              | `new URL("../", import.meta.url)`
 devServerOrigin    | url listened by the dev server                      | `"http://localhost:3456"`
 devServerModuleUrl | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
 
-⚠️ testDirectoryUrl must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl) (or be the same directory). This is because dev server will be used to run tests, so test files must be accessible to the dev server.
+⚠️ All test files must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl). This is because dev server will be used to run tests, so test files must be accessible to the dev server.
 
 ## 4.2 Executing on more browsers
 
@@ -304,9 +304,9 @@ devServerModuleUrl | url of the file responsible to start the dev server | `new 
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/core"
 
 await executeTestPlan({
-  testDirectoryUrl: new URL("../src/tests/", import.meta.url),
+  rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./**/*.test.html": {
+    "./src/**/*.test.html": {
       chromium: { runtime: chromium },
       firefox: { runtime: firefox },
       webkit: { runtime: webkit },
@@ -319,15 +319,15 @@ await executeTestPlan({
 
 ## 4.3 Executing on Node.js
 
-With Node.js there is no server involved so test files can be anywhere and only testDirectoryUrl and testPlan parameters are **required**.
+With Node.js there is no server involved so test files can be anywhere and only rootDirectoryUrl and testPlan parameters are **required**.
 
 ``` js
 import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
 
 await executeTestPlan({
-  testDirectoryUrl: new URL("../tests/", import.meta.url),
+  rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./**/*.test.mjs": {
+    "./tests/**/*.test.mjs": {
       node: { runtime: nodeWorkerThread },
     }
   },
@@ -344,10 +344,10 @@ This duration can be configured as shown below:
 import { executeTestPlan, nodeWorkerThread } from "@jsenv/core"
 
 await executeTestPlan({
-  testDirectoryUrl: new URL("../tests/", import.meta.url),
+  rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./**/*.test.mjs": {
-      chromium: { runtime: nodeWorkerThread, allocatedMs: 60_000 }
+    "./tests/**/*.test.mjs": {
+      node: { runtime: nodeWorkerThread, allocatedMs: 60_000 }
     },
   },
 })
