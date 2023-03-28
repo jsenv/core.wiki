@@ -1,4 +1,4 @@
-# 1. File structure 
+# 1. Directory structure 
 
 The following directory structure is recommended:
 
