@@ -328,17 +328,6 @@ project/
 It's recommended to consider test files as source files and use jsenv dev server to serve them.
 However test plan is compatible with any server serving files from a directory; it does not have to be jsenv dev server.
 
-<pre>
-project/
-  dist/
-    bar.js
-    <strong>bar.test.html</strong>
-    foo.js
-    <strong>foo.test.html</strong>
-    index.html
-</pre>
-
-
 ## 4.2 Executing on more browsers
 
 ```js
