@@ -300,8 +300,6 @@ webServer.origin           | url listened by a web server                       
 webServer.rootDirectoryUrl | url of directory served by the web server           | `new URL("../src/", import.meta.url)`
 webServer.moduleUrl        | url of the file responsible to start a web server   | `new URL("./dev.mjs", import.meta.url)`
 
-The web server can be server started by [1. startDevServer](#1-startDevServer), [3. startBuildServer](#3-startBuildServer) or any server serving files from a directory.
-
 Test files must be inside `webServer.rootDirectoryUrl`:
 
 <pre>
@@ -326,6 +324,20 @@ project/
     foo.js
     index.html
 </pre>
+
+It's recommended to consider test files as source files and use jsenv dev server to serve them.
+However test plan is compatible with any server serving files from a directory; it does not have to be jsenv dev server.
+
+<pre>
+project/
+  dist/
+    bar.js
+    <strong>bar.test.html</strong>
+    foo.js
+    <strong>foo.test.html</strong>
+    index.html
+</pre>
+
 
 ## 4.2 Executing on more browsers
 
