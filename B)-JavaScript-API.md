@@ -296,9 +296,11 @@ When executing tests on browsers there is a few things to ensure:
 
 Param                      | Description                                         | Example 
 -------------------------- | --------------------------------------------------- | --------------------------------------------
-webServer.origin           | url listened by the dev server                      | `"http://localhost:3456"`
+webServer.origin           | url listened by a web server                        | `"http://localhost:3456"`
 webServer.rootDirectoryUrl | url to directory containing test files              | `new URL("../src/", import.meta.url)`
-webServer.moduleUrl        | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
+webServer.moduleUrl        | url of the file responsible to start a web server   | `new URL("./dev.mjs", import.meta.url)`
+
+The web server can be the server started by [1. startDevServer](#1-startDevServer), [3. startBuildServer](#3-startBuildServer) or any server serving files from a directory.
 
 ⚠️ Test files must be served by the web server: they must be inside `webServer.rootDirectoryUrl`. This is illustrated in the following file structure:
 
