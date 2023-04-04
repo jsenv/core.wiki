@@ -325,8 +325,8 @@ project/
     index.html
 </pre>
 
-It's recommended to consider test files as source files and use jsenv dev server to serve them.  
-However test plan is compatible with any server serving files from a directory; `webServer` does not have to lead to jsenv dev server.
+This way the web server can serve test files alongside with source files.  
+It's best to configure `webServer` to lead to jsenv dev server but it does not have to; Any server serving files from a directory can be used.
 
 ## 4.2 Executing on more browsers
 
