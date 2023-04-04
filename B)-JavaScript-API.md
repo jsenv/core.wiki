@@ -262,41 +262,68 @@ Same as [1.3 https](#13-https)
 
 # 4. executeTestPlan
 
-Execute a list of files and log how it goes.
+Execute a list of files and log how it goes.  
+The files can be executed by web browsers or Node.js.
+
+## 4.1 Executing tests on browsers
+
+Code below execute all files endings by `".test.html"` on chromium. 
+[playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used to start a headless chromium.
 
 ```js
 import { executeTestPlan, chromium } from "@jsenv/core"
 
 await executeTestPlan({
-  sourceDirectoryUrl: new URL("../", import.meta.url),
+  rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./src/**/*.test.html": {
+    "./**/*.test.html": {
       chromium: { runtime: chromium },
-    },
+    }
   },
-  devServerOrigin: "http://localhost:3456",
-  devServerModuleUrl: new URL("./dev.mjs", import.meta.url),
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
 })
 ```
-
-☝️ Code above execute all files endings by `".test.html"` on chromium. 
-[playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used to start a headless chromium.
-
-## 4.1 Executing tests on browsers
 
 When executing tests on browsers there is a few things to ensure:
 
 1. `"playwright"` must be in package.json dependencies (`npm i playwright --save-dev`)
 
-2. The following parameters must be used:
+2. `webServer` parameter must be used:
 
-Param              | Description                                         | Example 
------------------- | --------------------------------------------------- | --------------------------------------------
-rootDirectoryUrl   | url to directory containing test files              | `new URL("../", import.meta.url)`
-devServerOrigin    | url listened by the dev server                      | `"http://localhost:3456"`
-devServerModuleUrl | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
+Param                      | Description                                         | Example 
+-------------------------- | --------------------------------------------------- | --------------------------------------------
+webServer.origin           | url listened by the dev server                      | `"http://localhost:3456"`
+webServer.rootDirectoryUrl | url to directory containing test files              | `new URL("../src/", import.meta.url)`
+webServer.moduleUrl        | url of the file responsible to start the dev server | `new URL("./dev.mjs", import.meta.url)`
 
-⚠️ All test files must be inside [1.1 sourceDirectoryUrl](#11-sourceDirectoryUrl). This is because dev server will be used to run tests, so test files must be accessible to the dev server.
+⚠️ Test files must be served by the web server: they must be inside `webServer.rootDirectoryUrl`. This is illustrated in the following file structure:
+
+<pre>
+project/
+  src/
+    bar.js
+    <strong>bar.test.html</strong>
+    foo.js
+    <strong>foo.test.html</strong>
+    index.html
+</pre>
+
+It's also possible to create a directory dedicated to tests
+
+<pre>
+project/
+  src/
+    tests/
+       <strong>bar.test.html</strong>
+       <strong>foo.test.html</strong>
+    bar.js
+    foo.js
+    index.html
+</pre>
 
 ## 4.2 Executing on more browsers
 
@@ -312,8 +339,11 @@ await executeTestPlan({
       webkit: { runtime: webkit },
     },
   },
-  devServerOrigin: "http://localhost:3456",
-  devServerModuleUrl: new URL("./dev.mjs", import.meta.url),
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
 })
 ```
 
