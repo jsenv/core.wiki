@@ -69,7 +69,7 @@ jsenvPluginBundling({
   js_module: {
     chunks: {
       vendors: {
-        "file://**/node_modules/": true,
+        "file:///**/node_modules/": true,
         "./a.js": true
       },
     }
@@ -254,7 +254,7 @@ In that case configure `include` like this:
 ```js
 jsenvPluginCommonJs({
   include: {
-    "file://**/node_modules/react/": true,
+    "file:///**/node_modules/react/": true,
   }
 })
 ```
