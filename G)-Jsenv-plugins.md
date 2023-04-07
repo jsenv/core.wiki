@@ -141,7 +141,7 @@ import { jsenvPluginGlobals } from "@jsenv/plugin-globals"
 startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
-    jsenvPluginInjectGlobals({
+    jsenvPluginGlobals({
       "./main.js": (urlInfo, context) => {
         return { __ENV__: context.dev ? "dev" : "build" }
       },
