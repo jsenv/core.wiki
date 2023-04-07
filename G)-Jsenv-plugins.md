@@ -222,15 +222,18 @@ npm i --save-dev @jsenv/plugin-commonjs
 ```
 
 ```js
+import { startDevServer } from "@jsenv/core"
 import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 
-export const plugins = [
-  jsenvPluginCommonJs({
-    include: {
-      "./main.js": true,
-    }
-  }),
-]
+startDevServer({
+  plugins: [
+    jsenvPluginCommonJs({
+      include: {
+        "./main.js": true,
+      }
+    }),
+  ],
+})
 ```
 
 Example of code converted from commonjs to js module:
@@ -268,9 +271,14 @@ npm i --save-dev @jsenv/plugin-toolbar
 ```
 
 ```js
+import { startDevServer } from "@jsenv/core"
 import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
 
-export const plugins = [jsenvPluginToolbar()]
+startDevServer({
+  plugins: [
+    jsenvPluginToolbar(),
+  ],
+})
 ```
 
 By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
@@ -306,9 +314,14 @@ npm i --save-dev @jsenv/plugin-preact
 ```
 
 ```js
+import { startDevServer } from "@jsenv/core"
 import { jsenvPluginPreact } from "@jsenv/plugin-preact"
 
-export const plugins = [jsenvPluginPreact()]
+startDevServer({
+  plugins: [
+    jsenvPluginPreact(),
+  ],
+})
 ```
 
 1. Transpile jsx in some files (".jsx" and ".tsx")
@@ -327,9 +340,14 @@ npm i --save-dev @jsenv/plugin-react
 ```
 
 ```js
+import { startDevServer } from "@jsenv/core"
 import { jsenvPluginReact } from "@jsenv/plugin-react"
 
-export const plugins = [jsenvPluginReact()]
+startDevServer({
+  plugins: [
+    jsenvPluginReact(),
+  ],
+})
 ```
 
 1. Transpile jsx in some files (".jsx" and ".tsx")
