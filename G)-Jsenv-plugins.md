@@ -299,6 +299,8 @@ startDevServer({
 </html>
 ```
 
+☝️ "main.js?as_js_classic" file content can use js module features (such as import, import.meta.url). The file content will be converted to be compatible with a regular `<script>`.
+
 
 # 7. jsenvPluginToolbar
 
