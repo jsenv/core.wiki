@@ -293,7 +293,7 @@ Example of code converted from js module to js classic:
 + console.log(foo)
 ```
 
-☝️ The content of "./foo.js" that was referenced with an import is inlined. 
+☝️ The content of "./foo.js" was `export const foo = 42`
 
 Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
 The example below enable conversion to js classic on "main.js":
