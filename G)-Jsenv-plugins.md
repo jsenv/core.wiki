@@ -5,9 +5,10 @@ Official plugins written and maintained by jsenv.
 - [3. jsenvPluginGlobals](#3-jsenvPluginGlobals)
 - [4. jsenvPluginPlaceholders](#4-jsenvPluginPlaceholders)
 - [5. jsenvPluginCommonJs](#5-jsenvPluginCommonJs)
-- [6. jsenvPluginToolbar](#6-jsenvPluginToolbar)
-- [7. jsenvPluginPreact](#7-jsenvPluginPreact)
-- [8. jsenvPluginReact](#8-jsenvPluginReact)
+- [6. jsenvPluginAsJsClassic](#6-jsenvPluginAsJsClassic)
+- [7. jsenvPluginToolbar](#7-jsenvPluginToolbar)
+- [8. jsenvPluginPreact](#8-jsenvPluginPreact)
+- [9. jsenvPluginReact](#9-jsenvPluginReact)
 
 A plugin is meant to be used either:
 - during dev
@@ -259,7 +260,11 @@ jsenvPluginCommonJs({
 })
 ```
 
-# 6. jsenvPluginToolbar
+# 6. jsenvPluginAsJsClassic
+
+**applies**: only during dev.
+
+# 7. jsenvPluginToolbar
 
 **applies**: only during dev.
 
@@ -305,7 +310,7 @@ The toolbar is composed as follows:
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
 
-# 7. jsenvPluginPreact
+# 8. jsenvPluginPreact
 
 **applies**: during dev and build.
 
@@ -331,7 +336,7 @@ startDevServer({
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-# 8. jsenvPluginReact
+# 9. jsenvPluginReact
 
 **applies**: during dev and build.
 
