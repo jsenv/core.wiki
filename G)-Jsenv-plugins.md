@@ -288,12 +288,15 @@ Example of code converted from js module to js classic:
 - console.log(import.meta.url)
 - console.log(foo)
 
-+ const foo = 42 // "./foo.js" file content is inlined
-+ document.currentScript.src
++ const foo = 42
++ console.log(document.currentScript.src)
 + console.log(foo)
 ```
 
-Conversion happens when a reference to a file contains "as_js_classic" as show below on HTML:
+☝️ The content of "./foo.js" that was referenced with an import is inlined. 
+
+Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
+The example below enable conversion to js classic on "main.js":
 
 ```html
 <!DOCTYPE html>
