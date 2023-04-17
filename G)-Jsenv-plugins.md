@@ -262,7 +262,43 @@ jsenvPluginCommonJs({
 
 # 6. jsenvPluginAsJsClassic
 
-**applies**: only during dev.
+**applies:** during dev and build.
+
+This plugins allows to use features reserved to js modules from a classic `<script>` tag.
+It is useful to have access to import/export even if the code is meant to be consumed by a regular script.
+
+1. Convert js modules into js classic when referenced by `?as_js_classic` 
+
+```console
+npm i --save-dev @jsenv/plugin-as-js-classic
+```
+
+```js
+import { startDevServer } from "@jsenv/core"
+import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic"
+
+startDevServer({
+  plugins: [
+    jsenvPluginAsJsClassic(),
+  ],
+})
+```
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+  </head>
+
+  <body>
+    <script src="./main.js?as_js_classic"></script>
+  </body>
+</html>
+```
+
 
 # 7. jsenvPluginToolbar
 
