@@ -264,10 +264,7 @@ jsenvPluginCommonJs({
 
 **applies:** during dev and build.
 
-This plugins allows to use features reserved to js modules from a classic `<script>` tag.
-It is useful to have access to import/export even if the code is meant to be consumed by a regular script.
-
-1. Convert js modules into js classic when referenced by `?as_js_classic` 
+Transform file content written in js modules into js classic.
 
 ```console
 npm i --save-dev @jsenv/plugin-as-js-classic
@@ -284,6 +281,20 @@ startDevServer({
 })
 ```
 
+Example of code converted from js module to js classic:
+
+```diff
+- import { foo } from "./foo.js"
+- console.log(import.meta.url)
+- console.log(foo)
+
++ const foo = 42 // "./foo.js" file content is inlined
++ document.currentScript.src
++ console.log(foo)
+```
+
+Conversion happens when a reference to a file contains "as_js_classic" as show below on HTML:
+
 ```html
 <!DOCTYPE html>
 <html>
@@ -298,8 +309,6 @@ startDevServer({
   </body>
 </html>
 ```
-
-☝️ "main.js?as_js_classic" file content can use js module features (such as import, import.meta.url). The file content will be converted to be compatible with a regular `<script>`.
 
 
 # 7. jsenvPluginToolbar
