@@ -15,6 +15,7 @@ export const createAJsenvPlugin = () => {
     redirectUrl: (reference, context) => {},
     fetchUrlContent: async (urlInfo, context) => {},
     transformUrlContent: async (urlInfo, context) => {},
+    optimizeUrlContent: async (urlInfo, context) => {},
     transformUrlSearchParams: (reference, context) => {},
     formatUrl: (reference, context) => {},
     serverEvents: {
@@ -181,7 +182,15 @@ Enabling the plugin above would transform code as follows:
 + console.log("bar")
 ```
 
-## 1.8 transformUrlSearchParams
+## 1.8 optimizeUrlContent
+
+Like transformUrlContent but will be called only during build.
+
+The transformations in this hook should focus on content optimizations:
+- Decreasing content size (minification for instance)
+- Reducing time to parse or time to execute
+
+## 1.9 transformUrlSearchParams
 
 This hook allow to inject url search params into a reference.
 
@@ -207,7 +216,7 @@ Enabling the plugin above would transform code as follows:
 + import "./demo.js?foo=bar"
 ```
 
-## 1.9 formatUrl
+## 1.10 formatUrl
 
 This hook allow to control the final url that will be in the code.
 
@@ -231,7 +240,7 @@ Enabling the plugin above would transform code as follows:
 + import "/dist/demo.js"
 ```
 
-## 1.10 serverEvents
+## 1.11 serverEvents
 
 This property allows send events from server to client. These events are sent using a websocket.
 
