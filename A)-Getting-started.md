@@ -69,7 +69,7 @@ The following commands can be used to skip the prompt
 | `npm create jsenv@latest -- --web-react`    |
 | `npm create jsenv@latest -- --node-package` |
 
-This command is just a convenient way to copy a demo files into a directory. Check [create-jsenv/demo-web](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> to see an example of files constituting a demo.
+This command is just a convenient way to copy a demo files into a directory. Check [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> to see an example of files constituting a demo.
 
 <table>
  <tr>
