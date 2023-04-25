@@ -92,7 +92,7 @@ the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>â†
 
 ## 2.3 Executing files after build 
 
-A simple file server can be used to serve build files and see the result of a build. For an example see [demo-web/scripts/build_serve.mjs](https://github.com/jsenv/jsenv-core/blob/fe9c86a77d57efbaa54c61508a5b4b6022c5193e/packages/create-jsenv/demo-web/scripts/build_serve.mjs)
+A simple file server can be used to serve build files and see the result of a build. For an example see [demo-web/scripts/build_serve.mjs](https://github.com/jsenv/core/blob/fe9c86a77d57efbaa54c61508a5b4b6022c5193e/packages/create-jsenv/demo-web/scripts/build_serve.mjs)
 
 <table>
  <tr>
