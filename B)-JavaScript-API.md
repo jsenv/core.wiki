@@ -5,7 +5,7 @@ The JavaScript API is constituted by 4 functions:
 - [3. startBuildServer](#3-startBuildServer)
 - [4. executeTestPlan](#4-executeTestPlan)
 
-For a concrete usage example, see [create-jsenv/demo-web/scripts](https://github.com/jsenv/jsenv-core/tree/main/packages/create-jsenv/demo-web/scripts/)<sup>↗</sup>.
+For a concrete usage example, see [create-jsenv/demo-web/scripts](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/scripts/)<sup>↗</sup>.
 
 # 1. startDevServer
 
