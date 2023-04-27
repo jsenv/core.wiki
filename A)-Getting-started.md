@@ -23,9 +23,6 @@ project/
     dev.mjs
   src/
     index.html
-  .eslintrc.cjs
-  .gitignore
-  .prettierrc.yml
   package.json
 ```
 
