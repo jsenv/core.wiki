@@ -67,7 +67,7 @@ Inside HTML files the following way to reference files are supported:
 
 ## 2.1 Inline `<script>` and `<style>`
 
-HTML can put code inside `<script>` and `<style>` tags.  
+Jsenv handles code inside `<script>` and `<style>` tags.  
 
 ```html
 <!DOCTYPE html>
@@ -97,8 +97,6 @@ HTML can put code inside `<script>` and `<style>` tags.
   </body>
 </html>
 ```
-
-JS/CSS inside HTML is handled like JS/CSS that is inside dedicated files.
 
 # 3. CSS
 
