@@ -77,10 +77,10 @@ window.Hls
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="E)-Import-resolution">< E) Import resolution</a>
+   <a href="G)-Import-resolution">< G) Import resolution</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
+   <a href="I)-Jsenv-plugins">> I) Jsenv plugins</a>
   </td>
  </tr>
 <table>
