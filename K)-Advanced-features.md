@@ -5,7 +5,7 @@ During build code specific to dev is marked as dead and removed.
 
 
 ```js
-if (import.meta.env) {
+if (import.meta.dev) {
   console.log("during dev") // logged when executing source files
 }
 else {
