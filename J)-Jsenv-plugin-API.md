@@ -486,10 +486,10 @@ Value              | Example
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="G)-Jsenv-plugins">< G) Jsenv-plugins</a>
+   <a href="I)-Jsenv-plugins">< I) Jsenv-plugins</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="I)-Advanced-features">> I) Advanced features</a>
+   <a href="K)-Advanced-features">> K) Advanced features</a>
   </td>
  </tr>
 <table>
