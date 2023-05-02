@@ -70,14 +70,14 @@ import { build } from "@jsenv/core"
 
 const buildResult = await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
     "./main.html": "main.html"
   },
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
 })
 ```
 
-Minification and bundling must be activated using [2.5 plugins](#25-plugins). The resulting code looks as below:
+Minification and bundling must be activated using [2.1.5 plugins](#215-plugins). The resulting code looks as below:
 
 ```js
 import { build } from "@jsenv/core"
@@ -86,10 +86,10 @@ import { jsenvPluginMinification } from "@jsenv/plugin-minification"
 
 const buildResult = await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
     "./main.html": "main.html"
   },
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginBundling(),
     jsenvPluginMinification(),
@@ -113,11 +113,12 @@ Object describing project entry points. Keys are relative path leading to files,
 
 Object describing the desired compatibility with runtime versions. 
 Code generated will be compatible with the version of these runtimes.
-Read more in [C) Browser-support](C\)-Browser-support#2-after-build).
+Read more in [E) Browser-support](E\)-Browser-support#2-after-build).
 
 ### 2.1.5 plugins
 
-Array of custom [jsenv plugins](G\)-Jsenv-plugins) that will be used while building files.
+Array of custom jsenv plugins that will be used while building files.  
+Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
 ### 2.1.6 versioning
 
@@ -187,7 +188,15 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ### 2.1.10 sourcemaps
 
-Same as [1.9 sourcemaps](#19-sourcemaps) but default value is `"none"`.
+Build generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
+
+| Value      | Description                                                                    |
+| ---------- | ------------------------------------------------------------------------------ |
+| `"inline"` | Generate source mappings and inline them as base64 into a sourcemap comment    |
+| `"file"`   | Generate separate files for source mappings with comment pointing on that file |
+| `"none"`   | Source mappings are not generated; also disables sourcemap comment injection   |
+
+The default value is `"none"`
 
 ## 2.2 startBuildServer
 
@@ -208,8 +217,8 @@ A string or url leading to the directory where build files are written. This par
 
 ### 2.2.2 port
 
-Same as [1.2 port](#12-port) but default port is `9779`.
+Number listened by the build server (default is 9779). `0` listen a random available port.
 
 ### 2.2.3 https
 
-Same as [1.3 https](#13-https)
+Same as https in [B) Dev](./B\)Dev#213-https)
