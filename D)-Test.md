@@ -1,5 +1,4 @@
 This page documents how jsenv can be used to write tests.  
-For a concrete example, see [create-jsenv/demo-web/scripts/test.mjs](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/scripts/test.mjs)<sup>↗</sup>.
 Depending where you want to execute tests go to [1. Test for the web](#1-test-for-the-web) or [2. Test for Node.js](#2-test-for-nodejs).
 
 # 1. Test for the web
