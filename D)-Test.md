@@ -20,7 +20,7 @@ project/
   package.json
 </pre>
 
-# 1.1 Impact on the file structure
+## 1.1 File structure impacts
 
 In order to test _sum.js_ a few files will be needed, the impacts on the file structure are summarized below:
 
@@ -144,15 +144,13 @@ await executeTestPlan({
 
 # 2. Test for Node.js
 
-This section demonstrates how to write a test that will be executed in Node.js.
-
-The function that will be tested is inside "add.js" file:
+This section demonstrates how to write a test for _sum.js_:
 
 ```js
-export const add = (a, b) => a + b
+export const sum = (a, b) => a + b
 ```
 
-"add.js" is part of the following file structure:
+Where _sum.js_ is part of the following file structure:
 
 <pre>
 project/
@@ -161,7 +159,9 @@ project/
   package.json
 </pre>
 
-In order to test "add.js" a few files will be needed. The impacts on the file structure are described below:
+## 2.1 File structure impacts
+
+In order to test _sum.js_ a few files will be needed, the impacts on the file structure are summarized below:
 
 ```diff
 project/
@@ -175,21 +175,21 @@ project/
   package.json
 ```
 
-## 2.1 Writing the test file
+## 2.1 The test file
 
-_add.test.mjs_:
+_sum.test.mjs_:
 
 ```js
-import { add } from "./add.js"
+import { sum } from "./sum.js"
 
-const actual = add(1, 2)
+const actual = sum(1, 2)
 const expected = 3
 if (actual !== expected) {
-  throw new Error(`add(1,2) should return 3, got ${actual}`)
+  throw new Error(`sum(1,2) should return 3, got ${actual}`)
 }
 ```
 
-## 2.2 Executing the test file
+## 2.2 Executing test
 
 _scripts/test.mjs_:
 
@@ -208,13 +208,13 @@ await executeTestPlan({
 })
 ```
 
-Command to install dependencies:
+Before executing test, install dependencies with the following command
 
 ```console
 npm i --save-dev @jsenv/test
 ```
 
-Command to execute tests:
+Everything is ready, test can be executed with the following command:
 
 ```console
 node ./scripts/test.mjs
@@ -227,12 +227,12 @@ In pratice a test would likely use one. The diff below shows how the assertion c
 
 ```diff
 + import { assert } from "@jsenv/assert"
-import { add } from "./add.js"
+import { sum } from "./sum.js"
 
-const actual = add(1, 2)
+const actual = sum(1, 2)
 const expected = 3
 - if (actual !== expected) {
--   throw new Error(`add(1,2) should return 3, got ${actual}`)
+-   throw new Error(`sum(1,2) should return 3, got ${actual}`)
 - }
 + assert({ actual, expected })
 ```
