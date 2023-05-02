@@ -1,4 +1,65 @@
-Generates an optimized version of source files into a directory.
+This page documents how jsenv can be used to generate an optimized version of source files into a directory.
+
+# 1. Adding build script
+
+The build will be added to a project with the following file structure:
+
+<pre>
+project/
+  src/
+    index.html
+  package.json
+</pre>
+
+Adding the build have the following impacts on that file structure:
+
+```diff
+project/
++ scripts/
++    build.mjs
+  src/
+    index.html
+  package.json
+```
+
+
+_scripts/build.mjs_:
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  }
+})
+```
+
+Before generating a build, install dependencies with the following command:
+
+```console
+npm i --save-dev @jsenv/core
+```
+
+Everything is ready, build can be generated with the following command:
+
+```console
+node ./scripts/build.mjs
+```
+
+It will display the following output in the terminal:
+
+```console
+build "./index.html"
+✔ generate source graph (done in 0.01 second)
+✔ generate build graph (done in 0.004 second)
+✔ inject version in urls (done in 0.003 second)
+--- build files ---  
+- html : 1 (173 B / 100 %)
+- total: 1 (173 B / 100 %)
+```
 
 # 2. JavaScript API
 
