@@ -364,3 +364,15 @@ await executeTestPlan({
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 It contains all execution results and a few more infos
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="C)-Build">< C) Build</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="E)-Browser-support">> E) Browser support</a>
+  </td>
+ </tr>
+<table>
+ 
