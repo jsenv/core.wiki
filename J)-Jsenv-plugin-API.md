@@ -1,7 +1,7 @@
 **Disclaimer:** This page is addressed to people who seeks information on jsenv plugin internals.
 
 Jsenv plugins are objects that can be used to hook into jsenv during dev and/or build.
-They are given via `plugins` parameter to [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build).<br />
+They are given via `plugins` parameter to [startDevServer](B\)-Dev#1-startDevServer) and [build](C\)-build#1-build).<br />
 
 ```js
 // Example of a jsenv plugin
