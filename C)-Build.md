@@ -63,7 +63,7 @@ build "./index.html"
 
 # 2. JavaScript API
 
-# 2.1 build
+## 2.1 build
 
 ```js
 import { build } from "@jsenv/core"
