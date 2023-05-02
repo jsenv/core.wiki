@@ -1,8 +1,9 @@
+Starts a server for source files; saving a source file triggers a partial or full page reload.
+
+
 For a concrete usage example, see [create-jsenv/demo-web/scripts/dev.mjs](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/scripts/dev.mjs)<sup>↗</sup>.
 
 # 1. startDevServer
-
-Starts a server for source files; saving a source file triggers a partial or full page reload.
 
 ```js
 import { startDevServer } from "@jsenv/core"
