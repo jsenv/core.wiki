@@ -97,10 +97,10 @@ A simple file server can be used to serve build files and see the result of a bu
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="B)-JavaScript-API">< B) JavaScript API</a>
+   <a href="D)-Test">< D) Test</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="D)-Assets-and-workers">> D) Assets and workers</a>
+   <a href="E)-Assets-and-workers">> E) Assets and workers</a>
   </td>
  </tr>
 <table>
