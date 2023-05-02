@@ -9,7 +9,9 @@ This section demonstrates how to write a test for _sum.js_:
 export const sum = (a, b) => a + b
 ```
 
-Where _sum.js_ is part of the following file structure:
+## 1.1 File structure
+
+_sum.js_ is part of the following file structure:
 
 <pre>
 project/
@@ -18,8 +20,6 @@ project/
     index.html
   package.json
 </pre>
-
-## 1.1 File structure impacts
 
 In order to test _sum.js_ a few files will be needed, the impacts on the file structure are summarized below:
 
