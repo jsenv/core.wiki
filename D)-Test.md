@@ -1,5 +1,4 @@
-This page documents how jsenv can be used to write tests.
-
+This page documents how jsenv can be used to write tests.  
 Depending where you want to execute tests go to [1. Test for the web](#1-test-for-the-web) or [2. Test for Node.js](#2-test-for-nodejs).
 
 # 1. Test for the web
