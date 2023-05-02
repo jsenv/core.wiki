@@ -96,10 +96,10 @@ await startDevServer({
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="D)-Assets-and-workers">< D) Assets and workers</a>
+   <a href="F)-Assets-and-workers">< F) Assets and workers</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="F)-NPM-package">> F) NPM package</a>
+   <a href="H)-NPM-package">> H) NPM package</a>
   </td>
  </tr>
 <table>
