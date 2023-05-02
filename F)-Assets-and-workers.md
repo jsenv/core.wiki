@@ -247,10 +247,10 @@ Finally when js is inline into html, use `window.location` instead of `document.
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="C)-Browser-support">< C) Browser support</a>
+   <a href="E)-Browser-support">< E) Browser support</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="E)-Import-resolution">> E) Import resolution</a>
+   <a href="G)-Import-resolution">> G) Import resolution</a>
   </td>
  </tr>
 <table>
