@@ -16,7 +16,7 @@ else {
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="H)-Jsenv-plugin-API">< H) Jsenv plugin API</a>
+   <a href="J)-Jsenv-plugin-API">< J) Jsenv plugin API</a>
   </td>
  </tr>
 <table>
