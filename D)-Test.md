@@ -106,8 +106,7 @@ npm i --save-dev @jsenv/test
 npm i --save-dev playwright
 ```
 
-☝️ Playwright is used by `@jsenv/test` to start a web browser.  
-See [playwright website](https://github.com/microsoft/playwright)<sup>↗</sup>.
+☝️ [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used by `@jsenv/test` to start a web browser.  
 
 Everything is ready, test can be executed with the following command:
 
