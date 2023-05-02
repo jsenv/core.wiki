@@ -74,7 +74,7 @@ This command is just a convenient way to copy a demo files into a directory. Che
    <a href="Home">< Home</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="B)-JavaScript-API">> B) JavaScript API</a>
+   <a href="B)-Dev">> B) Dev</a>
   </td>
  </tr>
 <table>
