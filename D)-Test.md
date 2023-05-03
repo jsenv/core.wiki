@@ -113,6 +113,20 @@ Everything is ready, test can be executed with the following command:
 node ./scripts/test.mjs
 ```
 
+It will display the following output in the terminal:
+
+```console
+✔ execution 1 of 1 completed (all completed)
+file: src/sum.test.html
+runtime: chromium/112.0.5615.29
+duration: 0.7 second
+
+-------------- summary -----------------
+1 execution: all completed
+total duration: 0.8 second
+----------------------------------------
+```
+
 ### 1.4 Executing on more browsers
 
 ```js
@@ -141,36 +155,59 @@ await executeTestPlan({
 })
 ```
 
+The terminal output would be the following:
+
+```console
+✔ execution 1 of 3 completed (all completed)
+file: src/sum.test.html
+runtime: chromium/112.0.5615.29
+duration: 0.7 second
+
+✔ execution 2 of 3 completed (all completed)
+file: src/sum.test.html
+runtime: firefox/111.0
+duration: 0.9 second
+
+✔ execution 3 of 3 completed (all completed)
+file: src/sum.test.html
+runtime: webkit/16.4
+duration: 0.4 second
+
+-------------- summary -----------------
+3 executions: all completed
+total duration: 4.1 seconds
+----------------------------------------
+```
+
 # 2. Test for Node.js
 
-This section demonstrates how to write a test for _sum.js_:
+This section demonstrates how to write a test for _sum.mjs_:
 
 ```js
 export const sum = (a, b) => a + b
 ```
 
-Where _sum.js_ is part of the following file structure:
+## 2.1 File structure
+
+_sum.js_ is part of the following file structure:
 
 <pre>
 project/
   src/
-    <strong>add.js</strong>
+    <strong>sum.mjs</strong>
   package.json
 </pre>
 
-## 2.1 File structure impacts
-
-In order to test _sum.js_ a few files will be needed, the impacts on the file structure are summarized below:
+In order to test _sum.mjs_ a few files will be needed, the impacts on the file structure are summarized below:
 
 ```diff
 project/
 + scripts/
 +   test.mjs
   src/
-    add.js
-    index.html
-+ tests/
-+   add.test.mjs
+    sum.mjs
++   sum.test.mjs
+    index.html 
   package.json
 ```
 
@@ -179,7 +216,7 @@ project/
 _sum.test.mjs_:
 
 ```js
-import { sum } from "./sum.js"
+import { sum } from "./sum.mjs"
 
 const actual = sum(1, 2)
 const expected = 3
@@ -198,7 +235,7 @@ import { executeTestPlan, nodeWorkerThread } from "@jsenv/test"
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
-    "./tests/**/*.test.mjs": {
+    "./src/**/*.test.mjs": {
       node: {
         runtime: nodeWorkerThread(),
       },
@@ -217,6 +254,20 @@ Everything is ready, test can be executed with the following command:
 
 ```console
 node ./scripts/test.mjs
+```
+
+It will display the following output in the terminal:
+
+```console
+✔ execution 1 of 1 completed (all completed)
+file: src/sum.test.mjs
+runtime: node_worker_thread/16.14.2
+duration: 0.08 second
+
+-------------- summary -----------------
+1 execution: all completed
+total duration: 0.08 second
+----------------------------------------
 ```
 
 # 3. Assertion library
