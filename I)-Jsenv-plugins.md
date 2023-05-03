@@ -16,7 +16,7 @@ A plugin is meant to be used either:
 - during dev and build
 
 If a plugin meant to apply during dev is passed to the build function it will be ignored. Same for a plugin meant to apply during build passed to the dev server.<br />
-When a plugin is meant to apply both during dev and build, it must be passed to both [startDevServer](B\)-JavaScript-API#1-startDevServer) and [build](B\)-JavaScript-API#2-build). 
+When a plugin is meant to apply both during dev and build, it must be passed to both [startDevServer](B\)-Dev#21-startdevserver) and [build](C\)-Build#21-build). 
 
 # 1. jsenvPluginBundling
 
@@ -61,9 +61,7 @@ jsenvPluginBundling({
 
 ## 1.1 Js module chunks
 
-The number and the content of files that will be written to the build directory is determined dynamically by default. 
-
-It's possible to control this as shown in the code below where "vendors.js" will be generated with the content of node modules and `a.js`
+`chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
 ```js
 jsenvPluginBundling({
@@ -77,6 +75,8 @@ jsenvPluginBundling({
   },
 })
 ```
+
+The source files not assigned by `chunks` are distributed optimally into build files.
 
 # 2. jsenvPluginMinification
 
