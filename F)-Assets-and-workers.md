@@ -1,7 +1,7 @@
 This page documents "how to reference files within a file".  
 For example, it documents how to reference a css file from a js module.  
 
-Jsenv relies on web standards so this documentation is actually just listing standard ways to reference files.
+Jsenv relies on web standards so this documentation is actually listing standard ways to reference files.
 
 # 1. General notes
 
@@ -219,6 +219,10 @@ console.log(jsonModule.default)
 ```
 
 ## 4.6 Text import assertion
+
+This way of referencing a file allow to obtain the textual content of a file within a js module.
+
+**not standard**: Jsenv support this but it's not part of web standards.
 
 ```js
 import text from "./data.txt" assert { type: "text" }
