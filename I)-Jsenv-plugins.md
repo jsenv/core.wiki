@@ -40,10 +40,10 @@ import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
 
 const buildResult = await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
     "./main.html": "main.html"
   },
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginBundling()
   ],
@@ -102,10 +102,10 @@ import { jsenvPluginMinification } from "@jsenv/plugin-minification"
 
 const buildResult = await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
     "./main.html": "main.html"
   },
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
   plugins: [
     jsenvPluginMinification()
   ],
