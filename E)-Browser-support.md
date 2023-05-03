@@ -28,10 +28,10 @@ import { build } from "@jsenv/core"
 
 await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  entryPoints: {
-    "./src/main.html": "index.html",
-  },
   buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
 +  runtimeCompat: {
 +    chrome: "55",
 +    edge: "15",
