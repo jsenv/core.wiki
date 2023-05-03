@@ -34,7 +34,7 @@ Check the files exported by the package, how they are written and deduce the mod
 | `require`, `module.exports` | CommonJS                                 |
 | `window.name = value`       | Global (also called UMD, or IIFE)        |
 
-If several format are available, choose the one you want to use.
+If several format are available, jsenv will pick the right one according to https://nodejs.org/api/packages.html#community-conditions-definitions.
 
 ## 2. Adapt to the module format
 
@@ -48,7 +48,7 @@ Nothing special to do, can be imported directly.
 
 A browser cannot execute code written in CommonJS, it was invented by and for Node.js.
 Code must be converted to import/export.
-This can be achieved using jsenvPluginCommonJs documented in [G) Jsenv plugins](G\)-Jsenv-plugins#5-jsenvPluginCommonJs)
+This can be achieved using `jsenvPluginCommonJs` documented in [G) Jsenv plugins](G\)-Jsenv-plugins#5-jsenvPluginCommonJs)
 
 ### 2.3 Global
 
