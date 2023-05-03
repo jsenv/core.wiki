@@ -425,6 +425,11 @@ import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jse
 ## 4.3 Node.js runtimes
 
 `@jsenv/test` exports the following Node.js runtimes: `nodeWorkerThread` and `nodeChildProcess`.  
+
+```js
+import { nodeWOrkerThread, nodeChildProcess } from "@jsenv/test"
+```
+
 They can be configured with the parameters listed below: 
 
 | Parameter          | Description                                                                                                             |
