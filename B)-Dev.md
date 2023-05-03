@@ -90,21 +90,22 @@ startDevServer({
 
 ### 2.1.4 plugins
 
-Array of custom [jsenv plugins](G\)-Jsenv-plugins) that will be used by the dev server while serving files.
-
-Example:
+Array of custom jsenv plugins that can be used to enhance dev server capabilities.  
+For instance if some source files are using react, the react plugin must be used:
 
 ```js
 import { startDevServer } from "@jsenv/core"
-import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
+import { jsenvPluginReact } from "@jsenv/plugin-react"
 
 startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
-    jsenvPluginToolbar()
+    jsenvPluginReact()
   ],
 })
 ```
+
+See the list of plugins in [I) Jsenv plugins](I\)-Jsenv-plugins)
 
 ### 2.1.5 explorer
 
