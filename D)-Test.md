@@ -394,6 +394,12 @@ await executeTestPlan({
 })
 ```
 
+### 4.1.3 testPlanReport
+
+The value returned by `executeTestPlan` is an object called `testPlanReport`.  
+It contains all execution results and a few more infos
+
+
 ## 4.2 Web runtimes
 
 `@jsenv/test` exports the following web runtimes: `chromium`, `firefox` and `webkit`.
@@ -426,11 +432,6 @@ They can be configured with the parameters listed below:
 | commandLineOptions | Command line options for node, see https://nodejs.org/api/cli.html#options                                              |
 | env                | Becomes `process.env`, see "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback |
 | importMap          | Can be used to override import resolution (redirect to other files during test)                                         |
-
-## 4.4 testPlanReport
-
-The value returned by `executeTestPlan` is an object called `testPlanReport`.  
-It contains all execution results and a few more infos
 
 <table>
  <tr>
