@@ -127,7 +127,7 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-### 1.4 Executing on more browsers
+## 1.4 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
