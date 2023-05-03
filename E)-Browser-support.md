@@ -100,7 +100,7 @@ A simple file server can be used to serve build files and see the result of a bu
    <a href="D)-Test">< D) Test</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="E)-Assets-and-workers">> E) Assets and workers</a>
+   <a href="F)-Assets-and-workers">> F) Assets and workers</a>
   </td>
  </tr>
 <table>
