@@ -220,7 +220,7 @@ console.log(jsonModule.default)
 
 ## 4.6 Text import assertion
 
-This way of referencing a file allow to obtain the textual content of a file within a js module.
+Gives the textual content of a file within a js module.
 
 **not standard**: Jsenv support this but it's not part of web standards.
 
