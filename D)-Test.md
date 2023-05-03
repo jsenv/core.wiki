@@ -287,7 +287,9 @@ const expected = 3
 + assert({ actual, expected })
 ```
 
-# 4. API
+# 4. JavaScript API
+
+## 4.1 executeTestPlan
 
 The following code illustrates all the parameters of `executeTestPlan`:
 
@@ -362,7 +364,7 @@ const testPlanReport = await executeTestPlan({
 | coverageReportHtml             | Boolean controlling if a code coverage report will be written as HTML files                           |
 | coverageReportHtmlDirectoryUrl | String or url where html files composing the code coverage report will be written                     |
 
-# 4.1 webServer
+# 4.1.1 webServer
 
 | Parameter                  | Description                                                                                                       |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -370,18 +372,32 @@ const testPlanReport = await executeTestPlan({
 | webServer.rootDirectoryUrl | Url leading to the root directory for the web server                                                              |
 | webServer.moduleUrl        | `executeTestPlan` does a dynamic import on `webServer.moduleUrl` if server is not started at `webServer.origin`   |
 
-## 4.2 chromium/firefox/webkit
+# 4.2 Web runtimes
 
-chromium, firefox and webkit runtimes can be configured, they use the parameters listed in the table below:
+`@jsenv/test` exports the following web runtimes: `chromium`, `firefox` and `webkit`.
+
+```js
+import { chromium, firefox, webkit } from "@jsenv/test"
+```
+
+They can be configured with the parameters listed below: 
 
 | Parameter               | Description                                                                                                       |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | headful                 | browser UI would be displayed while running tests                                                                 |
 | playwrightLaunchOptions | Will be forwarded to playwright launch, see https://playwright.dev/docs/api/class-browsertype#browser-type-launch |
 
-## 4.3 nodeWorkerThread/nodeChildProcess
+Each test is executed in a browser tab using one instance of the browser.
+It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
 
-nodeWorkerThread and nodeChildProcess can be configured, they use the parameters listed in the table below:
+```js
+import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
+``` 
+
+# 4.3 Node.js runtimes
+
+`@jsenv/test` exports the following Node.js runtimes: `nodeWorkerThread` and `nodeChildProcess`.  
+They can be configured with the parameters listed below: 
 
 | Parameter          | Description                                                                                                             |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
