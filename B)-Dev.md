@@ -115,7 +115,7 @@ By default, when dev server is requested at the root url (/) it serves an HTML p
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
 
-Passing `false` disables explorer and dev server will serve `index.html` instead.
+Passing `false` disables explorer. When explorer is disabled a request to the dev server at "/" is equivalent to "/index.html", it can be configured with [2.1.9 sourceMainFilePath](#219-sourceMainFilePath).
 
 ### 2.1.6 ribbon
 
@@ -139,7 +139,21 @@ Object used to configure the list of files watched by the dev server. This param
 }
 ```
 
-### 2.1.9 sourcemaps
+### 2.1.9 sourceMainFilePath
+
+When dev server is requested at the root url and [2.1.5 explorer](#215-explorer) is disabled it serve `sourceMainFilePath`.
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  explorer: false,
+  sourceMainFilePath: "./main.html",
+})
+```
+
+### 2.1.10 sourcemaps
 
 Dev server generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
