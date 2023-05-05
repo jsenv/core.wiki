@@ -131,7 +131,7 @@ Boolean that can be used to disable browser autoreload when a file is saved/modi
 
 Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of:
 
-```json
+```js
 {
   "**/*": true, // by default watch everything inside the source directory
   "**/.*/": false, // directory starting with a dot -> do not watch
