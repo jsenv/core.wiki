@@ -14,8 +14,8 @@ else {
 
 # 2. Inlining
 
-It can be handy to have code that will be inlined in a separate file.  
-It's possible to do this by adding `?inline` query parameter when referecing a file.
+It can be handy to put code that is meant to be inlined in a separate file.  
+This is doable by adding `inline` query parameter when referencing a file.
 
 _demo.html_:
 
@@ -40,8 +40,7 @@ _demo.js_:
 console.log("Hello world");
 ```
 
-The dev server of build script will inline "demo.js" into "demo.html".
-The content of "demo.html" will be:
+The dev server and build script ensure "demo.js" gets inlined into "demo.html" as follows:
 
 ```html
 <!DOCTYPE html>
