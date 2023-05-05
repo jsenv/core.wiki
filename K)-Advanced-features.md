@@ -40,7 +40,7 @@ _demo.js_:
 console.log("Hello world");
 ```
 
-The dev server and build script ensure "demo.js" gets inlined into "demo.html" as follows:
+Dev server and build ensure "demo.js" gets inlined into "demo.html" as follows:
 
 ```html
 <!DOCTYPE html>
