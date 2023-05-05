@@ -74,7 +74,7 @@ Inlining can also be used to inline code written as js module:
 </html>
 ```
 
-Read more in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic) 
+Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic) 
 
 <table>
  <tr>
