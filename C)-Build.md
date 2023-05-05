@@ -188,7 +188,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ### 2.1.10 sourcemaps
 
-Same as `sourcemaps` in [B) Dev](./B\)-Dev#219-sourcemaps) but default value is `"none"`
+Same as `sourcemaps` in [B) Dev](./B\)-Dev#2110-sourcemaps) but default value is `"none"`
 
 ## 2.2 startBuildServer
 
