@@ -113,7 +113,7 @@ Object that can be used to customize group of files displayed by dev server root
 
 By default, when dev server is requested at the root url (/) it serves an HTML page listing a subset of files from the source directory. This behaviour is illustred in the following screenshot:
 
-![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/200571930-a64429a4-3028-42bd-96e9-76610e9f228c.png)
+![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
 
 Passing `false` disables explorer. When explorer is disabled a request to the dev server at "/" is equivalent to "/index.html", it can be configured with [2.1.9 sourceMainFilePath](#219-sourceMainFilePath).
 
