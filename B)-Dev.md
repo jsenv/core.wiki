@@ -141,7 +141,7 @@ Object used to configure the list of files watched by the dev server. This param
 
 ### 2.1.9 sourceMainFilePath
 
-When requested at "/" and [2.1.5 explorer](#215-explorer) is disabled dev server respond with the file at `sourceMainFilePath`. By default `sourceMainFilePath` is "index.html".
+When requested at "/" and [2.1.5 explorer](#215-explorer) is disabled dev server respond with the file at `sourceMainFilePath`. When not specified `sourceMainFilePath` defaults to "index.html".
 
 ```js
 import { startDevServer } from "@jsenv/core"
