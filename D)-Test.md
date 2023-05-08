@@ -21,7 +21,7 @@ project/
   package.json
 </pre>
 
-In order to test _sum.js_ a few files will be needed, the impacts on the file structure are summarized below:
+In order to test _sum.js_ a few files will be needed. The impacts on the file structure are summarized below:
 
 ```diff
 project/
@@ -64,7 +64,7 @@ _src/sum.test.html_
 
 ## 1.3 Executing tests
 
-_scripts/dev.mjs_: will start a web server that is needed to executed _sum.test.html_ in a browser.
+_scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -75,7 +75,7 @@ await startDevServer({
 })
 ```
 
-_scripts/test.mjs_: start a web browser and use it to execute test file(s).
+_scripts/test.mjs_: execute test file(s).
 
 ```js
 import { executeTestPlan, chromium } from "@jsenv/test"
