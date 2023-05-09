@@ -1,18 +1,19 @@
 Welcome to the jsenv-core documentation wiki!
 
-| Link                                                    | Description                                          |
-| ------------------------------------------------------- | ---------------------------------------------------- |
-| [A) Getting started](A\)-Getting-started)               | Showcasing jsenv usage in small demos                |
-| [B) Dev](B\)-Dev)                                       | Start a server for source files                      |
-| [C) Build](C\)-Build)                                   | Generate a build from source files                   |
-| [D) Test](D\)-Test)                                     | Write and execute test files                         |
-| [E) Browser support](E\)-Browser-support)               | browser support during dev and after build           |
-| [F) Assets and workers](F\)-Assets-and-workers)         | How to reference files within a file                 |
-| [G) Import resolution](G\)-Import-resolution)           | Import resolution inside js modules                  |
-| [H) NPM package](H\)-NPM-package)                       | How to use a NPM package (especially commonjs)       |
-| [I) Jsenv plugins](I\)-Jsenv-plugins)                   | Official jsenv plugins                               |
-| [J) Jsenv plugin API](J\)-Jsenv-plugin-API)             | Document jsenv plugin internals                      |
-| [K) Advanced features](K\)-Advanced-features)           | Advanced features that might be useful               |
+| Link                                                             | Description                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------ |
+| [A) Getting started](A\)-Getting-started)                        | Showcasing jsenv usage in small demos                  |
+| [B) Dev](B\)-Dev)                                                | Start a server for source files                        |
+| [C) Build](C\)-Build)                                            | Generate a build from source files                     |
+| [D) Test](D\)-Test)                                              | Write and execute test files                           |
+| [E) Browser support](E\)-Browser-support)                        | browser support during dev and after build             |
+| [F) Assets and workers](F\)-Assets-and-workers)                  | How to reference files within a file                   |
+| [G) Import resolution](G\)-Import-resolution)                    | Import resolution inside js modules                    |
+| [H) NPM package](H\)-NPM-package)                                | How to use a NPM package (especially commonjs)         |
+| [I) Jsenv plugins](I\)-Jsenv-plugins)                            | Official jsenv plugins                                 |
+| [J) Jsenv plugin API](J\)-Jsenv-plugin-API)                      | Document jsenv plugin internals                        |
+| [K) Advanced features](K\)-Advanced-features)                    | Advanced features that might be useful                 |
+| [L) Usage with Node.js](L\)-Usage-with-nodejs)                   | Using jsenv to build or write tests for a node package |
 
 <table>
  <tr>
