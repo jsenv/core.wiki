@@ -74,7 +74,7 @@ TODO:
 - [ ] Explain what is "full reload" + when it is used 
 - [ ] screenshots
 
-### 2.1.3 Configure source files
+### 2.1.3 Configure autoreload
 
 By default the following files can trigger a reload:
 
