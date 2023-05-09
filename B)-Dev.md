@@ -221,7 +221,7 @@ await startDevServer({
 })
 ```
 
-### 2.9 https
+## 2.9 https
 
 ```js
 import { startDevServer } from "@jsenv/core"
