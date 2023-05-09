@@ -89,4 +89,16 @@ total duration: 0.08 second
 ----------------------------------------
 ```
 
+## 1.4 Features
+
+### 1.4.1 Configure execution
+
+TODO: 
+- [ ] Explain execution can be configured (enable some flags, importmap, etc..)
+
+### 1.4.2 Execute using child process
+
+TODO:
+- [ ] Explain that nodeWorkerThread is a bit faster but `nodeChildProcess` can be used too (and have same params)
+
 # 2. Build
