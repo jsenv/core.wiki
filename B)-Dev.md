@@ -172,10 +172,10 @@ TODO:
 - [ ] A link sowing the many examples triggering an error overlay
 - [ ] Explain how it is useful (see error without having to open console, click to open in editor, ...)
 
-## 2.5 Node module
+## 2.5 Node modules
 
 TODO: 
-- [ ] Explain that node modules are like source files except they are versioned (using version in package.json) to be in browser cache -> massive perf boost on second visit
+- [ ] Explain that files coming from node modules are like source files except they are versioned (using version in package.json) to be in browser cache -> massive perf boost on second visit
 
 # 3. JavaScript API
 
