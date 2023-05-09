@@ -127,7 +127,9 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-## 1.4 Executing on more browsers
+## 1.4 Features
+
+## 1.4.1 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -270,6 +272,18 @@ total duration: 0.08 second
 ----------------------------------------
 ```
 
+## 2.3 Features
+
+### 2.3.1 Configure execution
+
+TODO: 
+- [ ] Explain execution can be configured (enable some flags, importmap, etc..)
+
+### 2.3.2 Execute using child process
+
+TODO:
+- [ ] Explain that nodeWorkerThread is a bit faster but `nodeChildProcess` can be used too (and have same params)
+
 # 3. Assertion library
 
 To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
@@ -398,7 +412,6 @@ await executeTestPlan({
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 It contains all execution results and a few more infos
-
 
 ## 4.2 Web runtimes
 
