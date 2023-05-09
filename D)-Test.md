@@ -125,9 +125,26 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-# 4. Features
+# 4. Assertion library
 
-## 4.1 Executing on more browsers
+To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
+In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
+
+```diff
++ import { assert } from "@jsenv/assert"
+import { sum } from "./sum.js"
+
+const actual = sum(1, 2)
+const expected = 3
+- if (actual !== expected) {
+-   throw new Error(`sum(1,2) should return 3, got ${actual}`)
+- }
++ assert({ actual, expected })
+```
+
+# 5. Features
+
+## 5.1 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -179,36 +196,10 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-
-
-## 2.3 Features
-
 ### 2.3.1 Configure execution
 
 TODO: 
-- [ ] Explain execution can be configured (enable some flags, importmap, etc..)
-
-### 2.3.2 Execute using child process
-
-TODO:
-- [ ] Explain that nodeWorkerThread is a bit faster but `nodeChildProcess` can be used too (and have same params)
-
-# 3. Assertion library
-
-To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
-In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
-
-```diff
-+ import { assert } from "@jsenv/assert"
-import { sum } from "./sum.js"
-
-const actual = sum(1, 2)
-const expected = 3
-- if (actual !== expected) {
--   throw new Error(`sum(1,2) should return 3, got ${actual}`)
-- }
-+ assert({ actual, expected })
-```
+- [ ] Explain execution can be configured (not much, just playwrightLaunchOptions)
 
 # 4. JavaScript API
 
@@ -343,22 +334,6 @@ It's possible, but a bit slower, to dedicate a browser instance per test using t
 ```js
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
 ``` 
-
-## 4.3 Node.js runtimes
-
-`@jsenv/test` exports the following Node.js runtimes: `nodeWorkerThread` and `nodeChildProcess`.  
-
-```js
-import { nodeWOrkerThread, nodeChildProcess } from "@jsenv/test"
-```
-
-They can be configured with the parameters listed below: 
-
-| Parameter          | Description                                                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| commandLineOptions | Command line options for node, see https://nodejs.org/api/cli.html#options                                              |
-| env                | Becomes `process.env`, see "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback |
-| importMap          | Can be used to override import resolution (redirect to other files during test)                                         |
 
 <table>
  <tr>
