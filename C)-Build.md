@@ -106,7 +106,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-## 2.4 Controlling build file structure
+## 2.4 Build directory structure
 
 For a build directory named "dist" a typical build end up with a file structure similar to:
 
