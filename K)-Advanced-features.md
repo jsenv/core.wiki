@@ -5,10 +5,10 @@ During build code specific to dev is marked as dead and removed.
 
 ```js
 if (import.meta.dev) {
-  console.log("during dev") // logged when executing source files
+  console.log("during dev"); // logged when executing source files
 }
 else {
-  console.log("after build") // logged when executing files after build
+  console.log("after build"); // logged when executing files after build
 }
 ```
 
@@ -80,6 +80,9 @@ Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-
  <tr>
   <td width="2000px" align="left" nowrap>
    <a href="J)-Jsenv-plugin-API">< J) Jsenv plugin API</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="L)-Usage-with-nodejs">> L) Usage with Node.js</a>
   </td>
  </tr>
 <table>
