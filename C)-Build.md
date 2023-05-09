@@ -120,7 +120,7 @@ dist/
   main.html
 ```
 
-The following code uses `assetsDirectory: "assets/":
+The following code uses `assetsDirectory` to change that structure:
 
 ```js
 import { build } from "@jsenv/core"
@@ -135,7 +135,7 @@ await build({
 })
 ```
 
-The build file structure would be similar to:
+Resulting in the following structure in the build directory:
 
 ```
 dist/
