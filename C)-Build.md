@@ -112,13 +112,12 @@ TODO:
 TODO: 
 - [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
 
-
-### 2.10 plugins
+## 2.10 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-### 2.11 versioning
+## 2.11 versioning
 
 Boolean controlling if url specifiers are versioned inside build file contents.
 
@@ -144,7 +143,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-### 2.12 assetsDirectory
+## 2.12 assetsDirectory
 
 A string representing where assets files are written in the build directory. 
 
@@ -173,7 +172,7 @@ dist/
   main.html
 ```
 
-### 2.13 base
+## 2.13 base
 
 A string used to prefix all asset url specifiers.
 
@@ -184,11 +183,11 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 + import "https://cdn.example.com/js/file.js"
 ```
 
-### 2.14 sourcemaps
+## 2.14 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
 
-## 2.15 Serving build files
+## 3. How to serve build files
 
 Start a server for build files; Acts as a server for static files without any logic.
 
