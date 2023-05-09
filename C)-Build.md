@@ -1,6 +1,6 @@
 This page documents how jsenv can be used to generate an optimized version of source files into a directory.
 
-# 1. How to build source files
+# 1. Building source files
 
 A build will be added to a project with the following file structure:
 
