@@ -194,7 +194,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ### 3.1.10 sourcemaps
 
-Same as `sourcemaps` in [B) Dev](./B\)-Dev#2110-sourcemaps) but default value is `"none"`
+Same as `sourcemaps` in [B) Dev](./B\)-Dev#3110-sourcemaps) but default value is `"none"`
 
 ## 3.2 startBuildServer
 
@@ -219,4 +219,4 @@ Number listened by the build server (default is 9779). `0` listen a random avail
 
 ### 3.2.3 https
 
-Same as https in [B) Dev](./B\)-Dev#213-https)
+Same as https in [B) Dev](./B\)-Dev#313-https)
