@@ -1,14 +1,16 @@
 # 1. Test
 
-This section demonstrates how to write a test for _sum.mjs_:
+This section demonstrates how to write and execute tests in Node.js 
+
+## 1.1 File structure
+
+Let's write a test for _sum.mjs_:
 
 ```js
 export const sum = (a, b) => a + b
 ```
 
-## 1.1 File structure
-
-_sum.js_ is part of the following file structure:
+_sum.mjs_ is part of the following file structure:
 
 <pre>
 project/
