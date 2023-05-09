@@ -146,12 +146,13 @@ const expected = 3
 
 ## 5.1 web server autostart
 
-
+TODO
+- [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
 
 ## 5.2 Allocated time
 
 Each file is given 30s to execute.
-If this duration is exceeded the browser tab (or node process/worker thread) is closed and execution is considered as failed.
+If this duration is exceeded the browser tab is closed and execution is considered as failed.
 This duration can be configured as shown below:
 
 ```js
