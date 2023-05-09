@@ -106,9 +106,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-## 2.4 assetsDirectory
-
-A string representing where assets files are written in the build directory. 
+## 2.4 Controlling build file structure
 
 For a build directory named "dist" a typical build end up with a file structure similar to:
 
@@ -122,7 +120,22 @@ dist/
   main.html
 ```
 
-Using `assetsDirectory: "assets/"` would change that structure to:
+The following code uses `assetsDirectory: "assets/":
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  },
+  assetsDirectory: "assets/",
+})
+```
+
+The build file structure would be similar to:
 
 ```
 dist/
@@ -178,7 +191,7 @@ Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 TODO: 
 - [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
 
-## 2.12 Service worker symbiosis 
+## 2.12 Symbiosis with service worker
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
@@ -186,7 +199,6 @@ TODO:
 ## 2.13 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
-
 
 ## 3. How to serve build files
 
@@ -201,14 +213,14 @@ const buildServer = await startBuildServer({
 })
 ```
 
-### 2.15.1 buildDirectoryUrl
+## 3.1 buildDirectoryUrl
 
 A string or url leading to the directory where build files are written. This parameter is **required**.
 
-### 2.15.2 port
+## 3.2 port
 
 Number listened by the build server (default is 9779). `0` listen a random available port.
 
-### 2.15.3 https
+## 3.3 https
 
 Same as https in [B) Dev](./B\)-Dev#313-https)
