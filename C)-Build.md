@@ -65,7 +65,29 @@ build "./index.html"
 
 # 2. Features
 
+## 2.1 Resource hints
 
+TODO:
+- [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
+- [ ] if file is bundled, resource hint is removed + a warning is logged (show example with source code + terminal output)
+- [ ] if there is useless resource hint(s), warning as well in the console (show example with source code + terminal output)
+- [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
+- [ ] href use the versioned url
+
+## 2.2 Precise cache invalidation
+
+TODO:
+- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
+
+## 2.3 Service worker symbiosis 
+
+TODO: 
+- [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
+
+## 2.4 Ignoring urls
+
+TODO: 
+- [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
 
 # 3. JavaScript API
 
@@ -194,7 +216,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 ### 3.1.10 sourcemaps
 
-Same as `sourcemaps` in [B) Dev](./B\)-Dev#3110-sourcemaps) but default value is `"none"`
+Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
 
 ## 3.2 startBuildServer
 
