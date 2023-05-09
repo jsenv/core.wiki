@@ -119,11 +119,13 @@ When requested at "/" dev server serves an HTML page listing a subset of files f
 
 ![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
 
-`explorer` can be used to customize the group of files being displayed. This is illustred in the following screenshot:
+## 2.2.1 Configure explorer
+
+The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
 
-Explorer can be disabled as shown below:
+## 2.2.2 Disable explorer
 
 ```js
 import { startDevServer } from "@jsenv/core"
