@@ -1,6 +1,8 @@
-This page documents how jsenv can be used to start a server for source files.
+This page documents how jsenv can be used to start a server for source files.  
+This server is meant to be used locally, on your machine.  
+It reloads the page when a file is saved and provides many other features to help during development.
 
-# 1. Adding dev server
+# 1. Serving source files
 
 The dev server will be added to a project with the following file structure:
 
