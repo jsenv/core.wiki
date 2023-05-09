@@ -65,7 +65,30 @@ build "./index.html"
 
 # 2. Features
 
-## 2.1 Resource hints
+## 2.1 Entry points
+
+TODO:
+- [ ] Explain entryPoints parameter.
+  - There can be many
+  - Used to decide name of files in dist directory
+  - Entry point is usually HTML but it can be js, css, svg, ...
+  - "Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory."
+
+## 2.2 Minification
+
+TODO
+
+## 2.3 Bundling 
+
+TODO
+
+## 2.4 runtimeCompat
+
+TODO "Object describing the desired compatibility with runtime versions. 
+Code generated will be compatible with the version of these runtimes.
+Read more in [E) Browser-support](E\)-Browser-support#2-after-build)."
+
+## 2.5 Resource hints
 
 TODO:
 - [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
@@ -74,81 +97,28 @@ TODO:
 - [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
 - [ ] href use the versioned url
 
-## 2.2 Precise cache invalidation
+## 2.7 Precise cache invalidation
 
 TODO:
 - [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
 
-## 2.3 Service worker symbiosis 
+## 2.8 Service worker symbiosis 
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
 
-## 2.4 Ignoring urls
+## 2.9 Ignoring urls
 
 TODO: 
 - [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
 
-# 3. JavaScript API
 
-## 3.1 build
-
-```js
-import { build } from "@jsenv/core"
-
-const buildResult = await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./main.html": "main.html"
-  },
-})
-```
-
-Minification and bundling must be activated using [2.1.5 plugins](#215-plugins). The resulting code looks as below:
-
-```js
-import { build } from "@jsenv/core"
-import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
-import { jsenvPluginMinification } from "@jsenv/plugin-minification"
-
-const buildResult = await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./main.html": "main.html"
-  },
-  plugins: [
-    jsenvPluginBundling(),
-    jsenvPluginMinification(),
-  ],
-})
-```
-
-### 3.1.1 sourceDirectoryUrl
-
-String or a url object leading to source files.
-
-### 3.1.2 buildDirectoryUrl
-
-String or url object leading to a directory where files will be written.
-
-### 3.1.3 entryPoints
-
-Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory.
-
-### 3.1.4 runtimeCompat
-
-Object describing the desired compatibility with runtime versions. 
-Code generated will be compatible with the version of these runtimes.
-Read more in [E) Browser-support](E\)-Browser-support#2-after-build).
-
-### 3.1.5 plugins
+### 2.10 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-### 3.1.6 versioning
+### 2.11 versioning
 
 Boolean controlling if url specifiers are versioned inside build file contents.
 
@@ -159,7 +129,7 @@ Effect of disabling versioning on a js module:
 + import "/js/file.js"
 ```
 
-### 3.1.7 versioningMethod
+### 2.11.1 versioningMethod
 
 When versioningMethod is not specified, the version is injected as url search param
 
@@ -174,7 +144,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-### 3.1.8 assetsDirectory
+### 2.12 assetsDirectory
 
 A string representing where assets files are written in the build directory. 
 
@@ -203,7 +173,7 @@ dist/
   main.html
 ```
 
-### 3.1.9 base
+### 2.13 base
 
 A string used to prefix all asset url specifiers.
 
@@ -214,11 +184,11 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 + import "https://cdn.example.com/js/file.js"
 ```
 
-### 3.1.10 sourcemaps
+### 2.14 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
 
-## 3.2 startBuildServer
+## 2.15 Serving build files
 
 Start a server for build files; Acts as a server for static files without any logic.
 
@@ -231,14 +201,14 @@ const buildServer = await startBuildServer({
 })
 ```
 
-### 3.2.1 buildDirectoryUrl
+### 2.15.1 buildDirectoryUrl
 
 A string or url leading to the directory where build files are written. This parameter is **required**.
 
-### 3.2.2 port
+### 2.15.2 port
 
 Number listened by the build server (default is 9779). `0` listen a random available port.
 
-### 3.2.3 https
+### 2.15.3 https
 
 Same as https in [B) Dev](./B\)-Dev#313-https)
