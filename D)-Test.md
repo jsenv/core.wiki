@@ -222,7 +222,7 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-### 5.4 Isolated tab
+## 5.4 Isolated tab
 
 Each test is executed in a browser tab using one instance of the browser.
 It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
@@ -231,18 +231,18 @@ It's possible, but a bit slower, to dedicate a browser instance per test using t
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
 ``` 
 
-### 5.5 Keep browser opened
+## 5.5 Keep browser opened
 
 TODO:
 - [ ] Document keepRunning: true who would display browser UI + keep them alive after test execution (useful for debug)
 
-### 5.6 Configuring logs
+## 5.6 Configuring logs
 
 TODO:
 - [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
 - [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
 
-### 5.7 Code coverage
+## 5.7 Code coverage
 
 TODO: 
 - [ ] Show how code coverage can be collected (code example + terminal output)
@@ -284,7 +284,7 @@ See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 
 # 4. JavaScript API
 
-### 4.1 testPlanReport
+## 4.1 testPlanReport
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 
