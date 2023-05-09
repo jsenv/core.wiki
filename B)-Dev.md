@@ -111,8 +111,6 @@ await startDevServer({
 })
 ```
 
-
-
 ## 2.2 explorer
 
 When requested at "/" dev server serves an HTML page listing a subset of files from the source directory:
@@ -166,6 +164,18 @@ await startDevServer({
   ribbon: false,
 })
 ```
+
+## 2.4 Error overlay
+
+TODO: 
+- [ ] A screenshot of error overlay
+- [ ] A link sowing the many examples triggering an error overlay
+- [ ] Explain how it is useful (see error without having to open console, click to open in editor, ...)
+
+## 2.5 Node modules versioning
+
+TODO: 
+- [ ] Explain that node modules are versioned to be in browser cache during dev for massive perf boost 
 
 # 3. JavaScript API
 
