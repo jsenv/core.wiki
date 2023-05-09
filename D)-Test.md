@@ -144,7 +144,33 @@ const expected = 3
 
 # 5. Features
 
-## 5.1 Executing on more browsers
+## 5.1 web server autostart
+
+
+
+## 5.2 Allocated time
+
+Each file is given 30s to execute.
+If this duration is exceeded the browser tab (or node process/worker thread) is closed and execution is considered as failed.
+This duration can be configured as shown below:
+
+```js
+import { executeTestPlan, nodeWorkerThread } from "@jsenv/test"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./tests/**/*.test.mjs": {
+      node: {
+        runtime: nodeWorkerThread(),
+        allocatedMs: 60_000,
+      },
+    },
+  },
+})
+```
+
+## 5.3 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -196,54 +222,52 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-### 2.3.1 Configure execution
+### 5.4 Isolated tab
+
+Each test is executed in a browser tab using one instance of the browser.
+It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
+
+```js
+import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
+``` 
+
+### 5.5 Keep browser opened
+
+TODO:
+- [ ] Document keepRunning: true who would display browser UI + keep them alive after test execution (useful for debug)
+
+### 5.6 Configuring logs
+
+TODO:
+- [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
+- [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
+
+### 5.7 Code coverage
 
 TODO: 
-- [ ] Explain execution can be configured (not much, just playwrightLaunchOptions)
+- [ ] Show how code coverage can be collected (code example + terminal output)
+- [ ] Show how to generate html report (code + screenshot: celui de coverage_istanbul/)
+- [ ] Show how to generate json report (code + terminal output)
 
-# 4. JavaScript API
+### 5.8 Configure execution
 
-## 4.1 executeTestPlan
-
-The following code illustrates all the parameters of `executeTestPlan`:
+The following code forwards custom launch options to playwright
 
 ```js
 import {
   executeTestPlan,
-  chromium,
-  firefox,
-  webkit,
-  nodeWorkerThread,
-  nodeChildProcess,
+  chromium
 } from "@jsenv/test"
 
-const testPlanReport = await executeTestPlan({
+await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
   testPlan: {
     "./src/**/*.test.html": {
       chromium: {
-        runtime: chromium(),
-      },
-      firefox: {
-        runtime: firefox(),
-        allocatedMs: 60_000,
-      },
-      webkit: {
-        runtime: webkit(),
-        allocatedMs: 40_000,
-      },
-    },
-    "./src/**/*.test.mjs": {
-      node_worker: {
-        runtime: nodeWorkerThread(),
-      },
-      node_process: {
-        runtime: nodeChildProcess({
-          commandLineOptions: ["--no-warnings"],
-          env: { TEST: "1" },
-          importMap: {
-            imports: { foo: "./foo_mock.js" },
-          },
+        runtime: chromium({
+          playwrightLaunchOptions: {
+            ignoreDefaultArgs: ["--mute-audio"]
+          }
         }),
       },
     },
@@ -253,87 +277,24 @@ const testPlanReport = await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-  keepRunning: true,
-  logShortForCompletedExecutions: true,
-  logMergeForCompletedExecutions: true,
-  coverageEnabled: true,
-  coverageConfig: {
-    "./src/**/*.js": true,
-    "./src/**/*.test.mjs": false,
-  },
-  coverageReportHtml: true,
-  coverageReportHtmlDirectoryUrl: new URL("./.coverage/", import.meta.url),
 })
 ```
 
-| Parameter                      | Description                                                                                           |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| rootDirectoryUrl               | Url used to resolve relative urls in other parameters (like testPlan)                                 |
-| testPlan                       | Object listing the files to execute and configuring where they will be executed                       |
-| keepRunning                    | Boolean that can be used to keep browser/node process alive after all executions are done             |
-| logShortForCompletedExecutions | Boolean, when enabled completed execution logs will be shorter                                        |
-| logMergeForCompletedExecutions | Boolean, when enabled, as long as executions are completed, logs are overridden to shorten the output |
-| coverageEnabled                | Boolean controlling if code coverage will be collected while executing test files                     |
-| coverageConfig                 | Object describing the files that should be covered                                                    |
-| coverageReportHtml             | Boolean controlling if a code coverage report will be written as HTML files                           |
-| coverageReportHtmlDirectoryUrl | String or url where html files composing the code coverage report will be written                     |
+See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 
-### 4.1.1 webServer
+# 4. JavaScript API
 
-| Parameter                  | Description                                                                                                       |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| webServer.origin           | Url listened by the web server                                                                                    |
-| webServer.rootDirectoryUrl | Url leading to the root directory for the web server                                                              |
-| webServer.moduleUrl        | `executeTestPlan` does a dynamic import on `webServer.moduleUrl` if server is not started at `webServer.origin`   |
-
-### 4.1.2 allocatedMs
-
-Each file is given 30s to execute.
-If this duration is exceeded the browser tab (or node process/worker thread) is closed and execution is considered as failed.
-This duration can be configured as shown below:
-
-```js
-import { executeTestPlan, nodeWorkerThread } from "@jsenv/test"
-
-await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./tests/**/*.test.mjs": {
-      node: {
-        runtime: nodeWorkerThread(),
-        allocatedMs: 60_000,
-      },
-    },
-  },
-})
-```
-
-### 4.1.3 testPlanReport
+### 4.1 testPlanReport
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
-It contains all execution results and a few more infos
-
-## 4.2 Web runtimes
-
-`@jsenv/test` exports the following web runtimes: `chromium`, `firefox` and `webkit`.
 
 ```js
-import { chromium, firefox, webkit } from "@jsenv/test"
+import { executeTestPlan } from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan()
 ```
 
-They can be configured with the parameters listed below: 
-
-| Parameter               | Description                                                                                                       |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| headful                 | browser UI would be displayed while running tests                                                                 |
-| playwrightLaunchOptions | Will be forwarded to playwright launch, see https://playwright.dev/docs/api/class-browsertype#browser-type-launch |
-
-Each test is executed in a browser tab using one instance of the browser.
-It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
-
-```js
-import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
-``` 
+It contains all execution results and a few more infos
 
 <table>
  <tr>
