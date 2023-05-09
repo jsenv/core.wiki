@@ -56,6 +56,98 @@ It will display the following output in the terminal:
 
 # 2. Features
 
+## 2.1 autoreload
+
+When a file is saved jsenv will apply the changes in the browser(s) connected to the dev server.  
+Some changes are applied without reloading the page, some will reload the page.
+
+
+The following code disable autoreloading
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  clientAutoreload: false,
+})
+```
+
+The following code configure the list of files capable to trigger a reload:
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  sourceFilesConfig: {
+    "./**/*.js": true,
+    "./**/*.css": false,
+  }
+})
+```
+
+When `sourceFilesConfig` is not specified it defaults to the following:
+
+```js
+{
+  "**/*": true, // by default watch everything inside the source directory
+  "**/.*/": false, // directory starting with a dot -> do not watch
+  "**/node_modules/": false, // node_modules directory -> do not watch
+}
+```
+
+## 2.2 explorer
+
+When requested at "/" dev server serves an HTML page listing a subset of files from the source directory:
+
+![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
+
+`explorer` can be used to customize the group of files being displayed. This is illustred in the following screenshot:
+
+![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
+
+Explorer can be disabled as shown below:
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  explorer: false,
+})
+```
+
+☝️ In that case a request to "/" is equivalent to "/index.html". Code below shows how to serve "main.html" instead of "index.html"
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  explorer: false,
+  sourceMainFilePath: "./main.html",
+})
+```
+
+## 2.3 ribbon
+
+By default an orange ribbon is injected into html files. 
+
+![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
+
+It helps to differentiate development from other environments like stage/preprod/prod for instance.
+It can be disabled as follows:
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  ribbon: false,
+})
+```
+
 # 3. JavaScript API
 
 ## 3.1 startDevServer
@@ -111,55 +203,7 @@ startDevServer({
 
 See the list of plugins in [I) Jsenv plugins](I\)-Jsenv-plugins)
 
-### 3.1.5 explorer
-
-By default, when dev server is requested at "/" it serves an HTML page listing a subset of files from the source directory.
-
-![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
-
-`explorer` can be used to customize the group of files being displayed. This is illustred in the following screenshot:
-
-![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
-
-Passing `false` disables explorer. When explorer is disabled a request to the dev server at "/" is equivalent to "/index.html", it can be configured with [2.1.9 sourceMainFilePath](#219-sourceMainFilePath).
-
-### 3.1.6 ribbon
-
-Boolean that can be used to disable orange ribbon injected on HTML files:
-
-![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
-
-### 3.1.7 clientAutoreload
-
-Boolean that can be used to disable browser autoreload when a file is saved/modified. It controls both partial reload (hot module replacement) and full reload.
-
-### 3.1.8 sourceFilesConfig
-
-Object used to configure the list of files watched by the dev server. This parameter is optional and configured with a default value of:
-
-```js
-{
-  "**/*": true, // by default watch everything inside the source directory
-  "**/.*/": false, // directory starting with a dot -> do not watch
-  "**/node_modules/": false, // node_modules directory -> do not watch
-}
-```
-
-### 3.1.9 sourceMainFilePath
-
-When requested at "/" and [2.1.5 explorer](#215-explorer) is disabled dev server respond with the file at `sourceMainFilePath`. When not specified `sourceMainFilePath` defaults to "index.html".
-
-```js
-import { startDevServer } from "@jsenv/core"
-
-startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: false,
-  sourceMainFilePath: "./main.html",
-})
-```
-
-### 3.1.10 sourcemaps
+### 3.1.5 sourcemaps
 
 Dev server generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
 
