@@ -149,29 +149,7 @@ const expected = 3
 TODO
 - [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
 
-## 5.2 Allocated time
-
-Each file is given 30s to execute.
-If this duration is exceeded the browser tab is closed and execution is considered as failed.
-This duration can be configured as shown below:
-
-```js
-import { executeTestPlan, nodeWorkerThread } from "@jsenv/test"
-
-await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./tests/**/*.test.mjs": {
-      node: {
-        runtime: nodeWorkerThread(),
-        allocatedMs: 60_000,
-      },
-    },
-  },
-})
-```
-
-## 5.3 Executing on more browsers
+## 5.2 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -221,6 +199,36 @@ duration: 0.4 second
 3 executions: all completed
 total duration: 4.1 seconds
 ----------------------------------------
+```
+
+## 5.3 Allocated time
+
+Each file is given 30s to execute.
+If this duration is exceeded the browser tab is closed and execution is considered as failed.
+This duration can be configured as shown below:
+
+```js
+import {
+  executeTestPlan,
+  chromium,
+} from "@jsenv/test"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.html": {
+      chromium: {
+        runtime: chromium(),
+        allocatedMs: 60_000,
+      },
+    },
+  },
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
+})
 ```
 
 ## 5.4 Isolated tab
