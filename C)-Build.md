@@ -74,50 +74,13 @@ TODO:
   - Entry point is usually HTML but it can be js, css, svg, ...
   - "Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory."
 
-## 2.2 Minification
-
-TODO
-
-## 2.3 Bundling 
-
-TODO
-
-## 2.4 runtimeCompat
+## 2.2 runtimeCompat
 
 TODO "Object describing the desired compatibility with runtime versions. 
 Code generated will be compatible with the version of these runtimes.
 Read more in [E) Browser-support](E\)-Browser-support#2-after-build)."
 
-## 2.5 Resource hints
-
-TODO:
-- [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
-- [ ] if file is bundled, resource hint is removed + a warning is logged (show example with source code + terminal output)
-- [ ] if there is useless resource hint(s), warning as well in the console (show example with source code + terminal output)
-- [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
-- [ ] href use the versioned url
-
-## 2.7 Precise cache invalidation
-
-TODO:
-- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
-
-## 2.8 Service worker symbiosis 
-
-TODO: 
-- [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
-
-## 2.9 Ignoring urls
-
-TODO: 
-- [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
-
-## 2.10 plugins
-
-Array of custom jsenv plugins that will be used while building files.  
-Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
-
-## 2.11 versioning
+## 2.3 versioning
 
 Boolean controlling if url specifiers are versioned inside build file contents.
 
@@ -128,7 +91,7 @@ Effect of disabling versioning on a js module:
 + import "/js/file.js"
 ```
 
-### 2.11.1 versioningMethod
+### 2.3.1 versioningMethod
 
 When versioningMethod is not specified, the version is injected as url search param
 
@@ -143,7 +106,7 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 + import "/js/file-16e5f70d.js"
 ```
 
-## 2.12 assetsDirectory
+## 2.4 assetsDirectory
 
 A string representing where assets files are written in the build directory. 
 
@@ -172,7 +135,7 @@ dist/
   main.html
 ```
 
-## 2.13 base
+## 2.5 base
 
 A string used to prefix all asset url specifiers.
 
@@ -183,9 +146,47 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 + import "https://cdn.example.com/js/file.js"
 ```
 
-## 2.14 sourcemaps
+## 2.6 Minification
+
+TODO
+
+## 2.7 Bundling 
+
+TODO
+
+## 2.8 Resource hints
+
+TODO:
+- [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
+- [ ] if file is bundled, resource hint is removed + a warning is logged (show example with source code + terminal output)
+- [ ] if there is useless resource hint(s), warning as well in the console (show example with source code + terminal output)
+- [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
+- [ ] href use the versioned url
+
+## 2.9 Precise cache invalidation
+
+TODO:
+- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
+
+## 2.10 plugins
+
+Array of custom jsenv plugins that will be used while building files.  
+Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
+
+## 2.11 Ignoring urls
+
+TODO: 
+- [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
+
+## 2.12 Service worker symbiosis 
+
+TODO: 
+- [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
+
+## 2.13 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
+
 
 ## 3. How to serve build files
 
