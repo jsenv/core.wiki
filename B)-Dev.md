@@ -119,13 +119,13 @@ When requested at "/" dev server serves an HTML page listing a subset of files f
 
 ![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
 
-## 2.2.1 Configure explorer
+### 2.2.1 Configure explorer
 
 The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
 
-## 2.2.2 Disable explorer
+### 2.2.2 Disable explorer
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -155,7 +155,8 @@ By default an orange ribbon is injected into html files.
 ![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
 
 It helps to differentiate development from other environments like stage/preprod/prod for instance.
-It can be disabled as follows:
+
+### 2.3.1 Disable ribbon
 
 ```js
 import { startDevServer } from "@jsenv/core"
