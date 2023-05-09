@@ -1,6 +1,6 @@
 This page documents how jsenv can be used to generate an optimized version of source files into a directory.
 
-# 1. Building source files
+# 1. How to build source files
 
 A build will be added to a project with the following file structure:
 
@@ -63,7 +63,9 @@ build "./index.html"
 - total: 1 (173 B / 100 %)
 ```
 
-# 2. 
+# 2. Features
+
+
 
 # 3. JavaScript API
 
