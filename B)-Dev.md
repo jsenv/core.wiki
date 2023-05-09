@@ -61,7 +61,20 @@ It will display the following output in the terminal:
 When a file is saved jsenv will apply the changes in the browser(s) connected to the dev server.  
 Some changes are applied without reloading the page, some will reload the page.
 
-### 2.1.1 Configure source files
+### 2.1.1 partial reload
+
+TODO: 
+- [ ] Explain what is "partial reload" + when it can be used (css for instance)
+- [ ] screenshots
+- [ ] explain `import.meta.hot` to unlock partial reload on js
+
+### 2.1.2 full reload
+
+TODO: 
+- [ ] Explain what is "full reload" + when it is used 
+- [ ] screenshots
+
+### 2.1.3 Configure source files
 
 By default the following files can trigger a reload:
 
@@ -87,7 +100,7 @@ await startDevServer({
 })
 ```
 
-### 2.1.2 Disable autoreload
+### 2.1.3 Disable autoreload
 
 ```js
 import { startDevServer } from "@jsenv/core"
