@@ -93,7 +93,7 @@ total duration: 0.08 second
 
 ### 1.4.1 Mapping import(s)
 
-The following code execute code remapping all import referencing "foo" to "foo_mock.js"
+The following code execute tests remapping all import referencing "foo" to "foo_mock.js"
 
 ```js
 import {
