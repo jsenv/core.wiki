@@ -119,7 +119,7 @@ const testPlanReport = await executeTestPlan({
 })
 ```
 
-### 1.4.2 Configuring `process.env`
+### 1.4.2 process.env
 
 The following code executes test files twice:
 - During first execution `process.env.DEMO` is "1"
@@ -176,7 +176,7 @@ const testPlanReport = await executeTestPlan({
 
 see https://nodejs.org/api/cli.html#options          
 
-### 1.4.2 Execute using child process
+### 1.4.2 child process
 
 `nodeWorkerThread` is the default Node.js runtime in this documentation. But there is also `nodeChildProcess` which can be used with the same API and will execute test in a child process instead of a worker thread.
 
