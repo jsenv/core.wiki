@@ -1,15 +1,13 @@
-This page documents how jsenv can be used to write tests.  
-Depending where you want to execute tests go to [1. Web](#1-web) or [2. Node.js](#2-nodejs).
+This section demonstrates how to write and execute tests with jsenv. The tests will be executed in a web browser.  
+If you want to execute tests in Node.js go to [Usage with Node.js](L\)-Usage-with-nodejs#1-test).
+ 
+# 1. File structure
 
-# 1. Web
-
-This section demonstrates how to write a test for _sum.js_:
+Let's write a test for _sum.js_:
 
 ```js
 export const sum = (a, b) => a + b
 ```
-
-## 1.1 File structure
 
 _sum.js_ is part of the following file structure:
 
@@ -35,7 +33,7 @@ project/
   package.json
 ```
 
-## 1.2 Writing test
+# 2. Writing test
 
 _src/sum.test.html_
 
@@ -62,7 +60,7 @@ _src/sum.test.html_
 </html>
 ```
 
-## 1.3 Executing test
+# 3. Executing test
 
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
@@ -127,9 +125,9 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-## 1.4 Features
+# 4. Features
 
-### 1.4.1 Executing on more browsers
+## 4.1 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -181,96 +179,7 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-# 2. Node.js
 
-This section demonstrates how to write a test for _sum.mjs_:
-
-```js
-export const sum = (a, b) => a + b
-```
-
-## 2.1 File structure
-
-_sum.js_ is part of the following file structure:
-
-<pre>
-project/
-  src/
-    <strong>sum.mjs</strong>
-  package.json
-</pre>
-
-In order to test _sum.mjs_ a few files will be needed, the impacts on the file structure are summarized below:
-
-```diff
-project/
-+ scripts/
-+   test.mjs
-  src/
-    sum.mjs
-+   sum.test.mjs
-    index.html 
-  package.json
-```
-
-## 2.1 Writing test
-
-_sum.test.mjs_:
-
-```js
-import { sum } from "./sum.mjs"
-
-const actual = sum(1, 2)
-const expected = 3
-if (actual !== expected) {
-  throw new Error(`sum(1,2) should return 3, got ${actual}`)
-}
-```
-
-## 2.2 Executing test
-
-_scripts/test.mjs_:
-
-```js
-import { executeTestPlan, nodeWorkerThread } from "@jsenv/test"
-
-await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./src/**/*.test.mjs": {
-      node: {
-        runtime: nodeWorkerThread(),
-      },
-    },
-  },
-})
-```
-
-Before executing test, install dependencies with the following command
-
-```console
-npm i --save-dev @jsenv/test
-```
-
-Everything is ready, test can be executed with the following command:
-
-```console
-node ./scripts/test.mjs
-```
-
-It will display the following output in the terminal:
-
-```console
-✔ execution 1 of 1 completed (all completed)
-file: src/sum.test.mjs
-runtime: node_worker_thread/16.14.2
-duration: 0.08 second
-
--------------- summary -----------------
-1 execution: all completed
-total duration: 0.08 second
-----------------------------------------
-```
 
 ## 2.3 Features
 
