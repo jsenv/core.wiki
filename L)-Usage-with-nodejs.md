@@ -93,8 +93,38 @@ total duration: 0.08 second
 
 ### 1.4.1 Configure execution
 
-TODO: 
-- [ ] Explain execution can be configured (enable some flags, importmap, etc..)
+Execution can be configured as shown below: 
+
+```js
+import {
+  executeTestPlan,
+  nodeWorkerThread,
+} from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node: {
+        runtime: nodeWorkerThread({
+          commandLineOptions: ["--no-warnings"],
+          importMap: {
+            imports: { foo: "./foo_mock.js" },
+          },
+        }),
+      },
+    },
+  },
+})
+```
+
+The parameters listed below: 
+
+| Parameter          | Description                                                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| commandLineOptions | Command line options for node, see https://nodejs.org/api/cli.html#options                                              |
+| env                | Becomes `process.env`, see "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback |
+| importMap          | Can be used to override import resolution (redirect to other files during test)                                         |
 
 ### 1.4.2 Execute using child process
 
