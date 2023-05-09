@@ -1,7 +1,7 @@
 This page documents how jsenv can be used to write tests.  
-Depending where you want to execute tests go to [1. Test for the web](#1-test-for-the-web) or [2. Test for Node.js](#2-test-for-nodejs).
+Depending where you want to execute tests go to [1. Web](#1-web) or [2. Node.js](#2-nodejs).
 
-# 1. Test for the web
+# 1. Web
 
 This section demonstrates how to write a test for _sum.js_:
 
@@ -35,7 +35,7 @@ project/
   package.json
 ```
 
-## 1.2 The test file
+## 1.2 Writing test
 
 _src/sum.test.html_
 
@@ -62,7 +62,7 @@ _src/sum.test.html_
 </html>
 ```
 
-## 1.3 Executing tests
+## 1.3 Executing test
 
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
@@ -129,7 +129,7 @@ total duration: 0.8 second
 
 ## 1.4 Features
 
-## 1.4.1 Executing on more browsers
+### 1.4.1 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -181,7 +181,7 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-# 2. Test for Node.js
+# 2. Node.js
 
 This section demonstrates how to write a test for _sum.mjs_:
 
@@ -213,7 +213,7 @@ project/
   package.json
 ```
 
-## 2.1 The test file
+## 2.1 Writing test
 
 _sum.test.mjs_:
 
