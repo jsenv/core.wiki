@@ -1,8 +1,8 @@
 This page documents how jsenv can be used to generate an optimized version of source files into a directory.
 
-# 1. Adding build script
+# 1. How to build source files
 
-The build will be added to a project with the following file structure:
+A build will be added to a project with the following file structure:
 
 <pre>
 project/
@@ -11,10 +11,12 @@ project/
   package.json
 </pre>
 
-Adding the build have the following impacts on that file structure:
+Adding a build have the following impacts on that file structure:
 
 ```diff
 project/
++ dist/
++   index.html
 + scripts/
 +    build.mjs
   src/
