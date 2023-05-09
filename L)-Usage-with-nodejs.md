@@ -91,9 +91,66 @@ total duration: 0.08 second
 
 ## 1.4 Features
 
-### 1.4.1 Configure execution
+### 1.4.1 Mapping import(s)
 
-Execution can be configured as shown below: 
+The following code execute code remapping all import referencing "foo" to "foo_mock.js"
+
+```js
+import {
+  executeTestPlan,
+  nodeWorkerThread,
+} from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node: {
+        runtime: nodeWorkerThread({
+          importMap: {
+            imports: { foo: "./foo_mock.js" },
+          },
+        }),
+      },
+    },
+  },
+})
+```
+
+### 1.4.2 Configuring `process.env`
+
+The following code executes test files twice:
+- During first execution `process.env.DEMO` is "1"
+- During second execution `process.env.DEMO` is "2"
+
+```js
+import {
+  executeTestPlan,
+  nodeWorkerThread,
+} from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node_1: {
+        runtime: nodeWorkerThread({
+          env: { DEMO: "1" },
+        }),
+      },
+      node_2: {
+        runtime: nodeWorkerThread({
+          env: { DEMO: "2" },
+        }),
+      },
+    },
+  },
+})
+```
+
+See "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback
+
+### 1.4.3 Command line options
 
 ```js
 import {
@@ -108,9 +165,6 @@ const testPlanReport = await executeTestPlan({
       node: {
         runtime: nodeWorkerThread({
           commandLineOptions: ["--no-warnings"],
-          importMap: {
-            imports: { foo: "./foo_mock.js" },
-          },
         }),
       },
     },
@@ -118,17 +172,28 @@ const testPlanReport = await executeTestPlan({
 })
 ```
 
-The parameters listed below: 
-
-| Parameter          | Description                                                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| commandLineOptions | Command line options for node, see https://nodejs.org/api/cli.html#options                                              |
-| env                | Becomes `process.env`, see "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback |
-| importMap          | Can be used to override import resolution (redirect to other files during test)                                         |
+see https://nodejs.org/api/cli.html#options          
 
 ### 1.4.2 Execute using child process
 
-TODO:
-- [ ] Explain that nodeWorkerThread is a bit faster but `nodeChildProcess` can be used too (and have same params)
+`nodeWorkerThread` is the default Node.js runtime in this documentation. But there is also `nodeChildProcess` which can be used with the same API and will execute test in a child process instead of a worker thread.
+
+```js
+import {
+  executeTestPlan,
+  nodeChildProcess
+} from "@jsenv/test"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node: {
+        runtime: nodeChildProcess(),
+      },
+    },
+  },
+})
+```
 
 # 2. Build
