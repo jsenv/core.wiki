@@ -61,19 +61,19 @@ It will display the following output in the terminal:
 When a file is saved jsenv will apply the changes in the browser(s) connected to the dev server.  
 Some changes are applied without reloading the page, some will reload the page.
 
+### 2.1.1 Configure source files
 
-The following code disable autoreloading
+By default the following files can trigger a reload:
 
 ```js
-import { startDevServer } from "@jsenv/core"
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  clientAutoreload: false,
-})
+{
+  "**/*": true, // everything inside the source directory
+  "**/.*/": false, // except directory starting with a dot
+  "**/node_modules/": false, // and except node_modules directory
+}
 ```
 
-The following code configure the list of files capable to trigger a reload:
+The following would change the files being watched:
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -87,15 +87,18 @@ await startDevServer({
 })
 ```
 
-When `sourceFilesConfig` is not specified it defaults to the following:
+### 2.1.2 Disable autoreload
 
 ```js
-{
-  "**/*": true, // by default watch everything inside the source directory
-  "**/.*/": false, // directory starting with a dot -> do not watch
-  "**/node_modules/": false, // node_modules directory -> do not watch
-}
+import { startDevServer } from "@jsenv/core"
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  clientAutoreload: false,
+})
 ```
+
+
 
 ## 2.2 explorer
 
