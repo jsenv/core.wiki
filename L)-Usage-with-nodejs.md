@@ -1,6 +1,8 @@
 # 1. Test
 
-This section demonstrates how to write and execute tests in Node.js 
+This section demonstrates how to write and execute tests in Node.js.  
+If you want to execute tests in a browser go to [B) Test](B\)-Test).
+
 
 ## 1.1 File structure
 
