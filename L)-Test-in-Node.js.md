@@ -282,15 +282,13 @@ If you need to execute a test relying on importmap directly with the `node` comm
 
 You'll need to create an importmap file and install [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps)
 
-
-# 2. Build
-
-TODO: move this in an other page
-
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
    <a href="K)-Advanced features">< K) Advanced features</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="M)-Build-for-Node.js">> M) Build for Node.js</a>
   </td>
  </tr>
 <table>
