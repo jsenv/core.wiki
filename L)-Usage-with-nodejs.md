@@ -3,7 +3,6 @@
 This section demonstrates how to write and execute tests in Node.js.  
 If you want to execute tests in a browser go to [D) Test](D\)-Test).
 
-
 ## 1.1 File structure
 
 Let's write a test for _sum.mjs_:
@@ -48,7 +47,7 @@ if (actual !== expected) {
 }
 ```
 
-## 1.3 Executing test
+## 1.3 Executing tests
 
 _scripts/test.mjs_:
 
@@ -93,9 +92,34 @@ total duration: 0.08 second
 ----------------------------------------
 ```
 
-## 1.4 Features
+## 1.4 Executing a single test
 
-### 1.4.1 importmap
+Let's assume there is many test files in the file structure:
+
+```
+project/
+  src/
+    sum.test.mjs
+    foo.test.mjs
+    bar.test.mjs
+    ... and so on ...
+```
+
+Test are regular files, they can be executed directly with node:
+
+Test file    | Command to execute only this test
+------------ | -------------------------------------
+sum.test.mjs | `node ./src/sum.test.mjs`
+foo.test.mjs | `node ./src/foo.test.mjs`
+bar.test.mjs | `node ./src/bar.test.mjs`
+
+Test can be debugged with all tools listed in [Node.js debugging guide](https://nodejs.org/en/docs/guides/debugging-getting-started)
+
+My favourite one is to use VsCode integrated debugger, any file can be executed in debug mode within VsCode with one click.
+
+## 1.5 Features
+
+### 1.5.1 importmap
 
 This section demonstrates how to remap import during test execution. The demo is remapping _src/sum.mjs_ to _src/sum_mock.mjs_
 
