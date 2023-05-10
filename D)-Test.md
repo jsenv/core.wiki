@@ -60,7 +60,7 @@ _src/sum.test.html_
 </html>
 ```
 
-# 3. Executing test
+# 3. Executing tests
 
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
@@ -125,7 +125,12 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-# 4. Assertion library
+# 4. Executing a single test
+
+TODO:
+- [ ] Explain they can be executed directly in the browser by visiting the page (screenshot required)
+
+# 5. Assertion library
 
 To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
 In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
@@ -142,15 +147,15 @@ const expected = 3
 + assert({ actual, expected })
 ```
 
-# 5. Features
+# 6. Features
 
-## 5.1 web server autostart
+## 6.1 web server autostart
 
 TODO
 - [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
 - [ ] A word to say that any standard web server can be used
 
-## 5.2 Executing on more browsers
+## 6.2 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -202,7 +207,7 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-## 5.3 Allocated time
+## 6.3 Allocated time
 
 Each file is given 30s to execute.
 If this duration is exceeded the browser tab is closed and execution is considered as failed.
@@ -232,20 +237,20 @@ await executeTestPlan({
 })
 ```
 
-## 5.4 Configuring logs
+## 6.4 Configuring logs
 
 TODO:
 - [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
 - [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
 
-## 5.5 Code coverage
+## 6.5 Code coverage
 
 TODO: 
 - [ ] Show how code coverage can be collected (code example + terminal output)
 - [ ] Show how to generate html report (code + screenshot: celui de coverage_istanbul/)
 - [ ] Show how to generate json report (code + terminal output)
 
-## 5.6 Isolated tab
+## 6.6 Isolated tab
 
 Each test is executed in a browser tab using one instance of the browser.
 It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
@@ -254,12 +259,12 @@ It's possible, but a bit slower, to dedicate a browser instance per test using t
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
 ``` 
 
-## 5.7 Keep browser opened
+## 6.7 Keep browser opened
 
 TODO:
 - [ ] Document keepRunning: true who would display browser UI + keep them alive after test execution (useful for debug)
 
-## 5.8 Configuring execution
+## 6.8 Configuring execution
 
 The following code forwards custom launch options to playwright
 
@@ -292,9 +297,9 @@ await executeTestPlan({
 
 See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 
-# 4. JavaScript API
+# 7. JavaScript API
 
-## 4.1 testPlanReport
+## 7.1 testPlanReport
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 
