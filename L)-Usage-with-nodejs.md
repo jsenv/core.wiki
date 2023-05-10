@@ -180,6 +180,14 @@ total duration: 0.2 second
 ----------------------------------------
 ```
 
+When a test uses an importmap, it's no longer possible to execute it solely with the `node` command.  
+It's still possible to use [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps). The impact on the command is the following:
+
+```diff
+- node ./src/sum.test.mjs
++ node --experimental-loader @node-loader/import-maps ./src/sum.test.mjs
+```
+
 ### 1.4.2 process.env
 
 The following code executes test files twice:
