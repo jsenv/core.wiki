@@ -148,6 +148,7 @@ const expected = 3
 
 TODO
 - [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
+- [ ] A word to say that any standard web server can be used
 
 ## 5.2 Executing on more browsers
 
@@ -231,7 +232,20 @@ await executeTestPlan({
 })
 ```
 
-## 5.4 Isolated tab
+## 5.4 Configuring logs
+
+TODO:
+- [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
+- [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
+
+## 5.5 Code coverage
+
+TODO: 
+- [ ] Show how code coverage can be collected (code example + terminal output)
+- [ ] Show how to generate html report (code + screenshot: celui de coverage_istanbul/)
+- [ ] Show how to generate json report (code + terminal output)
+
+## 5.6 Isolated tab
 
 Each test is executed in a browser tab using one instance of the browser.
 It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
@@ -240,25 +254,12 @@ It's possible, but a bit slower, to dedicate a browser instance per test using t
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
 ``` 
 
-## 5.5 Keep browser opened
+## 5.7 Keep browser opened
 
 TODO:
 - [ ] Document keepRunning: true who would display browser UI + keep them alive after test execution (useful for debug)
 
-## 5.6 Configuring logs
-
-TODO:
-- [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
-- [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
-
-## 5.7 Code coverage
-
-TODO: 
-- [ ] Show how code coverage can be collected (code example + terminal output)
-- [ ] Show how to generate html report (code + screenshot: celui de coverage_istanbul/)
-- [ ] Show how to generate json report (code + terminal output)
-
-### 5.8 Configure execution
+## 5.8 Configuring execution
 
 The following code forwards custom launch options to playwright
 
