@@ -13,8 +13,8 @@ Welcome to the jsenv-core documentation wiki!
 | [I) Jsenv plugins](I\)-Jsenv-plugins)                            | Official jsenv plugins                                 |
 | [J) Jsenv plugin API](J\)-Jsenv-plugin-API)                      | Document jsenv plugin internals                        |
 | [K) Advanced features](K\)-Advanced-features)                    | Advanced features that might be useful                 |
-| [L) Test in Node.js](L\)-Test-in-nodejs)                         | Write and execute test files in Node.js                |
-| [M) Build for Node.js](L\)-Build-for-nodejs)                     | Generate a build from source files for Node.js         |
+| [L) Test in Node.js](L\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
+| [M) Build for Node.js](L\)-Build-for-Node.js)                    | Generate a build from source files for Node.js         |
 
 <table>
  <tr>
