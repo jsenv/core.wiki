@@ -1,9 +1,7 @@
-# 1. Test
-
 This section demonstrates how to write and execute tests in Node.js.  
 If you want to execute tests in a browser go to [D) Test](D\)-Test).
 
-## 1.1 File structure
+# 1. File structure
 
 Let's write a test for _sum.mjs_:
 
@@ -33,7 +31,7 @@ project/
   package.json
 ```
 
-## 1.2 Writing test
+# 2. Writing test
 
 _sum.test.mjs_:
 
@@ -47,7 +45,7 @@ if (actual !== expected) {
 }
 ```
 
-## 1.3 Executing tests
+# 3. Executing tests
 
 _scripts/test.mjs_:
 
@@ -92,7 +90,7 @@ total duration: 0.08 second
 ----------------------------------------
 ```
 
-## 1.4 Executing a single test
+# 4. Executing a single test
 
 In a real project there would be many test files in the file structure:
 
@@ -114,9 +112,9 @@ node ./src/sum.test.mjs
 Each test file can be debugged directly with tools listed in [Node.js debugging guide](https://nodejs.org/en/docs/guides/debugging-getting-started).  
 If you don't know which one to choose, VsCode integrated debugger is excellent.
 
-## 1.5 Features
+# 5. Features
 
-### 1.5.1 process.env
+## 5.1 process.env
 
 The following code executes test files twice:
 - During first execution `process.env.DEMO` is "1"
@@ -156,7 +154,7 @@ If you need to execute a test relying on `process.env` directly with the `node` 
 + DEMO=1 node ./src/sum.test.mjs
 ```
 
-### 1.5.2 Command line options
+## 5.2 Command line options
 
 ```js
 import {
@@ -187,7 +185,7 @@ If you need to execute a test relying on command line options directly with the 
 + node --no-warnings ./src/sum.test.mjs
 ```       
 
-### 1.5.3 child process
+## 5.3 child process
 
 `nodeWorkerThread` is the default Node.js runtime in this documentation. But there is also `nodeChildProcess` which can be used with the same API and will execute test in a child process instead of a worker thread.
 
@@ -209,7 +207,7 @@ await executeTestPlan({
 })
 ```
 
-### 1.5.4 importmap
+## 5.4 importmap
 
 This section demonstrates how to remap import during test execution. The demo is remapping _src/sum.mjs_ to _src/sum_mock.mjs_
 
@@ -286,6 +284,8 @@ You'll need to create an importmap file and install [node-loader-importmap](http
 
 
 # 2. Build
+
+TODO: move this in an other page
 
 <table>
  <tr>
