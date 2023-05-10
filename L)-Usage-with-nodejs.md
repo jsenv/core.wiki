@@ -187,7 +187,7 @@ When a test uses an importmap, the `node` command must be configured accordingly
 + node --experimental-loader @node-loader/import-maps ./src/sum.test.mjs
 ```
 
-You'll need to create an importmap and install [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps)
+You'll need to create an importmap file and install [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps)
 
 ### 1.4.2 process.env
 
