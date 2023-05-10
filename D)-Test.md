@@ -127,8 +127,26 @@ total duration: 0.8 second
 
 # 4. Executing a single test
 
-TODO:
-- [ ] Explain they can be executed directly in the browser by visiting the page (screenshot required)
+In a real project there would be many test files in the file structure:
+
+```
+project/
+  src/
+    sum.test.html
+    foo.test.html
+    bar.test.html
+    ... and so on ...
+```
+
+Each test file can be executed in isolation, independently, directly in the browser. This can be done by visiting the url served by the web server:
+
+![Title 2023-05-10 14-21-49](https://github.com/jsenv/core/assets/443639/81e27d23-4c82-482b-8124-6e63a9e08dfb)
+
+The page is blank because _sum.test.html_ execution completed without error and without displaying something on the page. Some test could render some UI but it's not the case here.
+
+The best way to debug test execution is to use browser dev tools:
+
+![Title 2023-05-10 14-18-33](https://github.com/jsenv/core/assets/443639/6be90afb-9092-452a-87b3-fc9eba240bfd)
 
 # 5. Assertion library
 
