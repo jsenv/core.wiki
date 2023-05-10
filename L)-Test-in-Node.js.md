@@ -282,6 +282,10 @@ If you need to execute a test relying on importmap directly with the `node` comm
 
 You'll need to create an importmap file and install [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps)
 
+## 5.5 Code coverage
+
+TODO
+
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
