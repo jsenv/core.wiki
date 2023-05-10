@@ -116,7 +116,100 @@ If you don't know which one to choose, VsCode integrated debugger is excellent.
 
 ## 1.5 Features
 
-### 1.5.1 importmap
+### 1.5.1 process.env
+
+The following code executes test files twice:
+- During first execution `process.env.DEMO` is "1"
+- During second execution `process.env.DEMO` is "2"
+
+```js
+import {
+  executeTestPlan,
+  nodeWorkerThread,
+} from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node_1: {
+        runtime: nodeWorkerThread({
+          env: { DEMO: "1" },
+        }),
+      },
+      node_2: {
+        runtime: nodeWorkerThread({
+          env: { DEMO: "2" },
+        }),
+      },
+    },
+  },
+})
+```
+
+See "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback
+
+If you need to execute a test relying on `process.env` directly with the `node` command, it must be configured accordingly:
+
+```diff
+- node ./src/sum.test.mjs
++ DEMO=1 node ./src/sum.test.mjs
+```
+
+### 1.5.2 Command line options
+
+```js
+import {
+  executeTestPlan,
+  nodeWorkerThread,
+} from "@jsenv/test"
+
+const testPlanReport = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node: {
+        runtime: nodeWorkerThread({
+          commandLineOptions: ["--no-warnings"],
+        }),
+      },
+    },
+  },
+})
+```
+
+see https://nodejs.org/api/cli.html#options   
+
+If you need to execute a test relying on command line options directly with the `node` command, it must be configured accordingly:
+
+```diff
+- node ./src/sum.test.mjs
++ node --no-warnings ./src/sum.test.mjs
+```       
+
+### 1.5.3 child process
+
+`nodeWorkerThread` is the default Node.js runtime in this documentation. But there is also `nodeChildProcess` which can be used with the same API and will execute test in a child process instead of a worker thread.
+
+```js
+import {
+  executeTestPlan,
+  nodeChildProcess
+} from "@jsenv/test"
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.mjs": {
+      node: {
+        runtime: nodeChildProcess(),
+      },
+    },
+  },
+})
+```
+
+### 1.5.4 importmap
 
 This section demonstrates how to remap import during test execution. The demo is remapping _src/sum.mjs_ to _src/sum_mock.mjs_
 
@@ -180,6 +273,8 @@ total duration: 0.2 second
 ----------------------------------------
 ```
 
+☝️ The test is now failing as "sum" exported in  _sum_mock.mjs_ always return `42`.
+
 If you need to execute a test relying on importmap directly with the `node` command, it must be configured accordingly:
 
 ```diff
@@ -189,98 +284,6 @@ If you need to execute a test relying on importmap directly with the `node` comm
 
 You'll need to create an importmap file and install [node-loader-importmap](https://github.com/node-loader/node-loader-import-maps)
 
-### 1.4.2 process.env
-
-The following code executes test files twice:
-- During first execution `process.env.DEMO` is "1"
-- During second execution `process.env.DEMO` is "2"
-
-```js
-import {
-  executeTestPlan,
-  nodeWorkerThread,
-} from "@jsenv/test"
-
-const testPlanReport = await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./src/**/*.test.mjs": {
-      node_1: {
-        runtime: nodeWorkerThread({
-          env: { DEMO: "1" },
-        }),
-      },
-      node_2: {
-        runtime: nodeWorkerThread({
-          env: { DEMO: "2" },
-        }),
-      },
-    },
-  },
-})
-```
-
-See "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback
-
-If you need to execute a test relying on `process.env` directly with the `node` command, it must be configured accordingly:
-
-```diff
-- node ./src/sum.test.mjs
-+ DEMO=1 node ./src/sum.test.mjs
-```
-
-### 1.4.3 Command line options
-
-```js
-import {
-  executeTestPlan,
-  nodeWorkerThread,
-} from "@jsenv/test"
-
-const testPlanReport = await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./src/**/*.test.mjs": {
-      node: {
-        runtime: nodeWorkerThread({
-          commandLineOptions: ["--no-warnings"],
-        }),
-      },
-    },
-  },
-})
-```
-
-see https://nodejs.org/api/cli.html#options   
-
-If you need to execute a test relying on command line options directly with the `node` command, it must be configured accordingly:
-
-```diff
-- node ./src/sum.test.mjs
-+ node --no-warnings ./src/sum.test.mjs
-```       
-
-### 1.4.2 child process
-
-`nodeWorkerThread` is the default Node.js runtime in this documentation. But there is also `nodeChildProcess` which can be used with the same API and will execute test in a child process instead of a worker thread.
-
-```js
-import {
-  executeTestPlan,
-  nodeChildProcess
-} from "@jsenv/test"
-
-await executeTestPlan({
-  rootDirectoryUrl: new URL("../", import.meta.url),
-  testPlan: {
-    "./src/**/*.test.mjs": {
-      node: {
-        runtime: nodeChildProcess(),
-      },
-    },
-  },
-})
-```
 
 # 2. Build
 
