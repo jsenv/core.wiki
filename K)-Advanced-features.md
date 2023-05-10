@@ -82,7 +82,7 @@ Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-
    <a href="J)-Jsenv-plugin-API">< J) Jsenv plugin API</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="L)-Test-in-nodejs">> L) Test in Node.js</a>
+   <a href="L)-Test-in-Node.js">> L) Test in Node.js</a>
   </td>
  </tr>
 <table>
