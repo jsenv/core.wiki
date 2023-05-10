@@ -95,11 +95,29 @@ total duration: 0.08 second
 
 ## 1.4 Features
 
-### 1.4.1 Mapping import(s)
+### 1.4.1 importmap
 
-The following code execute tests remapping all import referencing "foo" to "foo_mock.js"
+Let's remap "sum.mjs" to "sum_mock.mjs":
+
+```diff
+project/
+  scripts/
+    test.mjs
+  src/
++  sum_mock.mjs
+   sum.mjs
+   sum.test.mjs
+```
+
+_sum_mock.mjs_:
 
 ```js
+export const sum = () => 42
+```
+
+_scripts/test.mjs_:
+
+```diff
 import {
   executeTestPlan,
   nodeWorkerThread,
@@ -110,15 +128,35 @@ const testPlanReport = await executeTestPlan({
   testPlan: {
     "./src/**/*.test.mjs": {
       node: {
-        runtime: nodeWorkerThread({
-          importMap: {
-            imports: { foo: "./foo_mock.js" },
-          },
-        }),
+-       runtime: nodeWorkerThread(),
++       runtime: nodeWorkerThread({
++         importMap: {
++           imports: { "./src/sum.mjs": "./src/sum_mock.mjs" },
++         },
++       }),
       },
     },
   },
 })
+```
+
+Executing code above would output the following
+
+```console
+✖ execution 1 of 1 failed (all failed)
+file: src/sum.test.mjs
+runtime: node_worker_thread/16.14.2
+duration: 0.2 second
+-------- error --------
+Error: sum(1,2) should return 3, got 42
+    at file:///Users/d.maillard/dev/jsenv/jsenv-core/docs/demo_test_node_importmap/src/sum.test.mjs:6:9
+    at [...]
+-------------------------
+
+-------------- summary -----------------
+1 execution: all failed
+total duration: 0.2 second
+----------------------------------------
 ```
 
 ### 1.4.2 process.env
