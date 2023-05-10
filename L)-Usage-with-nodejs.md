@@ -180,7 +180,7 @@ total duration: 0.2 second
 ----------------------------------------
 ```
 
-When a test uses an importmap, the `node` command must be configured accordingly:
+If you need to execute a test relying on importmap, the `node` command must be configured accordingly:
 
 ```diff
 - node ./src/sum.test.mjs
