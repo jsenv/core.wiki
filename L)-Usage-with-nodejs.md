@@ -222,6 +222,13 @@ const testPlanReport = await executeTestPlan({
 
 See "env" in https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback
 
+If you need to execute a test relying on `process.env` directly with the `node` command, it must be configured accordingly:
+
+```diff
+- node ./src/sum.test.mjs
++ DEMO=1 node ./src/sum.test.mjs
+```
+
 ### 1.4.3 Command line options
 
 ```js
@@ -244,7 +251,14 @@ const testPlanReport = await executeTestPlan({
 })
 ```
 
-see https://nodejs.org/api/cli.html#options          
+see https://nodejs.org/api/cli.html#options   
+
+If you need to execute a test relying on command line options directly with the `node` command, it must be configured accordingly:
+
+```diff
+- node ./src/sum.test.mjs
++ node --no-warnings ./src/sum.test.mjs
+```       
 
 ### 1.4.2 child process
 
