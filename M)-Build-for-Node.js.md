@@ -1,3 +1,9 @@
+TODO:
+
+- [ ] Explain build can be used to build files meant to be runned on Node.js
+- [ ] Explain benefits (less file = faster)
+- [ ] Show various examples
+
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
