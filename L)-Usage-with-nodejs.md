@@ -97,7 +97,7 @@ total duration: 0.08 second
 
 ### 1.4.1 importmap
 
-Let's remap "sum.mjs" to "sum_mock.mjs":
+This section demonstrates how to remap import during test execution. The demo is remapping _src/sum.mjs_ to _src/sum_mock.mjs_
 
 ```diff
 project/
