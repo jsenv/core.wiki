@@ -94,7 +94,7 @@ total duration: 0.08 second
 
 ## 1.4 Executing a single test
 
-Let's assume there is many test files in the file structure:
+In a real project there would be many test files in the file structure:
 
 ```
 project/
@@ -105,17 +105,14 @@ project/
     ... and so on ...
 ```
 
-Test are regular files, they can be executed directly with node:
+Each test file can be executed in isolation, independently, directly with the `node` command.
 
-Test file    | Command to execute only this test
------------- | -------------------------------------
-sum.test.mjs | `node ./src/sum.test.mjs`
-foo.test.mjs | `node ./src/foo.test.mjs`
-bar.test.mjs | `node ./src/bar.test.mjs`
+```console
+node ./src/sum.test.mjs
+```
 
-Test can be debugged with all tools listed in [Node.js debugging guide](https://nodejs.org/en/docs/guides/debugging-getting-started)
-
-My favourite one is to use VsCode integrated debugger, any file can be executed in debug mode within VsCode with one click.
+Each test file can be debugged directly with tools listed in [Node.js debugging guide](https://nodejs.org/en/docs/guides/debugging-getting-started).  
+If you don't know which one to choose, VsCode integrated debugger is excellent.
 
 ## 1.5 Features
 
