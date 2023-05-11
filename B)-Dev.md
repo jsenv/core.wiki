@@ -81,25 +81,58 @@ Screenshot after click on `index.html`:
 
 # 2. Features
 
-## 2.1 autoreload
+## 2.1 explorer
+
+When requested at "/" dev server serves an HTML page listing a subset of files from the source directory:
+
+![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
+
+### 2.1.1 Configure explorer
+
+The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
+
+![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
+
+### 2.1.2 Disable explorer
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  explorer: false,
+})
+```
+
+In that case a request to `/` is equivalent to `/index.html`:
+
+![Title 2023-05-11 14-17-43](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
+
+Finally it's possible to serve an other file than _index.html_, code below would serve _main.html_:
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  explorer: false,
+  sourceMainFilePath: "./main.html",
+})
+```
+
+## 2.2 autoreload
 
 When a file is saved jsenv apply changes in all browser connected to the dev server.  
 Some changes can be applied without reloading the page, others will reload the page.
-
-### 2.1.1 Partial reload
 
 TODO: 
 - [ ] Explain what is "partial reload" + when it can be used (css for instance)
 - [ ] screenshots
 - [ ] explain `import.meta.hot` to unlock partial reload on js
-
-### 2.1.2 Full reload
-
-TODO: 
 - [ ] Explain what is "full reload" + when it is used 
 - [ ] screenshots
 
-### 2.1.3 Configure autoreload
+### 2.2.1 Configure autoreload
 
 By default the following files can trigger a reload:
 
@@ -125,7 +158,7 @@ await startDevServer({
 })
 ```
 
-### 2.1.3 Disable autoreload
+### 2.2.2 Disable autoreload
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -133,41 +166,6 @@ import { startDevServer } from "@jsenv/core"
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   clientAutoreload: false,
-})
-```
-
-## 2.2 explorer
-
-When requested at "/" dev server serves an HTML page listing a subset of files from the source directory:
-
-![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
-
-### 2.2.1 Configure explorer
-
-The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
-
-![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
-
-### 2.2.2 Disable explorer
-
-```js
-import { startDevServer } from "@jsenv/core"
-
-startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: false,
-})
-```
-
-☝️ In that case a request to "/" is equivalent to "/index.html". Code below shows how to serve "main.html" instead of "index.html"
-
-```js
-import { startDevServer } from "@jsenv/core"
-
-startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: false,
-  sourceMainFilePath: "./main.html",
 })
 ```
 
