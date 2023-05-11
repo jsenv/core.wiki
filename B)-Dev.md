@@ -84,6 +84,8 @@ Screenshot after opening `http://localhost:3456/index.html`:
 
 ![Title 2023-05-11 09-10-47](https://github.com/jsenv/core/assets/443639/8af16b6c-7641-4b63-9e15-fbcb42dc59c2)
 
+### 2.1.1 Configure explorer
+
 The group of files can be configured as follow:
 
 ```js
@@ -109,7 +111,7 @@ In the following screenshot you can notice how the group names have changed to "
 
 ![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
-### 2.1.1 Disable explorer
+### 2.1.2 Disable explorer
 
 ```js
 import { startDevServer } from "@jsenv/core"
