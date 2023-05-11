@@ -200,7 +200,7 @@ TODO:
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
 
-## 3. How to serve build files
+# 3. How to serve build files
 
 Start a server for build files; Acts as a server for static files without any logic.
 
