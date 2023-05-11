@@ -338,13 +338,13 @@ Consequently code specific to firefox and webkit is considered as not covered:
 ![image](https://github.com/jsenv/core/assets/443639/82d6f628-b4e0-412a-a1a4-15fda409b0ff)
 
 By default coverages from firefox and webkit are ignored because:
-- chromium coverage is collected using v8
-- Firefox and webkit coverage is collected using istanbul
-- v8 coverage and istanbul coverage cannot be merged, see https://github.com/istanbuljs/v8-to-istanbul/issues/144
-- v8 coverage is faster to collect and more precise
-- Having coverage from chromium only is enough
+- Chromium coverage is collected using v8
+- Firefox and Webkit coverage are collected using istanbul
+- v8 coverage and istanbul coverages cannot be merged, see https://github.com/istanbuljs/v8-to-istanbul/issues/144
+- v8 coverage is faster and more precise
+- coverage from Chromium only is enough
 
-It's still possible to obtain coverage from all browsers by using coverageMethodForBrowsers: "istanbul" as suggested in the warning:
+It's still possible to obtain coverage from all browsers by using coverageMethodForBrowsers: "istanbul":
 
 ![image](https://github.com/jsenv/core/assets/443639/f797f2f9-c985-4349-be28-9afdf78452be)
 
