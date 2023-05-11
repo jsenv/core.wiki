@@ -83,40 +83,38 @@ Screenshot after click on `index.html`:
 
 ## 2.1 explorer
 
-When requested at "/" dev server serves an HTML page listing a subset of files from the source directory:
+When requested at `/` dev server serves an HTML page listing a subset of files from the source directory:
 
 ![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
-
-### 2.1.1 Configure explorer
 
 The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
 
 ![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
 
-### 2.1.2 Disable explorer
+### 2.1.1 Disable explorer
 
-```js
+```diff
 import { startDevServer } from "@jsenv/core"
 
-startDevServer({
+await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: false,
++ explorer: false,
 })
 ```
 
-In that case a request to `/` is equivalent to `/index.html`:
+In that case `http://localhost:3456` is equivalent to `http://localhost:3456/index.html`:
 
 ![Title 2023-05-11 14-17-43](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
 
-Finally it's possible to serve an other file than _index.html_, code below would serve _main.html_:
+It's possible to control the file being served using `sourceMainFilePath`:
 
-```js
+```diff
 import { startDevServer } from "@jsenv/core"
 
 startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   explorer: false,
-  sourceMainFilePath: "./main.html",
++ sourceMainFilePath: "./main.html",
 })
 ```
 
