@@ -270,7 +270,7 @@ TODO:
 
 It's possible to collect code coverage while executing tests:
 
-```js
+```diff
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test";
 
 await executeTestPlan({
@@ -287,11 +287,11 @@ await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-  coverageEnabled: true,
-  coverageReportJson: true,
-  coverageReportJsonFileUrl: new URL("../.coverage/coverage.json", import.meta.url),
-  coverageReportHtml: true,
-  coverageReportHtmlDirectoryUrl: new URL("../.coverage/", import.meta.url),
++ coverageEnabled: true,
++ coverageReportJson: true,
++ coverageReportJsonFileUrl: new URL("../.coverage/coverage.json", import.meta.url),
++ coverageReportHtml: true,
++ coverageReportHtmlDirectoryUrl: new URL("../.coverage/", import.meta.url),
 });
 ```
 
@@ -307,8 +307,8 @@ duration: 0.8 second
 1 execution: all completed
 total duration: 1 second
 ----------------------------------------
--> /Users/d.maillard/dev/jsenv/core/docs/demo_test_web_coverage/.coverage/index.html
--> /Users/d.maillard/dev/jsenv/core/docs/demo_test_web_coverage/.coverage/coverage.json (1.1 kB)
+-> /Users/d.maillard/dev/jsenv/jsenv-core/docs/demo_test_web_coverage/.coverage/index.html
+-> /Users/d.maillard/dev/jsenv/jsenv-core/docs/demo_test_web_coverage/.coverage/coverage.json (1.1 kB)
 ----------|---------|----------|---------|---------|-------------------
 File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ----------|---------|----------|---------|---------|-------------------
@@ -320,6 +320,30 @@ All files |     100 |      100 |     100 |     100 |
 The HTML coverage can be opened in a browser:
 
 ![Code coverage report for sum js 2023-05-11 09-46-17](https://github.com/jsenv/core/assets/443639/4190f398-86e7-4fb9-8c80-c4651d5ef9fd)
+
+When coverage is enabled and tests are runned on multiple browser, you'll encounter the following warning:
+
+```console
+Coverage conflict on "./src/file.js", found two coverage that cannot be merged together: v8 and istanbul. The istanbul coverage will be ignored.
+--- details ---
+This happens when a file is executed on a runtime using v8 coverage (node or chromium) and on runtime using istanbul coverage (firefox or webkit)
+--- suggestion ---
+disable this warning with coverageV8ConflictWarning: false
+--- suggestion 2 ---
+force coverage using istanbul with coverageMethodForBrowsers: "istanbul"
+```
+
+Consequently code specific to firefox and webkit is considered as not covered:
+
+![image](https://github.com/jsenv/core/assets/443639/82d6f628-b4e0-412a-a1a4-15fda409b0ff)
+
+By default coverages from firefox and webkit are ignored because:
+- Coverage from chromium is collected natively using v8: faster and more precise
+- Coverage from chromium is enough
+
+It's still possible to obtain coverage from all browsers by using coverageMethodForBrowsers: "istanbul" as suggested in the warning:
+
+![image](https://github.com/jsenv/core/assets/443639/f797f2f9-c985-4349-be28-9afdf78452be)
 
 ## 6.7 Isolated tab
 
