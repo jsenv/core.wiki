@@ -85,7 +85,7 @@ Screenshot after click on `index.html`:
 
 When opening the root url, dev server serves an HTML page listing a subset of files from the source directory:
 
-![uiuiui](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
+![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
 
 The group of files can be configured as follow:
 
@@ -117,23 +117,23 @@ import { startDevServer } from "@jsenv/core"
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
- explorer: false,
+  explorer: false,
 })
 ```
 
 In that case `http://localhost:3456` is equivalent to `http://localhost:3456/index.html`:
 
-![Title 2023-05-11 14-17-43](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
+![Screenshot index.html](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
 
 It's possible to control the file being served with `sourceMainFilePath`:
 
 ```js
 import { startDevServer } from "@jsenv/core"
 
-startDevServer({
+await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   explorer: false,
- sourceMainFilePath: "./main.html",
+  sourceMainFilePath: "./main.html",
 })
 ```
 
