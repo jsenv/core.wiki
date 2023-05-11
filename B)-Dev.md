@@ -54,6 +54,14 @@ It will display the following output in the terminal:
 - http://127.0.0.1:3456
 ```
 
+Screenshot after opening `http://localhost:3456` in a web browser:
+
+![Exploring 2023-05-11 09-11-51](https://github.com/jsenv/core/assets/443639/b53e0981-6fd4-4bee-9014-1d7bdb707d7b)
+
+Screenshot after click on `index.html`:
+
+![Title 2023-05-11 09-12-36](https://github.com/jsenv/core/assets/443639/edbda9cf-4bee-4726-b94e-09e5cacdd4ca)
+
 # 2. Features
 
 ## 2.1 autoreload
