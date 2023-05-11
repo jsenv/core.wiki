@@ -83,13 +83,32 @@ Screenshot after click on `index.html`:
 
 ## 2.1 explorer
 
-When requested at `/` dev server serves an HTML page listing a subset of files from the source directory:
+When opening the root url, dev server serves an HTML page listing a subset of files from the source directory:
 
-![Screenshot of exploring page](https://github.com/jsenv/core/assets/443639/51dda047-fa8c-44f7-9d9b-a6db3f2f7314)
+![uiuiui](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
 
-The following screenshot illustrates how `explorer` param can be used to customize the group of files being displayed:
+The group of files can be configured as follow:
 
-![explorer groups and tabs screenshot](https://user-images.githubusercontent.com/443639/236460442-e06a76e8-4135-4a18-9ec0-f2488c2cf50f.png)
+```diff
+import { startDevServer } from "@jsenv/core";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
++ explorer: {
++  groups: {
++     "main files": {
++       "./**/*.html": true,
++       "./**/*.test.html": false,
++     },
++     "spec files": {
++       "./**/*.test.html": true,
++     },
++   },
++ },
+});
+```
+
+![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
 ### 2.1.1 Disable explorer
 
