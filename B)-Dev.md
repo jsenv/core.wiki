@@ -89,22 +89,22 @@ When opening the root url, dev server serves an HTML page listing a subset of fi
 
 The group of files can be configured as follow:
 
-```diff
+```js
 import { startDevServer } from "@jsenv/core";
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-+ explorer: {
-+  groups: {
-+     "main files": {
-+       "./**/*.html": true,
-+       "./**/*.test.html": false,
-+     },
-+     "spec files": {
-+       "./**/*.test.html": true,
-+     },
-+   },
-+ },
+ explorer: {
+  groups: {
+     "main files": {
+       "./**/*.html": true,
+       "./**/*.test.html": false,
+     },
+     "spec files": {
+       "./**/*.test.html": true,
+     },
+   },
+ },
 });
 ```
 
@@ -112,12 +112,12 @@ await startDevServer({
 
 ### 2.1.1 Disable explorer
 
-```diff
+```js
 import { startDevServer } from "@jsenv/core"
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-+ explorer: false,
+ explorer: false,
 })
 ```
 
@@ -125,15 +125,15 @@ In that case `http://localhost:3456` is equivalent to `http://localhost:3456/ind
 
 ![Title 2023-05-11 14-17-43](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
 
-It's possible to control the file being served using `sourceMainFilePath`:
+It's possible to control the file being served with `sourceMainFilePath`:
 
-```diff
+```js
 import { startDevServer } from "@jsenv/core"
 
 startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   explorer: false,
-+ sourceMainFilePath: "./main.html",
+ sourceMainFilePath: "./main.html",
 })
 ```
 
