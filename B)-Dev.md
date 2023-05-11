@@ -107,7 +107,7 @@ await startDevServer({
 });
 ```
 
-In the following screenshot you can notice how the group names have changed to "main files" and "spec files":
+The page now displays "main files" and "spec files":
 
 ![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
