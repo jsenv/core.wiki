@@ -24,6 +24,23 @@ project/
   package.json
 ```
 
+_src/index.html_:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+  </head>
+
+  <body>
+    Hello world
+  </body>
+</html>
+```
+
 _scripts/dev.mjs_:
 
 ```js
