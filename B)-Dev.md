@@ -71,14 +71,6 @@ It will display the following output in the terminal:
 - http://127.0.0.1:3456
 ```
 
-Screenshot after opening `http://localhost:3456` in a web browser:
-
-![exp](https://github.com/jsenv/core/assets/443639/7e58d14b-1d60-4455-8d7e-7c22d45b0e48)
-
-Screenshot after click on `index.html`:
-
-![index](https://github.com/jsenv/core/assets/443639/a81984fb-0208-4d70-8e7f-fa64e8e17b08)
-
 # 2. Features
 
 ## 2.1 explorer
@@ -86,6 +78,10 @@ Screenshot after click on `index.html`:
 When opening the root url, dev server serves an HTML page listing a subset of files from the source directory:
 
 ![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
+
+After a click on _index.html_:
+
+![index](https://github.com/jsenv/core/assets/443639/f98858bd-79ca-44fd-961f-1584995496fd)
 
 The group of files can be configured as follow:
 
