@@ -268,10 +268,58 @@ TODO:
 
 ## 6.6 Code coverage
 
-TODO: 
-- [ ] Show how code coverage can be collected (code example + terminal output)
-- [ ] Show how to generate html report (code + screenshot: celui de coverage_istanbul/)
-- [ ] Show how to generate json report (code + terminal output)
+It's possible to collect code coverage while executing tests:
+
+```js
+import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test";
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.html": {
+      chromium: {
+        runtime: chromium(),
+      },
+    },
+  },
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
+  coverageEnabled: true,
+  coverageReportJson: true,
+  coverageReportJsonFileUrl: new URL("../.coverage/coverage.json", import.meta.url),
+  coverageReportHtml: true,
+  coverageReportHtmlDirectoryUrl: new URL("../.coverage/", import.meta.url),
+});
+```
+
+Terminal output after executing tests:
+
+```console
+✔ execution 1 of 1 completed (all completed)
+file: src/sum.test.html
+runtime: chromium/113.0.5672.53
+duration: 0.8 second
+
+-------------- summary -----------------
+1 execution: all completed
+total duration: 1 second
+----------------------------------------
+-> /Users/d.maillard/dev/jsenv/core/docs/demo_test_web_coverage/.coverage/index.html
+-> /Users/d.maillard/dev/jsenv/core/docs/demo_test_web_coverage/.coverage/coverage.json (1.1 kB)
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |     100 |      100 |     100 |     100 |                   
+ sum.js   |     100 |      100 |     100 |     100 |                   
+----------|---------|----------|---------|---------|-------------------
+```
+
+The HTML coverage can be opened in a browser:
+
+![Code coverage report for sum js 2023-05-11 09-46-17](https://github.com/jsenv/core/assets/443639/4190f398-86e7-4fb9-8c80-c4651d5ef9fd)
 
 ## 6.7 Isolated tab
 
