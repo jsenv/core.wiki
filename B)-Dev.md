@@ -83,8 +83,8 @@ Screenshot after click on `index.html`:
 
 ## 2.1 autoreload
 
-When a file is saved jsenv will apply the changes in the browser(s) connected to the dev server.  
-Some changes are applied without reloading the page, some will reload the page.
+When a file is saved jsenv apply changes in all browser connected to the dev server.  
+Some changes can be applied without reloading the page, others will reload the page.
 
 ### 2.1.1 Partial reload
 
