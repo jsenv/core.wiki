@@ -56,11 +56,11 @@ It will display the following output in the terminal:
 
 Screenshot after opening `http://localhost:3456` in a web browser:
 
-![Exploring 2023-05-11 09-11-51](https://github.com/jsenv/core/assets/443639/b53e0981-6fd4-4bee-9014-1d7bdb707d7b)
+![exp](https://github.com/jsenv/core/assets/443639/7e58d14b-1d60-4455-8d7e-7c22d45b0e48)
 
 Screenshot after click on `index.html`:
 
-![Title 2023-05-11 09-12-36](https://github.com/jsenv/core/assets/443639/edbda9cf-4bee-4726-b94e-09e5cacdd4ca)
+![index](https://github.com/jsenv/core/assets/443639/a81984fb-0208-4d70-8e7f-fa64e8e17b08)
 
 # 2. Features
 
