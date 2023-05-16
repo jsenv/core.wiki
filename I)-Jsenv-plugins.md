@@ -1,15 +1,5 @@
 Official plugins written and maintained by jsenv.
 
-- [1. jsenvPluginBundling](#1-jsenvPluginBundling)
-- [2. jsenvPluginMinification](#2-jsenvPluginMinification)
-- [3. jsenvPluginGlobals](#3-jsenvPluginGlobals)
-- [4. jsenvPluginPlaceholders](#4-jsenvPluginPlaceholders)
-- [5. jsenvPluginCommonJs](#5-jsenvPluginCommonJs)
-- [6. jsenvPluginAsJsClassic](#6-jsenvPluginAsJsClassic)
-- [7. jsenvPluginToolbar](#7-jsenvPluginToolbar)
-- [8. jsenvPluginPreact](#8-jsenvPluginPreact)
-- [9. jsenvPluginReact](#9-jsenvPluginReact)
-
 A plugin is meant to be used either:
 - during dev
 - during build
@@ -17,6 +7,53 @@ A plugin is meant to be used either:
 
 If a plugin meant to apply during dev is passed to the build function it will be ignored. Same for a plugin meant to apply during build passed to the dev server.<br />
 When a plugin is meant to apply both during dev and build, it must be passed to both [startDevServer](B\)-Dev#21-startdevserver) and [build](C\)-Build#21-build). 
+
+# 1. Dev plugins
+
+## 1.1 Explorer
+
+## 2.1 explorer
+
+When opening the root url dev server serves an HTML page listing a subset of files from the source directory.  
+Screenshot after opening `http://localhost:3456`:
+
+![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
+
+Screenshot after opening `http://localhost:3456/index.html`:
+
+### 2.1.1 Configure explorer
+
+The group of files can be configured as follow:
+
+```js
+import { startDevServer } from "@jsenv/core";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  plugins: [
+    jsenvPluginExplorer({
+      groups: {
+        "main files": {
+          "./**/*.html": true,
+          "./**/*.test.html": false,
+        },
+        "spec files": {
+          "./**/*.test.html": true,
+        },
+      },
+    })
+  ],
+});
+```
+
+The page now displays "main files" and "spec files":
+
+![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
+
+
+# 2. Build plugins
+
+# 3. Dev and build plugins
 
 # 1. jsenvPluginBundling
 
