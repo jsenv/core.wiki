@@ -1,36 +1,69 @@
 Official plugins written and maintained by jsenv.
 
-There is 3 categories of plugin:
+# 1. Plugin categories
 
-- dev plugin
-- build plugin
-- transversal plugin
+A plugin applies:
 
-A dev plugin must be passed to startDevServer via `plugins` parameter:
+a) only during dev
+
+```js
+export const myJsenvPlugin = () => {
+  return {
+    name: "my_plugin",
+    appliesDuring: "dev",
+  };
+};
+```
+
+It must be passed to `startDevServer` as follows:
 
 ```js
 import { startDevServer } from "@jsenv/core"
+import { myJsenvPlugin } from "./my_jsenv_plugin.js"
 
 await startDevServer({
   plugins: [
-    { name: "my_dev_plugin" },
+    myJsenvPlugin(),
   ],
 });
 ```
 
-A build plugin must be passed to build via `plugins` parameter:
+b) only during build
+
+```js
+export const myJsenvPlugin = () => {
+  return {
+    name: "my_plugin",
+    appliesDuring: "build",
+  };
+};
+```
+
+It must be passed to `build` as follows:
 
 ```js
 import { build } from "@jsenv/core"
+import { myJsenvPlugin } from "./my_jsenv_plugin.js"
 
 await build({
   plugins: [
-    { name: "my_build_plugin" }.
+    myJsenvPlugin(),
   ],
 });
 ```
 
-A transversal plugin must be passed to both.
+c) both during dev and during build
+
+```js
+export const myJsenvPlugin = () => {
+  return {
+    name: "my_plugin",
+    appliesDuring: "*",
+  };
+};
+```
+
+It must be passed both to `startDevServer` and `build`.
 
 # 1. Dev plugins
 
