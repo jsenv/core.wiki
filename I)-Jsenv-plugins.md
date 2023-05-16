@@ -1,6 +1,6 @@
 Official plugins written and maintained by jsenv.
 
-# 1. Dev only, build only or transversal
+# 1. Dev, build, transversal
 
 Plugins are enabled during dev as follows:
 
