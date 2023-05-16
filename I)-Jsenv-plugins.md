@@ -223,7 +223,7 @@ jsenvPluginMinification({
 });
 ```
 
-# 4. Transversal
+# 4. Transversal plugins
 
 ## 4.1 jsenvPluginGlobals
 
