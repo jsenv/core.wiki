@@ -1,21 +1,8 @@
 Official plugins written and maintained by jsenv.
 
-# 1. Plugin categories
+# 1. Dev only, build only or transversal
 
-A plugin applies:
-
-a) only during dev
-
-```js
-export const myJsenvPlugin = () => {
-  return {
-    name: "my_plugin",
-    appliesDuring: "dev",
-  };
-};
-```
-
-It must be passed to `startDevServer` as follows:
+Plugins are enabled during dev as follows:
 
 ```js
 import { startDevServer } from "@jsenv/core"
@@ -28,18 +15,7 @@ await startDevServer({
 });
 ```
 
-b) only during build
-
-```js
-export const myJsenvPlugin = () => {
-  return {
-    name: "my_plugin",
-    appliesDuring: "build",
-  };
-};
-```
-
-It must be passed to `build` as follows:
+Plugins are enabled on build as follows: 
 
 ```js
 import { build } from "@jsenv/core"
@@ -52,22 +28,13 @@ await build({
 });
 ```
 
-c) both during dev and during build
+Some plugins are [dev only](#2-dev-only): they must be passed to `startDevServer`; Passing such plugin to `build` have no effect.  
+Some plugins are [build only](#3-build-only): they must be passed to `build`; Passing such plugin to `startDevServer` have no effect.  
+Some plugins are [transversal](#4-transversal): the must be passed both to `startDevServer` and `build`.
 
-```js
-export const myJsenvPlugin = () => {
-  return {
-    name: "my_plugin",
-    appliesDuring: "*",
-  };
-};
-```
+# 2. Dev only
 
-It must be passed both to `startDevServer` and `build`.
-
-# 1. Dev plugins
-
-## 1.1 Explorer
+## 2.1 Explorer
 
 When opening the root url dev server serves an HTML page listing a subset of files from the source directory.  
 Screenshot after opening `http://localhost:3456`:
@@ -76,7 +43,7 @@ Screenshot after opening `http://localhost:3456`:
 
 Screenshot after opening `http://localhost:3456/index.html`:
 
-### 1.1.1 Configure explorer
+### 2.1.1 Configure explorer
 
 The group of files can be configured as follow:
 
@@ -105,9 +72,7 @@ The page now displays "main files" and "spec files":
 
 ![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
-## 1.2 jsenvPluginToolbar
-
-**applies**: only during dev.
+## 2.2 jsenvPluginToolbar
 
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
@@ -151,9 +116,9 @@ The toolbar is composed as follows:
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
 
-# 2. Build plugins
+# 3. Build plugins
 
-## 2.1 jsenvPluginBundling
+## 3.1 jsenvPluginBundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 This plugin enables bundling on the following file types:
@@ -192,7 +157,7 @@ jsenvPluginBundling({
 })
 ```
 
-### 2.1.1 Js module chunks
+### 3.1.1 Js module chunks
 
 `chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
@@ -211,7 +176,7 @@ jsenvPluginBundling({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-## 2.2 jsenvPluginMinification
+## 3.2 jsenvPluginMinification
 
 Minification decreases file size.
 This plugin enables minification during build on the following file types:
@@ -256,9 +221,9 @@ jsenvPluginMinification({
 })
 ```
 
-# 3. Transversal plugins
+# 4. Transversal
 
-## 3.1 jsenvPluginGlobals
+## 4.1 jsenvPluginGlobals
 
 Inject JS globals into HTML or JS file contents.
 
@@ -270,7 +235,7 @@ npm i --save-dev @jsenv/plugin-globals
 import { startDevServer } from "@jsenv/core"
 import { jsenvPluginGlobals } from "@jsenv/plugin-globals"
 
-startDevServer({
+await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginGlobals({
@@ -304,7 +269,7 @@ In that case a `<script>` tag is injected into `<head>` as follows:
 </script>
 ```
 
-## 3.2 jsenvPluginPlaceholders
+## 4.2 jsenvPluginPlaceholders
 
 Replace placeholders declared in file contents.
 
@@ -313,10 +278,10 @@ npm i --save-dev @jsenv/plugin-placeholders
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders";
 
-startDevServer({
+await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginPlaceholders({
@@ -325,23 +290,23 @@ startDevServer({
       },
     }),
   ],
-})
+});
 ```
 
 Assuming `"main.js"` content is the following:
 
 ```js
-console.log(__ENV__)
+console.log(__ENV__);
 ```
 
 The plugin would transform file content as follows:
 
 ```diff
-- console.log(__ENV__)
-+ console.log("dev")
+- console.log(__ENV__);
++ console.log("dev");
 ```
 
-## 3.3 jsenvPluginCommonJs
+## 4.3 jsenvPluginCommonJs
 
 Transform file content written in commonjs into js modules. 
 
@@ -350,8 +315,8 @@ npm i --save-dev @jsenv/plugin-commonjs
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs";
 
 await startDevServer({
   plugins: [
@@ -361,19 +326,19 @@ await startDevServer({
       }
     }),
   ],
-})
+});
 ```
 
 Example of code converted from commonjs to js module:
 
 ```diff
-- require("./file.js")
-- module.exports.answer = 42
-- console.log(process.env.NODE_ENV)
+- require("./file.js");
+- module.exports.answer = 42;
+- console.log(process.env.NODE_ENV);
 
-+ import("./file.js")
-+ export const answer = 42
-+ console.log("development") // would be "production" after build
++ import("./file.js");
++ export const answer = 42;
++ console.log("development"); // would be "production" after build
 ```
 
 Usually it's a package (a node module) that is written in commonjs format.
@@ -383,11 +348,11 @@ In that case configure `include` like this:
 jsenvPluginCommonJs({
   include: {
     "file:///**/node_modules/react/": true,
-  }
-})
+  },
+});
 ```
 
-## 3.4 jsenvPluginAsJsClassic
+## 4.4 jsenvPluginAsJsClassic
 
 Transform file content written in js modules into js classic.
 
@@ -396,32 +361,32 @@ npm i --save-dev @jsenv/plugin-as-js-classic
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic";
 
 await startDevServer({
   plugins: [
     jsenvPluginAsJsClassic(),
   ],
-})
+});
 ```
 
 Example of code converted from js module to js classic:
 
 ```diff
-- import { foo } from "./foo.js"
-- console.log(import.meta.url)
-- console.log(foo)
+- import { foo } from "./foo.js";
+- console.log(import.meta.url);
+- console.log(foo);
 
-+ const foo = 42
-+ console.log(document.currentScript.src)
-+ console.log(foo)
++ const foo = 42;
++ console.log(document.currentScript.src);
++ console.log(foo);
 ```
 
-☝️ The content of "./foo.js" was `export const foo = 42`
+☝️ The content of "./foo.js" was `export const foo = 42;`
 
 Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
-The example below enable conversion to js classic on "main.js":
+The example below enable conversion to js classic on _main.js_:
 
 ```html
 <!DOCTYPE html>
@@ -438,52 +403,50 @@ The example below enable conversion to js classic on "main.js":
 </html>
 ```
 
-## 3.5 jsenvPluginPreact
+## 4.5 jsenvPluginPreact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginPreact } from "@jsenv/plugin-preact"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginPreact } from "@jsenv/plugin-preact";
 
-startDevServer({
+await startDevServer({
   plugins: [
     jsenvPluginPreact(),
   ],
-})
+});
 ```
 
 1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsxDEV } from "preact-jsx-runtime"` in jsx files during dev
-3. Inject `import { jsx } from "preact-jsx-runtime"` in jsx files during build
+2. Inject `import { jsxDEV } from "preact-jsx-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "preact-jsx-runtime";` in jsx files during build
 4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
 ## 3.6 jsenvPluginReact
 
-**applies**: during dev and build.
-
 ```console
 npm i --save-dev @jsenv/plugin-react
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginReact } from "@jsenv/plugin-react"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginReact } from "@jsenv/plugin-react";
 
-startDevServer({
+await startDevServer({
   plugins: [
     jsenvPluginReact(),
   ],
-})
+});
 ```
 
 1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsx } from "react/jsx-dev-runtime"` in jsx files during dev
-3. Inject `import { jsx } from "react/jsx-runtime"` in jsx files during build
+2. Inject `import { jsx } from "react/jsx-dev-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "react/jsx-runtime";` in jsx files during build
 4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
 5. Transpiles react packages from commonjs to js modules
 
