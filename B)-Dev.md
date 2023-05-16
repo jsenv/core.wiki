@@ -78,7 +78,7 @@ It will display the following output in the terminal:
 
 ## 2.1 sourceMainFilePath
 
-It's possible to control the file being served with `sourceMainFilePath`:
+The file served at `http://localhost:3456` is `index.html` by default, it can be configured with `sourceMainFilePath`:
 
 ```js
 import { startDevServer } from "@jsenv/core"
