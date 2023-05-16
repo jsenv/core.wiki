@@ -38,16 +38,48 @@ See [2. Dev plugins](#2-dev-plugins), [3. Build plugins](#3-build-plugins) and [
 
 # 2. Dev plugins
 
-## 2.1 Explorer
+## 2.1 explorer
 
-When opening the root url dev server serves an HTML page listing a subset of files from the source directory.  
+Explorer adds a new behaviour on dev server root url. It will show an HTML page listing a subset of files from the source directory.  
+
+```console
+npm i --save-dev @jsenv/plugin-explorer
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginExplorer } from "@jsenv/plugin-explorer";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginExplorer(),
+  ],
+});
+```
+
 Screenshot after opening `http://localhost:3456`:
 
 ![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
 
-Screenshot after opening `http://localhost:3456/index.html`:
+Your main HTML file can be opened by visiting the exact url, like `http://localhost:3456/index.html`:
 
-The group of files can be configured as follow:
+![Title 2023-05-11 09-10-47](https://github.com/jsenv/core/assets/443639/8af16b6c-7641-4b63-9e15-fbcb42dc59c2)
+
+It's possible to keep `http://localhost:3456` equivalent to `http://localhost:3456/index.html` by configuring a `pathname` where explorer should be served:
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginExplorer } from "@jsenv/plugin-explorer";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  plugins: [
+    jsenvPluginExplorer({ pathname: "/explore" }),
+  ],
+});
+```
+
+And it's possible to configured the group of files as follow:
 
 ```js
 import { startDevServer } from "@jsenv/core";
