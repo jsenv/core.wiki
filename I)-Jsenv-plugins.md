@@ -1,12 +1,36 @@
 Official plugins written and maintained by jsenv.
 
-A plugin is meant to be used either:
-- during dev
-- during build
-- during dev and build
+There is 3 categories of plugin:
 
-If a plugin meant to apply during dev is passed to the build function it will be ignored. Same for a plugin meant to apply during build passed to the dev server.<br />
-When a plugin is meant to apply both during dev and build, it must be passed to both [startDevServer](B\)-Dev#21-startdevserver) and [build](C\)-Build#21-build). 
+- dev plugin
+- build plugin
+- transversal plugin
+
+A dev plugin must be passed to startDevServer via `plugins` parameter:
+
+```js
+import { startDevServer } from "@jsenv/core"
+
+await startDevServer({
+  plugins: [
+    { name: "my_dev_plugin" },
+  ],
+});
+```
+
+A build plugin must be passed to build via `plugins` parameter:
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  plugins: [
+    { name: "my_build_plugin" }.
+  ],
+});
+```
+
+A transversal plugin must be passed to both.
 
 # 1. Dev plugins
 
