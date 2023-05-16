@@ -41,6 +41,7 @@ See [2. Dev plugins](#2-dev-plugins), [3. Build plugins](#3-build-plugins) and [
 ## 2.1 explorer
 
 Explorer adds a new behaviour on dev server root url. It will show an HTML page listing a subset of files from the source directory.  
+It is very useful when a project contains multiple HTML files. 
 
 ```console
 npm i --save-dev @jsenv/plugin-explorer
