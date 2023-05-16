@@ -28,9 +28,11 @@ await build({
 });
 ```
 
-Some plugins are dev only: they must be passed to `startDevServer`; Passing such plugin to `build` have no effect. 
-Some plugins are build only: they must be passed to `build`; Passing such plugin to `startDevServer` have no effect.  
-Some plugins are transversal: the must be passed both to `startDevServer` and `build`.
+A plugin is either:
+
+- dev only: must be passed to `startDevServer`; Passing it to `build` have no effect. 
+- build only: must be passed to `build`; Passing it to `startDevServer` have no effect.  
+- transversal: must be passed both to `startDevServer` and `build`.
 
 See [2. Dev plugins](#2-dev-plugins), [3. Build plugins](#3-build-plugins) and [4. Transversal plugins](#4-transversal-plugins).
 
