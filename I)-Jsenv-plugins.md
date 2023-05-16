@@ -47,8 +47,6 @@ Screenshot after opening `http://localhost:3456`:
 
 Screenshot after opening `http://localhost:3456/index.html`:
 
-### 2.1.1 Configure explorer
-
 The group of files can be configured as follow:
 
 ```js
@@ -76,7 +74,7 @@ The page now displays "main files" and "spec files":
 
 ![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
-## 2.2 jsenvPluginToolbar
+## 2.2 toolbar
 
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
@@ -122,7 +120,7 @@ The toolbar is composed as follows:
 
 # 3. Build plugins
 
-## 3.1 jsenvPluginBundling
+## 3.1 bundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 This plugin enables bundling on the following file types:
@@ -180,7 +178,7 @@ jsenvPluginBundling({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-## 3.2 jsenvPluginMinification
+## 3.2 minification
 
 Minification decreases file size.
 This plugin enables minification during build on the following file types:
@@ -227,7 +225,7 @@ jsenvPluginMinification({
 
 # 4. Transversal plugins
 
-## 4.1 jsenvPluginGlobals
+## 4.1 globals
 
 Inject JS globals into HTML or JS file contents.
 
@@ -273,7 +271,7 @@ In that case a `<script>` tag is injected into `<head>` as follows:
 </script>
 ```
 
-## 4.2 jsenvPluginPlaceholders
+## 4.2 placeholders
 
 Replace placeholders declared in file contents.
 
@@ -310,7 +308,7 @@ The plugin would transform file content as follows:
 + console.log("dev");
 ```
 
-## 4.3 jsenvPluginCommonJs
+## 4.3 commonjs 
 
 Transform file content written in commonjs into js modules. 
 
@@ -356,7 +354,7 @@ jsenvPluginCommonJs({
 });
 ```
 
-## 4.4 jsenvPluginAsJsClassic
+## 4.4 asJsClassic
 
 Transform file content written in js modules into js classic.
 
@@ -407,7 +405,7 @@ The example below enable conversion to js classic on _main.js_:
 </html>
 ```
 
-## 4.5 jsenvPluginPreact
+## 4.5 preact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -431,7 +429,7 @@ await startDevServer({
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-## 3.6 jsenvPluginReact
+## 3.6 react
 
 ```console
 npm i --save-dev @jsenv/plugin-react
