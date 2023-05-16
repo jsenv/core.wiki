@@ -12,8 +12,6 @@ When a plugin is meant to apply both during dev and build, it must be passed to 
 
 ## 1.1 Explorer
 
-## 2.1 explorer
-
 When opening the root url dev server serves an HTML page listing a subset of files from the source directory.  
 Screenshot after opening `http://localhost:3456`:
 
@@ -21,7 +19,7 @@ Screenshot after opening `http://localhost:3456`:
 
 Screenshot after opening `http://localhost:3456/index.html`:
 
-### 2.1.1 Configure explorer
+### 1.1.1 Configure explorer
 
 The group of files can be configured as follow:
 
@@ -50,14 +48,55 @@ The page now displays "main files" and "spec files":
 
 ![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
 
+## 1.2 jsenvPluginToolbar
+
+**applies**: only during dev.
+
+Inject a toolbar in html files. 
+This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
+
+```console
+npm i --save-dev @jsenv/plugin-toolbar
+```
+
+```js
+import { startDevServer } from "@jsenv/core"
+import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
+
+startDevServer({
+  plugins: [
+    jsenvPluginToolbar(),
+  ],
+})
+```
+
+By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
+
+![Title 2022-12-12 09-42-28](https://user-images.githubusercontent.com/443639/207000431-4948938b-a434-4a19-b80d-af918610382a.png)
+
+When hovering this area, a small strip is displayed
+
+![Title 2022-12-12 09-45-19](https://user-images.githubusercontent.com/443639/207000795-afa7cb84-5e7c-45ae-99e4-8150001db95e.png)
+
+It can be clicked to open the toolbar
+
+![Title 2022-12-12 09-46-14](https://user-images.githubusercontent.com/443639/207001058-3a04a103-8eaf-44ef-bd06-22b4621547dc.png)
+
+The toolbar is composed as follows:
+
+![Title 2022-12-13 14-03-55](https://user-images.githubusercontent.com/443639/207327042-433329a6-3008-44f1-9b36-d976d574be3d.png)
+
+| Component           | Description                                                           |
+| ------------------- | --------------------------------------------------------------------- |
+| Index button        | Link to the index page                                                |
+| Execution indicator | Displays state of this HTML page execution                            |
+| Server indicator    | Displays state of connection with jsenv dev server                    |
+| Settings button     | Button to open toolbar settings                                       |
+| Close button        | Button to close the toolbar                                           |
 
 # 2. Build plugins
 
-# 3. Dev and build plugins
-
-# 1. jsenvPluginBundling
-
-**applies**: only during build.
+## 2.1 jsenvPluginBundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 This plugin enables bundling on the following file types:
@@ -96,7 +135,7 @@ jsenvPluginBundling({
 })
 ```
 
-## 1.1 Js module chunks
+### 2.1.1 Js module chunks
 
 `chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
@@ -115,9 +154,7 @@ jsenvPluginBundling({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-# 2. jsenvPluginMinification
-
-**applies**: only during build.
+## 2.2 jsenvPluginMinification
 
 Minification decreases file size.
 This plugin enables minification during build on the following file types:
@@ -162,9 +199,9 @@ jsenvPluginMinification({
 })
 ```
 
-# 3. jsenvPluginGlobals
+# 3. Transversal plugins
 
-**applies**: during dev and build.
+## 3.1 jsenvPluginGlobals
 
 Inject JS globals into HTML or JS file contents.
 
@@ -210,9 +247,7 @@ In that case a `<script>` tag is injected into `<head>` as follows:
 </script>
 ```
 
-# 4. jsenvPluginPlaceholders
-
-**applies**: during dev and build.
+## 3.2 jsenvPluginPlaceholders
 
 Replace placeholders declared in file contents.
 
@@ -249,9 +284,7 @@ The plugin would transform file content as follows:
 + console.log("dev")
 ```
 
-# 5. jsenvPluginCommonJs
-
-**applies**: during dev and build.
+## 3.3 jsenvPluginCommonJs
 
 Transform file content written in commonjs into js modules. 
 
@@ -263,7 +296,7 @@ npm i --save-dev @jsenv/plugin-commonjs
 import { startDevServer } from "@jsenv/core"
 import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs"
 
-startDevServer({
+await startDevServer({
   plugins: [
     jsenvPluginCommonJs({
       include: {
@@ -297,9 +330,7 @@ jsenvPluginCommonJs({
 })
 ```
 
-# 6. jsenvPluginAsJsClassic
-
-**applies:** during dev and build.
+## 3.4 jsenvPluginAsJsClassic
 
 Transform file content written in js modules into js classic.
 
@@ -311,7 +342,7 @@ npm i --save-dev @jsenv/plugin-as-js-classic
 import { startDevServer } from "@jsenv/core"
 import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic"
 
-startDevServer({
+await startDevServer({
   plugins: [
     jsenvPluginAsJsClassic(),
   ],
@@ -350,56 +381,7 @@ The example below enable conversion to js classic on "main.js":
 </html>
 ```
 
-
-# 7. jsenvPluginToolbar
-
-**applies**: only during dev.
-
-Inject a toolbar in html files. 
-This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
-
-```console
-npm i --save-dev @jsenv/plugin-toolbar
-```
-
-```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
-
-startDevServer({
-  plugins: [
-    jsenvPluginToolbar(),
-  ],
-})
-```
-
-By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
-
-![Title 2022-12-12 09-42-28](https://user-images.githubusercontent.com/443639/207000431-4948938b-a434-4a19-b80d-af918610382a.png)
-
-When hovering this area, a small strip is displayed
-
-![Title 2022-12-12 09-45-19](https://user-images.githubusercontent.com/443639/207000795-afa7cb84-5e7c-45ae-99e4-8150001db95e.png)
-
-It can be clicked to open the toolbar
-
-![Title 2022-12-12 09-46-14](https://user-images.githubusercontent.com/443639/207001058-3a04a103-8eaf-44ef-bd06-22b4621547dc.png)
-
-The toolbar is composed as follows:
-
-![Title 2022-12-13 14-03-55](https://user-images.githubusercontent.com/443639/207327042-433329a6-3008-44f1-9b36-d976d574be3d.png)
-
-| Component           | Description                                                           |
-| ------------------- | --------------------------------------------------------------------- |
-| Index button        | Link to the index page                                                |
-| Execution indicator | Displays state of this HTML page execution                           |
-| Server indicator    | Displays state of connection with jsenv dev server                    |
-| Settings button     | Button to open toolbar settings                                       |
-| Close button        | Button to close the toolbar                                           |
-
-# 8. jsenvPluginPreact
-
-**applies**: during dev and build.
+## 3.5 jsenvPluginPreact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -423,7 +405,7 @@ startDevServer({
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-# 9. jsenvPluginReact
+## 3.6 jsenvPluginReact
 
 **applies**: during dev and build.
 
