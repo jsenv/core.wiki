@@ -28,11 +28,13 @@ await build({
 });
 ```
 
-Some plugins are [dev only](#2-dev-only): they must be passed to `startDevServer`; Passing such plugin to `build` have no effect.  
-Some plugins are [build only](#3-build-only): they must be passed to `build`; Passing such plugin to `startDevServer` have no effect.  
-Some plugins are [transversal](#4-transversal): the must be passed both to `startDevServer` and `build`.
+Some plugins are dev only: they must be passed to `startDevServer`; Passing such plugin to `build` have no effect. 
+Some plugins are build only: they must be passed to `build`; Passing such plugin to `startDevServer` have no effect.  
+Some plugins are transversal: the must be passed both to `startDevServer` and `build`.
 
-# 2. Dev only
+See [2. Dev plugins](#2-dev-plugins), [3. Build plugins](#3-build-plugins) and [4. Transversal plugins](#4-transversal-plugins).
+
+# 2. Dev plugins
 
 ## 2.1 Explorer
 
@@ -82,14 +84,14 @@ npm i --save-dev @jsenv/plugin-toolbar
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar";
 
-startDevServer({
+await startDevServer({
   plugins: [
     jsenvPluginToolbar(),
   ],
-})
+});
 ```
 
 By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
@@ -133,8 +135,8 @@ npm i --save-dev @jsenv/plugin-bundling
 ```
 
 ```js
-import { build } from "@jsenv/core"
-import { jsenvPluginBundling } from "@jsenv/plugin-bundling"
+import { build } from "@jsenv/core";
+import { jsenvPluginBundling } from "@jsenv/plugin-bundling";
 
 const buildResult = await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
@@ -143,9 +145,9 @@ const buildResult = await build({
     "./main.html": "main.html"
   },
   plugins: [
-    jsenvPluginBundling()
+    jsenvPluginBundling(),
   ],
-})
+});
 ```
 
 Use an object to configure what is bundled:
@@ -154,7 +156,7 @@ Use an object to configure what is bundled:
 jsenvPluginBundling({
   js_module: false,
   css: true
-})
+});
 ```
 
 ### 3.1.1 Js module chunks
@@ -171,7 +173,7 @@ jsenvPluginBundling({
       },
     }
   },
-})
+});
 ```
 
 The source files not assigned by `chunks` are distributed optimally into build files.
@@ -193,19 +195,19 @@ npm i --save-dev @jsenv/plugin-minification
 ```
 
 ```js
-import { build } from "@jsenv/core"
-import { jsenvPluginMinification } from "@jsenv/plugin-minification"
+import { build } from "@jsenv/core";
+import { jsenvPluginMinification } from "@jsenv/plugin-minification";
 
-const buildResult = await build({
+await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
-    "./main.html": "main.html"
+    "./main.html": "main.html",
   },
   plugins: [
-    jsenvPluginMinification()
+    jsenvPluginMinification(),
   ],
-})
+});
 ```
 
 Use an object to configure what is minified:
@@ -218,7 +220,7 @@ jsenvPluginMinification({
   js_module: true,
   json: false,
   svg: false,
-})
+});
 ```
 
 # 4. Transversal
@@ -232,8 +234,8 @@ npm i --save-dev @jsenv/plugin-globals
 ```
 
 ```js
-import { startDevServer } from "@jsenv/core"
-import { jsenvPluginGlobals } from "@jsenv/plugin-globals"
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginGlobals } from "@jsenv/plugin-globals";
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
@@ -244,20 +246,20 @@ await startDevServer({
       },
     }),
   ],
-})
+});
 ```
 
 Assuming `"main.js"` content is the following:
 
 ```js
-console.log(window.__ENV__)
+console.log(window.__ENV__);
 ```
 
 The plugin would transform file content as follows:
 
 ```diff
-+ window.__ENV__ = "dev"
-console.log(window.__ENV__)
++ window.__ENV__ = "dev";
+console.log(window.__ENV__);
 ```
 
 It's also possible to inject variables into an HTML file.
@@ -265,7 +267,7 @@ In that case a `<script>` tag is injected into `<head>` as follows:
 
 ```html
 <script>
-  window.__ENV__ = "dev"
+  window.__ENV__ = "dev";
 </script>
 ```
 
