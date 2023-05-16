@@ -71,60 +71,12 @@ It will display the following output in the terminal:
 - http://127.0.0.1:3456
 ```
 
-# 2. Features
-
-## 2.1 explorer
-
-When opening the root url dev server serves an HTML page listing a subset of files from the source directory.  
-Screenshot after opening `http://localhost:3456`:
-
-![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
-
-Screenshot after opening `http://localhost:3456/index.html`:
-
 ![Title 2023-05-11 09-10-47](https://github.com/jsenv/core/assets/443639/8af16b6c-7641-4b63-9e15-fbcb42dc59c2)
 
-### 2.1.1 Configure explorer
 
-The group of files can be configured as follow:
+# 2. Features
 
-```js
-import { startDevServer } from "@jsenv/core";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: {
-    groups: {
-      "main files": {
-        "./**/*.html": true,
-        "./**/*.test.html": false,
-      },
-      "spec files": {
-        "./**/*.test.html": true,
-      },
-    },
-  },
-});
-```
-
-The page now displays "main files" and "spec files":
-
-![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
-
-### 2.1.2 Disable explorer
-
-```js
-import { startDevServer } from "@jsenv/core"
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  explorer: false,
-})
-```
-
-In that case `http://localhost:3456` is equivalent to `http://localhost:3456/index.html`:
-
-![Screenshot index.html](https://github.com/jsenv/core/assets/443639/621e5ba4-4afe-448c-9878-68515c0ce9e7)
+## 2.1 sourceMainFilePath
 
 It's possible to control the file being served with `sourceMainFilePath`:
 
