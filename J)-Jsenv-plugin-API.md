@@ -11,13 +11,13 @@ export const createAJsenvPlugin = () => {
     appliesDuring: "*",
     init: (context) => {},
     destroy: () => {},
-    resolveUrl: (reference, context) => {},
-    redirectUrl: (reference, context) => {},
+    resolveReference: (reference, context) => {},
+    redirectReference: (reference, context) => {},
+    transformReferenceSearchParams: (reference, context) => {},
+    formatReference: (reference, context) => {},
     fetchUrlContent: async (urlInfo, context) => {},
     transformUrlContent: async (urlInfo, context) => {},
     optimizeUrlContent: async (urlInfo, context) => {},
-    transformUrlSearchParams: (reference, context) => {},
-    formatUrl: (reference, context) => {},
     serverEvents: {
       myEvent: ({ sendServerEvent }) => {}
     },
@@ -54,7 +54,7 @@ export const createMyPlugin = () => {
   // some logic, helper functions, etc...
   
   return {
-    name: "my_plugin"
+    name: "my_plugin",
   }
 }
 ```
@@ -84,7 +84,7 @@ export const createMyPlugin = () => {
 Finally when `init` returns `false` the plugin will be ignored.
 This allows to control if a plugin applies according to [2.1 context](#21-context).
 
-## 1.4 resolveUrl
+## 1.4 resolveReference
 
 Controls how a reference is resolved to an url. Among other things, this is used internally to implement node module resolution.
 
@@ -92,11 +92,11 @@ Controls how a reference is resolved to an url. Among other things, this is used
 export const createMyPlugin = () => {
   return {
      name: "my_plugin",
-     resolveUrl: (reference) => {
+     resolveReference: (reference) => {
         if (reference.specifier === "amazing-package") {
           return "file:///Users/dmail/node_modules/amazing-package/index.js"
         }
-     }
+     },
   }
 }
 ```
@@ -104,11 +104,11 @@ export const createMyPlugin = () => {
 The resolved url will be updated in the code meaning the plugin above has the following effect on code:
 
 ```diff
-- import "amazing-package"
-+ import "/node_modules/amazing-package/index.js"
+- import "amazing-package";
++ import "/node_modules/amazing-package/index.js";
 ```
 
-## 1.5 redirectUrl
+## 1.5 redirectReference
 
 Allow to redirect a resolved url. Among other things, this is used internally to implement filesystem magic redirection (auto append file extension).
 
@@ -116,11 +116,11 @@ Allow to redirect a resolved url. Among other things, this is used internally to
 export const createMyPlugin = () => {
   return {
      name: "my_plugin",
-     redirectUrl: (reference) => {
+     redirectReference: (reference) => {
         if (!reference.url.endsWith(".js")) {
           return `${reference.url}.js`
         }
-     }
+     },
   }
 }
 ```
@@ -128,11 +128,61 @@ export const createMyPlugin = () => {
 The plugin above has the following effect on code:
 
 ```diff
-- import "file"
-+ import "file.js"
+- import "file";
++ import "file.js";
 ```
 
-## 1.6 fetchUrlContent
+## 1.6 transformReferenceSearchParams
+
+This hook allow to inject url search params into a reference.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     transformReferenceSearchParams: (reference) => {
+        if (reference.specifier.includes("demo.js")) {
+          return {
+            foo: "bar"
+          }
+        }
+     },
+  }
+}
+```
+
+Enabling the plugin above would transform code as follows:
+
+```diff
+- import "./demo.js";
++ import "./demo.js?foo=bar";
+```
+
+## 1.7 formatReference
+
+This hook allow to control the final url that will be in the code.
+
+```js
+export const createMyPlugin = () => {
+  return {
+     name: "my_plugin",
+     formatReference: (reference) => {
+        if (reference.specifier.includes("demo.js")) {
+          return "/dist/demo.js"
+        }
+     },
+  }
+}
+```
+
+Enabling the plugin above would transform code as follows:
+
+```diff
+- import "./demo.js";
++ import "/dist/demo.js";
+```
+
+## 1.8 fetchUrlContent
 
 Retrieve a content + contentType from an url. Among other things, this is used internally to read file from disk.
 
@@ -150,12 +200,12 @@ export const createMyPlugin = () => {
             contentType: "text/javascript"
           }
         }
-     }
-  }
+     },
+  };
 }
 ```
 
-## 1.7 transformUrlContent
+## 1.8 transformUrlContent
 
 Allow to modify the original content fetched from an url.
 
@@ -170,7 +220,7 @@ export const createMyPlugin = () => {
           content,
           sourcemap: null,
         }
-     }
+     },
   }
 }
 ```
@@ -178,67 +228,17 @@ export const createMyPlugin = () => {
 Enabling the plugin above would transform code as follows:
 
 ```diff
-- console.log("foo")
-+ console.log("bar")
+- console.log("foo");
++ console.log("bar");
 ```
 
-## 1.8 optimizeUrlContent
+## 1.10 optimizeUrlContent
 
 Like transformUrlContent but will be called only during build.
 
 The transformations in this hook should focus on content optimizations:
 - Decreasing content size (minification for instance)
 - Reducing time to parse or time to execute
-
-## 1.9 transformUrlSearchParams
-
-This hook allow to inject url search params into a reference.
-
-```js
-export const createMyPlugin = () => {
-  return {
-     name: "my_plugin",
-     transformUrlSearchParams: (reference) => {
-        if (reference.specifier.includes("demo.js")) {
-          return {
-            foo: "bar"
-          }
-        }
-     }
-  }
-}
-```
-
-Enabling the plugin above would transform code as follows:
-
-```diff
-- import "./demo.js"
-+ import "./demo.js?foo=bar"
-```
-
-## 1.10 formatUrl
-
-This hook allow to control the final url that will be in the code.
-
-```js
-export const createMyPlugin = () => {
-  return {
-     name: "my_plugin",
-     formatUrl: (reference) => {
-        if (reference.specifier.includes("demo.js")) {
-          return "/dist/demo.js"
-        }
-     }
-  }
-}
-```
-
-Enabling the plugin above would transform code as follows:
-
-```diff
-- import "./demo.js"
-+ import "/dist/demo.js"
-```
 
 ## 1.11 serverEvents
 
@@ -254,7 +254,7 @@ export const createMyPlugin = () => {
            sendServerEvent({ sendTime: Date.now() })
          }, 1_000)
        }
-     }
+     },
   }
 }
 ```
@@ -266,7 +266,7 @@ window.__server_events__.listenEvents({
   keepAlive: (keepAliveEvent) => {
     console.log("received keepAlive from server at", keepAliveEvent.data.sendTime)
   }
-})
+});
 ```
 
 # 2. Arguments
@@ -301,13 +301,12 @@ An url string that is sourceDirectoryUrl during dev and buildDirectoryUrl during
 
 ## 2.2 reference
 
-
 An object representing a reference to an url.
 
 For example if code references "file.js" within "main.js" as follows:
 
 ```js
-import "./file.js"
+import "./file.js";
 ```
 
 A corresponding reference object is created that looks like this:
@@ -360,7 +359,7 @@ Hooks receiving `reference` as first argument can use a special notation as show
 ```js
 return {
   name: "my_plugin",
-  resolveUrl: (reference) => {
+  resolveReference: (reference) => {
     if (reference.type === "js_import") {
       console.log("js_import")
     }
@@ -370,7 +369,7 @@ return {
     else {
       console.log("something else")
     }
-  }
+  },
 }
 ```
 
@@ -379,7 +378,7 @@ Can be written as follows:
 ```js
 return {
   name: "my_plugin",
-  resolveUrl: { 
+  resolveReference: { 
     js_import: (reference) => {
       console.log("js_import")
     },
