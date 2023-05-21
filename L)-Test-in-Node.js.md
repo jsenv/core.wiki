@@ -243,7 +243,9 @@ const testPlanReport = await executeTestPlan({
 -       runtime: nodeWorkerThread(),
 +       runtime: nodeWorkerThread({
 +         importMap: {
-+           imports: { "./src/sum.mjs": "./src/sum_mock.mjs" },
++           imports: {
++              "./src/sum.mjs": "./src/sum_mock.mjs"
++         },
 +         },
 +       }),
       },
@@ -261,7 +263,7 @@ runtime: node_worker_thread/16.14.2
 duration: 0.2 second
 -------- error --------
 Error: sum(1,2) should return 3, got 42
-    at file:///Users/d.maillard/dev/jsenv/jsenv-core/docs/demo_test_node_importmap/src/sum.test.mjs:6:9
+    at [...]/src/sum.test.mjs:6:9
     at [...]
 -------------------------
 
