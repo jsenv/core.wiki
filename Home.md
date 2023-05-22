@@ -7,7 +7,7 @@ Welcome to jsenv documentation wiki!
 | [C) Build](C\)-Build)                                            | Generate a build from source files                     |
 | [D) Test](D\)-Test)                                              | Write and execute test files in browser(s)             |
 | [E) Referencing files](E\)-Referencing-files)                    | How to reference files within a file                   |  
-| [F) Features](G\)-Features)                                      | List of features provided by jsenv for convenience     |
+| [F) Features](F\)-Features)                                      | List of features provided by jsenv for convenience     |
 | [G) Using NPM package](G\)-Using-NPM-package)                    | How to use a NPM package (especially commonjs)         |
 | [H) Jsenv plugins](H\)-Jsenv-plugins)                            | List of official plugins                               |
 | [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Describe how plugin works plugin                       |
