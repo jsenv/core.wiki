@@ -8,11 +8,10 @@ Welcome to jsenv documentation wiki!
 | [D) Test](D\)-Test)                                              | Write and execute test files in browser(s)             |
 | [E) Referencing files](E\)-Referencing-files)                    | How to reference files within a file                   |  
 | [F) Features](F\)-Features)                                      | List of features provided by jsenv for convenience     |
-| [G) Using NPM package](G\)-Using-NPM-package)                    | How to use a NPM package (especially commonjs)         |
-| [H) Jsenv plugins](H\)-Jsenv-plugins)                            | List of official plugins                               |
-| [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Document jsenv plugin API                              |
-| [J) Test in Node.js](J\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
-| [K) Build in Node.js](K\)-Build-in-Node.js)                      | Generate a build from source files for Node.js         |
+| [G) Jsenv plugins](G\)-Jsenv-plugins)                            | List of official plugins                               |
+| [H) Jsenv plugin API](H\)-Jsenv-plugin-API)                      | Document jsenv plugin API                              |
+| [I) Test in Node.js](I\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
+| [J) Build in Node.js](J\)-Build-in-Node.js)                      | Generate a build from source files for Node.js         |
 
 <table>
  <tr>
