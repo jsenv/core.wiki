@@ -68,12 +68,21 @@ import "./file.js"
 Magic extensions can be disabled as follows:
 
 ```diff
-import { startDevServer } from "@jsenv/core"
+import { startDevServer } from "@jsenv/core";
 
 await startDevServer({
   sourceDirectoryUrl: new URL('../', import.meta.url),
 + fileSystemMagicRedirection: false,
-})
+});
+
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: { "./main.html": "main.html" },
++ fileSystemMagicRedirection: false,
+});
 ```
 
 <table>
