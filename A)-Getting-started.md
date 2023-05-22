@@ -94,11 +94,12 @@ After running the suggested commands the demo is ready.
 
 Each demo contains preconfigured scripts:
 
-- `npm run dev`: starts a dev server with autoreload.
-- `npm run test`: execute test files on browsers(s) and/or Node.js.
-- `npm run build`: generate files optimized for production.
+- `npm run dev`: starts a server for source files with autoreload (see [B) Dev](./B\)-Dev))
+- `npm run build`: generate files optimized for production. (see [C) Build](./C\-Build)))
+- `npm run build:serve`: start a server for build files. (see [C) Build#serveBuildFiles](./C\-Build)))
+- `npm run test`: execute test files on browsers(s). (see [D) Test](./D\-Test)))
 
-
+<!--
 The following commands can be used to skip the prompt
 
 | Command                                     |
@@ -107,7 +108,7 @@ The following commands can be used to skip the prompt
 | `npm create jsenv@latest -- --web-preact`   |
 | `npm create jsenv@latest -- --web-react`    |
 | `npm create jsenv@latest -- --node-package` |
-
+-->
 
 <table>
  <tr>
