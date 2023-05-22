@@ -53,6 +53,8 @@ npm run dev
 npm run build
 ```
 
+☝️ The demos in next part are doing this.
+
 # 2. Demo
 
 The following command can be used to create a jsenv project on a machine.
