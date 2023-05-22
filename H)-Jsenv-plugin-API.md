@@ -234,7 +234,7 @@ Enabling the plugin above would transform code as follows:
 
 ## 1.10 optimizeUrlContent
 
-Like transformUrlContent but will be called only during build.
+Like transformUrlContent but will be called only during build and always after all transformUrlContent hooks.
 
 The transformations in this hook should focus on content optimizations:
 - Decreasing content size (minification for instance)
