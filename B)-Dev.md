@@ -71,14 +71,21 @@ It will display the following output in the terminal:
 - http://127.0.0.1:3456
 ```
 
-![Title 2023-05-11 09-10-47](https://github.com/jsenv/core/assets/443639/8af16b6c-7641-4b63-9e15-fbcb42dc59c2)
-
+![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
 
 # 2. Features
 
 ## 2.1 sourceMainFilePath
 
-By default the file served at `http://localhost:3456` is `index.html`. It can be configured with `sourceMainFilePath`:
+The file served at the root url is _index.html_: "/" and "/index.html" are equivalent:
+
+
+`http://localhost:3456`                                  | `http://localhost:3456/index.html`
+-------------------------------------------------------- | -----------------------------------
+![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/c3753332-347c-45a4-af0a-78ad3d426973) | ![Title 2023-05-22 15-50-42](https://github.com/jsenv/core/assets/443639/351d7a19-5aee-48cd-b915-69880c6328b4)
+
+
+It can be configured with `sourceMainFilePath`:
 
 ```js
 import { startDevServer } from "@jsenv/core";
