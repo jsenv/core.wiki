@@ -11,8 +11,8 @@ Welcome to jsenv documentation wiki!
 | [G) Using NPM package](G\)-Using-NPM-package)                    | How to use a NPM package (especially commonjs)         |
 | [H) Jsenv plugins](H\)-Jsenv-plugins)                            | List of official plugins                               |
 | [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Describe how plugin works plugin                       |
-| [J) Advanced features](J\)-Advanced-features)                    | Advanced features that might be useful                 |
-| [K) Test in Node.js](K\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
+| [J) Test in Node.js](J\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
+| [K) Build in Node.js](K\)-Build-in-Node.js)                      | Write and execute test files in Node.js                |
 
 <table>
  <tr>
