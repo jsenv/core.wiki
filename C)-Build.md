@@ -86,7 +86,7 @@ Build generates code compatible with the following browsers:
 - Safari on IOS 12+
 - Samsung Internet 9.2+
 
-The browser supported can be extended using `runtimeCompat`:
+The browser support can be increased or decreased using `runtimeCompat`:
 
 ```diff
 import { build } from "@jsenv/core";
