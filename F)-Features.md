@@ -83,7 +83,35 @@ await build({
 });
 ```
 
-# 3. import.meta.dev
+# 3. Importing UMD
+
+UMD stands for Universal Module Definition. For a detailed explanation go to [What are UMD modules?](https://jameshfisher.com/2020/10/04/what-are-umd-modules/)<sup>↗</sup>.
+
+Such code can be imported directly as shown in the example below applied to jQuery:
+
+```js
+import "jquery"
+
+const jquery = window.$
+```
+
+But some packages would throw in this situation with the following error:
+
+```console
+Cannot set property 'xxx' of undefined`
+```
+
+This happens because in a js module, `this` at the top level is `undefined`. hls.js library suffers from this for instance, see [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup>.
+
+In this situation put "as_js_module" query param on the import:
+
+```js
+import "hls.js?as_js_module"
+
+window.Hls
+```
+
+# 4. import.meta.dev
 
 `import.meta.dev` can be used to make code behave differently during dev and after build.<br />
 During build code specific to dev is marked as dead and removed. 
@@ -97,7 +125,7 @@ else {
 }
 ```
 
-# 4. Inlining
+# 5. Inlining
 
 It can be handy to put code that is meant to be inlined in a separate file.  
 This is doable by adding `inline` query parameter when referencing a file.
