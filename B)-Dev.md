@@ -94,7 +94,32 @@ await startDevServer({
 });
 ```
 
-## 2.2 autoreload
+## 2.2 ribbon
+
+By default an orange ribbon is injected into html files:
+
+![ribbon screenshot](https://github.com/jsenv/core/assets/443639/6eb85561-3544-4cfb-9df4-d2bc711ecd18)
+
+It helps to differentiate when files executed during dev from files executed after build.
+Ribbon can be disabled as follow:
+
+```js
+import { startDevServer } from "@jsenv/core";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  ribbon: false,
+});
+```
+
+## 2.3 Error overlay
+
+TODO: 
+- [ ] A screenshot of error overlay
+- [ ] A link sowing the many examples triggering an error overlay
+- [ ] Explain how it is useful (see error without having to open console, click to open in editor, ...)
+
+## 2.4 autoreload
 
 When a file is saved jsenv apply changes in all browser connected to the dev server.  
 Some changes can be applied without reloading the page, others will reload the page.
@@ -106,7 +131,7 @@ TODO:
 - [ ] Explain what is "full reload" + when it is used 
 - [ ] screenshots
 
-### 2.2.1 Configure autoreload
+### 2.4.1 Configure autoreload
 
 By default the following files can trigger a reload:
 
@@ -132,7 +157,7 @@ await startDevServer({
 });
 ```
 
-### 2.2.2 Disable autoreload
+### 2.4.2 Disable autoreload
 
 ```js
 import { startDevServer } from "@jsenv/core";
@@ -142,32 +167,6 @@ await startDevServer({
   clientAutoreload: false,
 });
 ```
-
-## 2.3 ribbon
-
-By default an orange ribbon is injected into html files. 
-
-![ribbon screenshot](https://user-images.githubusercontent.com/443639/200582214-6506c71b-8557-488b-9572-43a13e549322.png)
-
-It helps to differentiate development from other environments like stage/preprod/prod for instance.
-
-### 2.3.1 Disable ribbon
-
-```js
-import { startDevServer } from "@jsenv/core";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  ribbon: false,
-});
-```
-
-## 2.4 Error overlay
-
-TODO: 
-- [ ] A screenshot of error overlay
-- [ ] A link sowing the many examples triggering an error overlay
-- [ ] Explain how it is useful (see error without having to open console, click to open in editor, ...)
 
 ## 2.5 Compatibility with other frameworks
 
