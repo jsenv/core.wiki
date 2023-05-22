@@ -291,10 +291,10 @@ TODO: same as [D) Test#code_coverage](D\)-Test#66-code-coverage) except screensh
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="K)-Advanced features">< K) Advanced features</a>
+   <a href="I)-Jsenv plugin API">< I) Jsenv plugin API</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="M)-Build-for-Node.js">> M) Build for Node.js</a>
+   <a href="K)-Build-for-Node.js">> K) Build for Node.js</a>
   </td>
  </tr>
 <table>
