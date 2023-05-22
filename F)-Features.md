@@ -1,7 +1,6 @@
 # 1. Node ESM resolution
 
-Jsenv implements Node ESM resolution inside js modules.  
-Without it, the code below would throw in a browser:
+Without node esm resolution, the following code would throw when executed in a browser:
 
 ```js
 import "amazing-package"
@@ -22,12 +21,6 @@ import "/node_modules/amazing-package/index.js?v=1.0.0"
 ☝️ Here _amazing-package/package.json_ contains `"version": "1.0.0"`
 
 It allows to put node modules files into the browser cache according to the version found in its _package.json_. The cache duration is 1 year. A nice side effect: the version of the package being used is easy to spot.
-
-The whole Node ESM resolution is implemented so the following can also be used:
-
-- [Self referencing a package using its name](https://nodejs.org/docs/latest-v18.x/api/packages.html#self-referencing-a-package-using-its-name)<sup>↗</sup>
-- [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
-- [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
 
 It is possible to control in which files node esm resolution applies, code below would enable it inside HTML and CSS:
 
@@ -54,6 +47,12 @@ await build({
 + },
 });
 ```
+
+Note that the whole Node ESM resolution is implemented so the following can also be used:
+
+- [Self referencing a package using its name](https://nodejs.org/docs/latest-v18.x/api/packages.html#self-referencing-a-package-using-its-name)<sup>↗</sup>
+- [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
+- [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
 
 # 2. Magic extensions
 
