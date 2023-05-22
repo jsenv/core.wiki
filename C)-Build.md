@@ -28,7 +28,7 @@ project/
 _scripts/build.mjs_:
 
 ```js
-import { build } from "@jsenv/core"
+import { build } from "@jsenv/core";
 
 await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
@@ -36,7 +36,7 @@ await build({
   entryPoints: {
     "./index.html": "index.html"
   }
-})
+});
 ```
 
 Before generating a build, install dependencies with the following command:
@@ -153,10 +153,7 @@ For these reasons jsenv generates a single `<script>` tag.
 
 ## 2.4 Polyfills
 
-Jsenv do not handle polyfills.
-
-For example to be compatible with browsers that do not support Promise,
-the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>↗</sup>)
+Build does not inject polyfills. If code uses `Promise` and needs to be compatible with browsers that do not support `Promise`, the polyfill must be added. (suggestion: https://polyfill.io<sup>↗</sup>).
 
 ## 2.3 versioning
 
