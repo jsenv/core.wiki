@@ -1,3 +1,8 @@
+Introducing jsenv usage in a project: 
+
+- A first part tackles directory structure
+- The second one contains demos that can be used to try jsenv in different projects
+
 # 1. Directory structure 
 
 The following directory structure is recommended:
@@ -32,7 +37,7 @@ project/
 node ./scripts/dev.mjs
 ```
 
-But in general it's a good practice to have an npm alias in the package.json 
+But in general the command will be aliased in the package.json 
 
 ```json
 "npm run dev": "node ./scripts/dev.mjs"
