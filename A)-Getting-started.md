@@ -57,10 +57,9 @@ npm run build
 
 # 2. Demo
 
-A demo is a project pre-configured with jsenv. See [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> for an example of file constituting a demo.
+A demo is a project pre-configured with jsenv. For an example of files constituting a demo, go to [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup>.
 
-The following command can be used to install and try a demo.  
-This command is just a convenient way to copy a demo files into a directory:
+The following command can be used to install and try a demo. It is just a convenient way to download demo files into one of your directory:
 
 ```console
 npm create jsenv@latest
@@ -88,12 +87,11 @@ npm start
 ---------------------------
 ```
 
-After running the suggested command the demo is ready.
+After running the suggested commands the demo is ready.
 
 > **Info**
 > "npm install" can take time because tests are runned in headless browsers that needs to be installed first.
 
-This command prompts to choose a demo from a list.
 Each demo contains preconfigured scripts:
 
 - `npm run dev`: starts a dev server with autoreload.
