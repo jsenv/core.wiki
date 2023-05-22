@@ -12,7 +12,7 @@ Welcome to jsenv documentation wiki!
 | [H) Jsenv plugins](H\)-Jsenv-plugins)                            | List of official plugins                               |
 | [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Describe how plugin works plugin                       |
 | [J) Test in Node.js](J\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
-| [K) Build in Node.js](K\)-Build-in-Node.js)                      | Write and execute test files in Node.js                |
+| [K) Build in Node.js](K\)-Build-in-Node.js)                      | Generate a build from source files for Node.js         |
 
 <table>
  <tr>
