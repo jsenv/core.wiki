@@ -231,8 +231,6 @@ await startDevServer({
 
 ## 2.10 Browser support
 
-Dev server is compatible with the following browsers:
-
 - Chrome 64+        
 - Safari 11.3+     
 - Edge 79+       
