@@ -286,7 +286,7 @@ You'll need to create an importmap file and install [node-loader-importmap](http
 
 ## 5.5 Code coverage
 
-TODO: mostly the same as [D) Test#code_coverage](D\)-Test#66-code-coverage)
+TODO: same as [D) Test#code_coverage](D\)-Test#66-code-coverage) except screenshots
 
 <table>
  <tr>
