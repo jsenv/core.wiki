@@ -76,7 +76,7 @@ TODO:
 
 ## 2.2 Browser support
 
-Build generates code compatible with the following browsers:
+By default build generates code compatible with the following browsers:
 
 - Chrome 64+
 - Safari 11.3+
@@ -85,6 +85,13 @@ Build generates code compatible with the following browsers:
 - Opera 51+
 - Safari on IOS 12+
 - Samsung Internet 9.2+
+
+All things **part of web standards** for HTML, CSS and JavaScript are transformed accordingly. This includes for instance:
+
+- `<script type="module">`
+- top level `await`
+- import assertions
+- etc...
 
 The browser support can be increased or decreased using `runtimeCompat`:
 
@@ -105,6 +112,8 @@ await build({
 +  },
 });
 ```
+
+Build ensure transformations are performed according to the browser support: if `<script type="module">` can be preserved, they will be.
 
 The maximum compatibility that can be achieved:
 
