@@ -10,7 +10,7 @@ Welcome to jsenv documentation wiki!
 | [F) Features](F\)-Features)                                      | List of features provided by jsenv for convenience     |
 | [G) Using NPM package](G\)-Using-NPM-package)                    | How to use a NPM package (especially commonjs)         |
 | [H) Jsenv plugins](H\)-Jsenv-plugins)                            | List of official plugins                               |
-| [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Describe how plugin works plugin                       |
+| [I) Jsenv plugin API](I\)-Jsenv-plugin-API)                      | Document jsenv plugin API                              |
 | [J) Test in Node.js](J\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
 | [K) Build in Node.js](K\)-Build-in-Node.js)                      | Generate a build from source files for Node.js         |
 
