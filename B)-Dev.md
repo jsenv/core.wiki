@@ -231,20 +231,17 @@ await startDevServer({
 
 ## 2.10 Browser support
 
-The table below list the browsers supported by jsenv dev server:
+Dev server is compatible with the following browsers:
 
+- Chrome 64+        
+- Safari 11.3+     
+- Edge 79+       
+- Firefox 67+       
+- Opera 51+       
+- Safari on IOS 12+       
+- Samsung Internet 9.2+      
 
-| Browser           | Version 
-| ----------------- | ---------- 
-| Chrome            | 64+        
-| Safari            | 11.3+     
-| Edge              | 79+        
-| Firefox           | 67+        
-| Opera             | 51+        
-| Safari on IOS     | 12+        
-| Samsung Internet  | 9.2+       
-
-☝️ Using an old browser or a browser not listed is possible but browser will likely fail to properly execute the code.
+☝️ If the browser is not listed or older it will likely fail to properly execute the code.
 
 <table>
  <tr>
