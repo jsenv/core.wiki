@@ -32,6 +32,7 @@ await startDevServer({
 + nodeEsmResolution: {
 +    html: true,
 +    css: true,
++    js_module: true,
 + },
 });
 
@@ -44,6 +45,7 @@ await build({
 + nodeEsmResolution: {
 +    html: true,
 +    css: true,
++    js_module: true,
 + },
 });
 ```
