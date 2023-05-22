@@ -37,16 +37,20 @@ project/
 node ./scripts/dev.mjs
 ```
 
-Most project will abstract the command and run it via NPM
+In general it's recommended to run these commands via NPM though. To achieve this, commands can be aliased in _package.json_:
+
+```json
+"scripts": {
+  "dev": "node ./scripts/dev.mjs",
+  "build": "node ./scripts/build.mjs"
+}
+```
+
+And runned using NPM:
 
 ```console
 npm run dev
-```
-
-This is possible when there is an alias in the _package.json_:
-
-```json
-"npm run dev": "node ./scripts/dev.mjs"
+npm run build
 ```
 
 # 2. Demo
