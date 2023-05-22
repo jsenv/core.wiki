@@ -111,7 +111,44 @@ import "hls.js?as_js_module"
 window.Hls
 ```
 
-# 4. import.meta.dev
+# 4. Importing CommonJs
+
+Let's see what happens if we try to execute code using CommonJs in a browser.
+
+> This example is simplified but correspond to what happens when code is importing from a package written in CommonJs, like react.
+
+_index.html_:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8">
+    <link rel="icon" href="data:,">
+  </head>
+
+  <body>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+```
+
+_main.js_:
+
+```js
+module.exports = 42;
+```
+
+Opening _index.html_ in a browser would lead to the following error: 
+
+```console
+Uncaught ReferenceError: module is not defined
+```
+
+Obviously. And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Jsenv plugins#commonjs](G\)-Jsenv-plugins#43-commonjs).
+
+# 5. import.meta.dev
 
 `import.meta.dev` can be used to make code behave differently during dev and after build.<br />
 During build code specific to dev is marked as dead and removed. 
@@ -125,7 +162,7 @@ else {
 }
 ```
 
-# 5. Inlining
+# 6. Inlining
 
 It can be handy to put code that is meant to be inlined in a separate file.  
 This is doable by adding `inline` query parameter when referencing a file.
