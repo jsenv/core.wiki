@@ -57,11 +57,33 @@ npm run build
 
 # 2. Demo
 
-The following command can be used to create a jsenv project on a machine.
+Demo are projects pre-configured with jsenv. Files constituting demos are visible in [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/)<sup>↗</sup>
+
+There following command can be used to test a demo on your machine:
 
 ```console
 npm create jsenv@latest
 ```
+
+```console
+? Select a demo: › - Use arrow-keys. Return to submit.
+❯   web
+    web-react
+    web-preact
+    node-package
+```
+
+```console
+✔ Select a demo: › web
+✔ copy demo files into "[...]jsenv-demo-web/" (done in 0.1 second)
+----- commands to run -----
+cd jsenv-demo-web
+npm install
+npm start
+---------------------------
+```
+
+☝️ This command is just a convenient way to copy a demo files into a directory.
 
 This command prompts to choose a demo from a list.
 Each demo contains preconfigured scripts:
@@ -83,7 +105,6 @@ The following commands can be used to skip the prompt
 | `npm create jsenv@latest -- --web-react`    |
 | `npm create jsenv@latest -- --node-package` |
 
-This command is just a convenient way to copy a demo files into a directory. Check [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> to see an example of files constituting a demo.
 
 <table>
  <tr>
