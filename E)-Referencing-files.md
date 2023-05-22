@@ -1,7 +1,7 @@
 This page documents "how to reference files within a file".  
 For example, it documents how to reference a css file from a js module.  
 
-Jsenv relies on web standards so this documentation is actually listing standard ways to reference files.
+Jsenv relies on web standards to recognize references, consequently this documentation is just listing standard ways to reference files.
 
 # 1. General notes
 
@@ -32,7 +32,7 @@ This page showcases code using recent features. Keep in mind that when a feature
 
 # 2. HTML
 
-Inside HTML files the following way to reference files are supported:
+Inside HTML files the following way to reference files are recognized:
 
 ```html
 <!DOCTYPE html>
@@ -64,11 +64,11 @@ Inside HTML files the following way to reference files are supported:
 </html>
 ```
 
-☝️ The HTML above list a subset of references to keep it concise, but everything is supported including [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
+☝️ The HTML above list a subset of references to keep it concise, but everything is recognized including [`<link rel="manifest">`](https://developer.mozilla.org/en-US/docs/Web/Manifest#deploying_a_manifest)<sup>↗</sup> for instance.
 
 ## 2.1 Inline `<script>` and `<style>`
 
-Jsenv handles code inside `<script>` and `<style>` tags.  
+Jsenv detects code inside `<script>` and `<style>` tags.  
 
 ```html
 <!DOCTYPE html>
@@ -101,7 +101,7 @@ Jsenv handles code inside `<script>` and `<style>` tags.
 
 # 3. CSS
 
-Inside CSS files the following ways to reference files are supported:
+Inside CSS files the following ways to reference files are recognized:
 
 ```css
 @import "./file.css";
@@ -116,8 +116,8 @@ body {
 
 # 4. JS module
 
-Js module refers to js executed in a context where is has access to `import` and `import.meta`.<br />
-In these files the following is supported:
+Js module refers to js executed in a context where is has access to `import` and `import.meta`.  
+In these files the following is recognized:
 
 ## 4.1 CSS import assertion
 
@@ -191,7 +191,7 @@ const worker = new Worker(
 )
 ```
 
-Jsenv also supports [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
+Jsenv also recognize [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
 
 Here again `import.meta.resolve` can be used
 
@@ -252,10 +252,10 @@ Finally when js is inline into html, use `window.location` instead of `document.
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="E)-Browser-support">< E) Browser support</a>
+   <a href="D)-Test">< D) Test</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="G)-Import-resolution">> G) Import resolution</a>
+   <a href="F)-Features">> F) Features</a>
   </td>
  </tr>
 <table>
