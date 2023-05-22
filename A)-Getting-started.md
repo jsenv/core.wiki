@@ -76,7 +76,7 @@ It will prompt to choose one of the available demo:
 ```
 
 
-Selecting "web" will copy [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> files into "./jsenv-demo-web/":
+Selecting "web" will copy [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> files into a directory:
 
 ```console
 ✔ Select a demo: › web
@@ -92,7 +92,6 @@ After running the suggested commands the demo is ready.
 
 > **Info**
 > "npm install" can take time because tests are runned in headless browsers that needs to be installed first.
-
 
 The demo contains preconfigured scripts:
 
