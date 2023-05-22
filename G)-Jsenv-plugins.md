@@ -80,7 +80,7 @@ await startDevServer({
 });
 ```
 
-And it's possible to configured the group of files as follow:
+And it's possible to configure the group of files as follow:
 
 ```js
 import { startDevServer } from "@jsenv/core";
@@ -105,7 +105,8 @@ await startDevServer({
 
 The page now displays "main files" and "spec files":
 
-![Exploring 2023-05-11 14-27-30](https://github.com/jsenv/core/assets/443639/829ccb8f-1529-4fa4-82b8-85610632586f)
+![Exploring 2023-05-22 16-02-14](https://github.com/jsenv/core/assets/443639/b9d4c7d1-5db7-4cc5-b1b9-fcb3e138b7bb)
+
 
 ## 2.2 toolbar
 
