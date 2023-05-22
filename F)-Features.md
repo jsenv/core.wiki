@@ -19,7 +19,7 @@ The whole Node ESM resolution is implemented so the following can also be used:
 - [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
 - [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
 
-It is also possible to control in which files node esm resolution applies, code below would enable it for HTML and CSS as well:
+It is possible to control in which files node esm resolution applies, code below would enable it inside HTML and CSS:
 
 ```diff
 import { startDevServer } from "@jsenv/core";
