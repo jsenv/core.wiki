@@ -74,11 +74,89 @@ TODO:
   - Entry point is usually HTML but it can be js, css, svg, ...
   - "Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory."
 
-## 2.2 runtimeCompat
+## 2.2 Browser support
 
-TODO "Object describing the desired compatibility with runtime versions. 
-Code generated will be compatible with the version of these runtimes.
-Read more in [E) Browser-support](E\)-Browser-support#2-after-build)."
+Build generates code compatible with the following browsers:
+
+- Chrome 64+
+- Safari 11.3+
+- Edge 79+
+- Firefox 67+
+- Opera 51+
+- Safari on IOS 12+
+- Samsung Internet 9.2+
+
+The browser supported can be extended using `runtimeCompat`:
+
+```js
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
++  runtimeCompat: {
++    chrome: "55",
++    edge: "15",
++    firefox: "52",
++    safari: "11",
++  },
+});
+```
+
+The maximum compatibility that can be achieved using `runtimeCompat`:
+
+- Chrome 7+
+- Safari 5.1+
+- Edge 12+
+- Firefox 2+
+- Opera 12+
+- Safari on IOS 6+
+- Samsung Internet 1+
+
+## 2.3 Same build for all browsers
+
+When `runtimeCompat` contains browsers not supporting `<script type="module"></script>` it is tempting to think the good thing to do is to generate 2 builds and use [`<script nomodule>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-nomodule)<sup>↗</sup>.
+
+<!-- prettier-ignore -->
+```html
+<!-- this is NOT what jsenv does -->
+<script
+ type="module"
+ src="/dist/main.js"
+></script>
+<script
+  nomodule
+  src="/dist/main.nomodule.js"
+></script>
+```
+
+This has been tried on a big codebase served to a lot of users.
+The result: there is no significant performance impact for users.
+Moreover generating a second set of files has costs:
+
+- Manual tests must be runned also on old browsers
+- Automated tests as well
+- Finally it takes more time to generate the build
+
+For these reasons jsenv generates a single `<script>` tag.
+
+```html
+<!-- this is what jsenv does -->
+<script src="/dist/main.nomodule.js"></script>
+```
+
+> **Note**
+> It's still possible to obtain X set of files by calling `build` multiple times with their own `runtimeCompat` and `buildDirectoryUrl`.
+
+## 2.4 Polyfills
+
+Jsenv do not handle polyfills.
+
+For example to be compatible with browsers that do not support Promise,
+the Promise polyfill must be added (suggestion: using https://polyfill.io<sup>↗</sup>)
 
 ## 2.3 versioning
 
