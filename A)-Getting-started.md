@@ -96,7 +96,7 @@ Each demo contains preconfigured scripts:
 
 - `npm run dev`: starts a server for source files; Documented in [B) Dev](./B\)-Dev).
 - `npm run build`: generate files optimized for production; Documented in [C) Build](./C\)-Build).
-- `npm run build:serve`: start a server for build files; Documented in [C) Build#how-to-serve-build-files](./C\)-Build#3-how-to-serve-build-files)).
+- `npm run build:serve`: start a server for build files; Documented in [C) Build#how-to-serve-build-files](./C\)-Build#3-how-to-serve-build-files).
 - `npm run test`: execute test files on browsers(s); Documented in [D) Test](./D\)-Test).
 
 <!--
