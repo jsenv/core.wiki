@@ -91,10 +91,7 @@ npm start
 After running the suggested command the demo is ready.
 
 > **Info**
-> Executing "npm install" in web demos can take time.
-> It is because in these demos tests are runned in headless browsers that needs to be installed first.
-
-
+> "npm install" can take time because tests are runned in headless browsers that needs to be installed first.
 
 This command prompts to choose a demo from a list.
 Each demo contains preconfigured scripts:
