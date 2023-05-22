@@ -35,6 +35,9 @@ await startDevServer({
 
 # 2. File magic extensions
 
+> **Warning**
+> Magic extensions are fading away from the JavaScript ecosystem, it's recommended to avoid them. However many packages are still relying on this behaviour.
+
 Jsenv implements file magic extensions inside js modules.  
 Without it the code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
@@ -48,8 +51,7 @@ import "./file"
 import "./file.js"
 ```
 
-> **Warning**
-> Magic extension is slowly fading away from the JavaScript ecosystem, it's recommended to avoid it. However many packages are still relying on it.
+
 
 Magic extensions can be disabled as follows:
 
