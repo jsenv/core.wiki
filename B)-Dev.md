@@ -75,15 +75,13 @@ It will display the following output in the terminal:
 
 # 2. Features
 
-## 2.1 sourceMainFilePath
+## 2.1 Root url equivalence
 
-The file served at the root url is _index.html_: "/" and "/index.html" are equivalent:
-
+`/` is equivalent to `/index.html_`:
 
 `http://localhost:3456`                                  | `http://localhost:3456/index.html`
 -------------------------------------------------------- | -----------------------------------
 ![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/c3753332-347c-45a4-af0a-78ad3d426973) | ![Title 2023-05-22 15-50-42](https://github.com/jsenv/core/assets/443639/351d7a19-5aee-48cd-b915-69880c6328b4)
-
 
 It can be configured with `sourceMainFilePath`:
 
