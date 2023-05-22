@@ -45,7 +45,7 @@ await build({
 });
 ```
 
-# 2. File magic extensions
+# 2. Magic extensions
 
 > **Warning**
 > Magic extensions are fading away from the JavaScript ecosystem, it's recommended to avoid them. However many packages are still relying on this behaviour.
@@ -62,8 +62,6 @@ import "./file"
 ```js
 import "./file.js"
 ```
-
-
 
 Magic extensions can be disabled as follows:
 
