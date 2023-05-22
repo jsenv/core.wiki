@@ -185,7 +185,7 @@ await startDevServer({
 });
 ```
 
-See the list of plugins in [I) Jsenv plugins](I\)-Jsenv-plugins)
+See the list of plugins in [G) Jsenv plugins](G\)-Jsenv-plugins)
 
 ## 2.6 sourcemaps
 
