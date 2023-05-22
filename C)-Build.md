@@ -88,7 +88,7 @@ Build generates code compatible with the following browsers:
 
 The browser supported can be extended using `runtimeCompat`:
 
-```js
+```diff
 import { build } from "@jsenv/core";
 
 await build({
@@ -106,7 +106,7 @@ await build({
 });
 ```
 
-The maximum compatibility that can be achieved using `runtimeCompat`:
+The maximum compatibility that can be achieved:
 
 - Chrome 7+
 - Safari 5.1+
