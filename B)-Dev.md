@@ -77,7 +77,7 @@ It will display the following output in the terminal:
 
 ## 2.1 Root url equivalence
 
-`/` is equivalent to `/index.html_`:
+`/` is equivalent to `/index.html`:
 
 `http://localhost:3456`                                  | `http://localhost:3456/index.html`
 -------------------------------------------------------- | -----------------------------------
