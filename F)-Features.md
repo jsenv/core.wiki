@@ -7,11 +7,21 @@ Without it, the code below would throw in a browser:
 import "amazing-package"
 ```
 
-To be compatible with browsers, "amazing-package" must be resolved and transformed into:
+To be compatible with browsers, "amazing-package" is resolved and transformed into:
 
 ```js
 import "/node_modules/amazing-package/index.js"
 ```
+
+During dev import inside node modules are versioned using `"version"` found in their _package.json_:
+
+```js
+import "/node_modules/amazing-package/index.js?v=1.0.0"
+```
+
+☝️ Here _amazing-package/package.json_ contains `"version": "1.0.0"`
+
+It allows to put node modules files into the browser cache according to the version found in its _package.json_. The cache duration is 1 year. A nice side effect: the version of the package being used is easy to spot.
 
 The whole Node ESM resolution is implemented so the following can also be used:
 
