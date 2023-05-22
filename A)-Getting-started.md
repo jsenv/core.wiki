@@ -57,13 +57,16 @@ npm run build
 
 # 2. Demo
 
-Demo are projects pre-configured with jsenv. Files constituting demos are visible in [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/)<sup>↗</sup>
+A demo is a project pre-configured with jsenv. Files constituting demos are visible in [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/)<sup>↗</sup>
 
-There following command can be used to test a demo on your machine:
+The following command can be used to install and try a demo.  
+This command is just a convenient way to copy a demo files into a directory:
 
 ```console
 npm create jsenv@latest
 ```
+
+It will prompt to choose one of the available demo:
 
 ```console
 ? Select a demo: › - Use arrow-keys. Return to submit.
@@ -72,6 +75,8 @@ npm create jsenv@latest
     web-preact
     node-package
 ```
+
+Selecting a demo will copy demo files into a directory:
 
 ```console
 ✔ Select a demo: › web
@@ -83,7 +88,13 @@ npm start
 ---------------------------
 ```
 
-☝️ This command is just a convenient way to copy a demo files into a directory.
+After running the suggested command the demo is ready.
+
+> **Info**
+> Executing "npm install" in web demos can take time.
+> It is because in these demos tests are runned in headless browsers that needs to be installed first.
+
+
 
 This command prompts to choose a demo from a list.
 Each demo contains preconfigured scripts:
@@ -92,9 +103,6 @@ Each demo contains preconfigured scripts:
 - `npm run test`: execute test files on browsers(s) and/or Node.js.
 - `npm run build`: generate files optimized for production.
 
-> **Info**
-> Executing "npm install" in web demos can take time.
-> It is because in these demos tests are runned in headless browsers that needs to be installed first.
 
 The following commands can be used to skip the prompt
 
