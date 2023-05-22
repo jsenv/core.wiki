@@ -37,7 +37,13 @@ project/
 node ./scripts/dev.mjs
 ```
 
-But in general the command will be aliased in the package.json 
+Most project will abstract the command and run it via NPM
+
+```console
+npm run dev
+```
+
+This is possible when there is an alias in the _package.json_:
 
 ```json
 "npm run dev": "node ./scripts/dev.mjs"
