@@ -57,7 +57,7 @@ npm run build
 
 # 2. Demo
 
-A demo is a project pre-configured with jsenv. Files constituting demos are visible in [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/)<sup>↗</sup>
+A demo is a project pre-configured with jsenv. See [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> for an example of file constituting a demo.
 
 The following command can be used to install and try a demo.  
 This command is just a convenient way to copy a demo files into a directory:
