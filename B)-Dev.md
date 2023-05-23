@@ -77,13 +77,13 @@ It will display the following output in the terminal:
 
 ## 2.1 Root url equivalence
 
-`/` is equivalent to `/index.html`:
+`/` is equivalent to `/index.html` as shown  by the following screenshots: 
 
 `http://localhost:3456`                                  | `http://localhost:3456/index.html`
 -------------------------------------------------------- | -----------------------------------
 ![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/c3753332-347c-45a4-af0a-78ad3d426973) | ![Title 2023-05-22 15-50-42](https://github.com/jsenv/core/assets/443639/351d7a19-5aee-48cd-b915-69880c6328b4)
 
-It can be configured with `sourceMainFilePath`:
+The file served at `/` can be configured with `sourceMainFilePath`:
 
 ```js
 import { startDevServer } from "@jsenv/core";
