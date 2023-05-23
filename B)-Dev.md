@@ -106,7 +106,7 @@ To differentiate them, one have to look at the url and know that server for sour
 
 ![ribbon screenshot](https://github.com/jsenv/core/assets/443639/25e8cd22-2efb-45a4-9d97-84f96ad1b2f7)
 
-That being said, ribbon can be disabled as follow:
+The code below shows how to disable this feature:
 
 ```js
 import { startDevServer } from "@jsenv/core";
