@@ -96,16 +96,15 @@ await startDevServer({
 
 ## 2.2 ribbon
 
-When a project has a build, it creates 2 set of files: source files and build files. The project may have a server for build files, in order to execute build files locally.  
-In these cirsumstances it becomes hard to tell if a browser tab is displaying source files or build files:
+When a project has a server for build files it becomes hard to tell if a browser is displaying source files or build files:
 
 build server                               | dev server
 ------------------------------------------ | -----------------------------
 ![title](https://github.com/jsenv/core/assets/443639/2b9c81f8-38be-424c-9fd9-6b64b9c061fe) | ![title](https://github.com/jsenv/core/assets/443639/a53b76db-9124-421f-a942-2d01a00d1d27)
 
-To differentiate them, one have to look at the url and know that server for source files is started on port `3456` and server for build files on `9779`. It's laborious so dev server injects an orange ribbon into HTML files to make it clear that we are in "dev mode": source files served by the dev server.
+To differentiate them, one have to look at the url and know that server for source files is started on port `3456` and server for build files on `9779`. To prevent this, jsenv dev server is injecting a visual marker into HTML files:
 
-![ribbon screenshot](https://github.com/jsenv/core/assets/443639/5aea1fab-f58c-4fc5-9d82-15c31809c18e)
+![ribbon screenshot](https://github.com/jsenv/core/assets/443639/25e8cd22-2efb-45a4-9d97-84f96ad1b2f7)
 
 That being said, ribbon can be disabled as follow:
 
