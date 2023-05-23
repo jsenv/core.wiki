@@ -230,6 +230,8 @@ await startDevServer({
 
 ## 2.9 Browser support
 
+The following browsers can be used to open files served by the dev server:
+
 - Chrome 64+        
 - Safari 11.3+     
 - Edge 79+       
@@ -238,7 +240,7 @@ await startDevServer({
 - Safari on IOS 12+       
 - Samsung Internet 9.2+      
 
-☝️ If the browser is not listed or older it will likely fail to properly execute the code.
+☝️ An other browser or an older version will likely fail to properly execute the code.
 
 <table>
  <tr>
