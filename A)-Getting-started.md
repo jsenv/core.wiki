@@ -1,6 +1,6 @@
 Introducing jsenv usage in a project: 
 
-- A first part tackles directory structure
+- The first part tackles directory structure
 - The second one contains demos that can be used to try jsenv in different projects
 
 # 1. Directory structure 
