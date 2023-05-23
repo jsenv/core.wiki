@@ -46,14 +46,14 @@ In general it's recommended to run these commands via NPM though. To achieve thi
 }
 ```
 
-And runned using NPM:
+Then runned using NPM:
 
 ```console
 npm run dev
 npm run build
 ```
 
-☝️ The demos in next part are doing this.
+☝️ The demo part below will use NPM to run commands.
 
 # 2. Demo
 
