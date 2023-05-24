@@ -92,7 +92,7 @@ Jsenv detects code inside `<script>` and `<style>` tags.
         await import("./main.js");
       }
       catch(e) {
-        console.error(`error while importing "main.js"`)
+        console.error(`error while importing "main.js"`);
       }
     </script>
   </body>
@@ -122,9 +122,9 @@ In these files the following is recognized:
 ## 4.1 CSS import assertion
 
 ```js
-import sheet from "./style.css" assert { type: "css" }
+import sheet from "./style.css" assert { type: "css" };
 
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 ```
 
 And the dynamic import counterpart
@@ -132,42 +132,42 @@ And the dynamic import counterpart
 ```js
 const sheet = await import("./style.css", {
   assert: { type: "css" },
-})
+});
 
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 ```
 
 ## 4.2 CSS urls
 
 ```js
-const cssUrl = new URL("./style.css", import.meta.url)
-const link = document.createElement("link")
-link.rel = "stylesheet"
-link.href = cssUrl
-document.head.appendChild(link)
+const cssUrl = new URL("./style.css", import.meta.url);
+const link = document.createElement("link");
+link.rel = "stylesheet";
+link.href = cssUrl;
+document.head.appendChild(link);
 ```
 
 Or
 
 ```diff
-- const cssUrl = new URL("./style.css", import.meta.url)
-+ const cssUrl = import.meta.resolve("./style.css")
+- const cssUrl = new URL("./style.css", import.meta.url);
++ const cssUrl = import.meta.resolve("./style.css");
 ```
 
 ## 4.3 Image urls
 
 ```js
-const imageUrl = new URL("./img.png", import.meta.url)
-const img = document.createElement("img")
-img.src = imageUrl
-document.body.appendChild(img)
+const imageUrl = new URL("./img.png", import.meta.url);
+const img = document.createElement("img");
+img.src = imageUrl;
+document.body.appendChild(img);
 ```
 
 Or
 
 ```diff
-- const imageUrl = new URL("./img.png", import.meta.url)
-+ const imageUrl = import.meta.resolve("./img.png")
+- const imageUrl = new URL("./img.png", import.meta.url);
++ const imageUrl = import.meta.resolve("./img.png");
 ```
 
 ## 4.4 Worker urls
@@ -179,7 +179,7 @@ Depending how the worker file is written one of the 2 solutions below must be us
 ```js
 const worker = new Worker(
   new URL("/worker.js", import.meta.url)
-)
+);
 ```
 
 2. Module worker
@@ -188,7 +188,7 @@ const worker = new Worker(
 const worker = new Worker(
   new URL("/worker.js", import.meta.url),
   { type: "module" }
-)
+);
 ```
 
 Jsenv also recognize [serviceWorker.register()](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register)<sup>↗</sup> and [new SharedWorker()](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)<sup>↗</sup>.
@@ -196,16 +196,16 @@ Jsenv also recognize [serviceWorker.register()](https://developer.mozilla.org/en
 Here again `import.meta.resolve` can be used
 
 ```diff
--   new URL("/worker.js", import.meta.url)
-+   import.meta.resolve("/worker.js")
+-   new URL("/worker.js", import.meta.url);
++   import.meta.resolve("/worker.js");
 ```
 
 ## 4.5 JSON import assertion
 
 ```js
-import data from "./data.json" assert { type: "json" }
+import data from "./data.json" assert { type: "json" };
 
-console.log(data)
+console.log(data);
 ```
 
 And the dynamic import counterpart
@@ -213,9 +213,9 @@ And the dynamic import counterpart
 ```js
 const jsonModule = await import("./data.json", {
   assert: { type: "json" },
-})
+});
 
-console.log(jsonModule.default)
+console.log(jsonModule.default);
 ```
 
 ## 4.6 Text import assertion
@@ -225,9 +225,9 @@ Gives the textual content of a file within a js module.
 **not standard**: Jsenv support this but it's not part of web standards.
 
 ```js
-import text from "./data.txt" assert { type: "text" }
+import text from "./data.txt" assert { type: "text" };
 
-console.log(text)
+console.log(text);
 ```
 
 # 5. JS classic
@@ -235,18 +235,18 @@ console.log(text)
 `document.currentScript.src` can be used as substitute of `import.meta.url` when js is executed by `<script></script>`.
 
 ```js
-const imageUrl = new URL("./img.png", document.currentScript.src)
+const imageUrl = new URL("./img.png", document.currentScript.src);
 
-const img = document.createElement("img")
-img.src = imageUrl
-document.body.appendChild(img)
+const img = document.createElement("img");
+img.src = imageUrl;
+document.body.appendChild(img);
 ```
 
 Finally when js is inline into html, use `window.location` instead of `document.currentScript.src`.
 
 ```diff
-- const jsonUrl = new URL("./data.json", document.currentScript.src)
-+ const jsonUrl = new URL('./file.json', window.location)
+- const jsonUrl = new URL("./data.json", document.currentScript.src);
++ const jsonUrl = new URL('./file.json', window.location);
 ```
 
 <table>
