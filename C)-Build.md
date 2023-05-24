@@ -270,17 +270,12 @@ TODO:
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-## 2.11 Ignoring urls
-
-TODO: 
-- [ ] Explain + code example about `ignore:` that can be used to preserve urls during build (useful to keep placeholders that are not meant to lead to actual files)
-
-## 2.12 Symbiosis with service worker
+## 2.11 Symbiosis with service worker
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
 
-## 2.13 sourcemaps
+## 2.12 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
 
