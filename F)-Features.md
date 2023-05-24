@@ -3,19 +3,19 @@
 Without node esm resolution, the following code would throw when executed in a browser:
 
 ```js
-import "amazing-package"
+import "amazing-package";
 ```
 
 To be compatible with browsers, "amazing-package" is resolved and transformed into:
 
 ```js
-import "/node_modules/amazing-package/index.js"
+import "/node_modules/amazing-package/index.js";
 ```
 
 During dev import inside node modules are versioned using `"version"` found in their _package.json_:
 
 ```js
-import "/node_modules/amazing-package/index.js?v=1.0.0"
+import "/node_modules/amazing-package/index.js?v=1.0.0";
 ```
 
 ☝️ Here _amazing-package/package.json_ contains `"version": "1.0.0"`
@@ -65,13 +65,13 @@ Jsenv implements file magic extensions inside js modules.
 Without it the code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
 ```js
-import "./file"
+import "./file";
 ```
 
 "file" must be resolved and transformed into:
 
 ```js
-import "./file.js"
+import "./file.js";
 ```
 
 Magic extensions can be disabled as follows:
@@ -103,9 +103,9 @@ UMD stands for Universal Module Definition. For a detailed explanation go to [Wh
 Such code can be imported directly as shown in the example below applied to jQuery:
 
 ```js
-import "jquery"
+import "jquery";
 
-const jquery = window.$
+const jquery = window.$;
 ```
 
 But some packages would throw in this situation with the following error:
@@ -119,9 +119,9 @@ This happens because in a js module, `this` at the top level is `undefined`. hls
 In this situation put "as_js_module" query param on the import:
 
 ```js
-import "hls.js?as_js_module"
+import "hls.js?as_js_module";
 
-window.Hls
+window.Hls;
 ```
 
 # 4. Importing CommonJs
@@ -215,7 +215,7 @@ Dev server and build ensure "demo.js" gets inlined into "demo.html" as follows:
   </head>
 
   <body>
-    <script>console.log("Hello world")</script>
+    <script>console.log("Hello world");</script>
   </body>
 </html>
 ```
