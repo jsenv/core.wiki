@@ -158,11 +158,7 @@ await startDevServer({
 });
 ```
 
-In that case opening the same HTML file does not display error overlay:
-
-![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
-
-Error is still visible in devtools:
+In that case opening the same HTML file does not display error overlay. So devtools must be opened to see the error:
 
 ![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
 
