@@ -119,7 +119,7 @@ await startDevServer({
 
 ## 2.3 Error overlay
 
-Let's take an HTML file containing an error and see what happens when it's executed by a web browser
+Let's take an HTML file containing trying to load _main.js_ but the file does not exists:
 
 ```html
 <!DOCTYPE html>
@@ -132,14 +132,12 @@ Let's take an HTML file containing an error and see what happens when it's execu
 
   <body>
     Hello world
-    <script type="module">
-      import("./main.js");
-    </script>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>
 ```
 
-The error is that _main.js_ file does not exists but it's not visible just by looking at the browser page:
+Executing this HTML file in a browser generates an error but it's not visible just by looking at the browser page:
 
 ![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
 
