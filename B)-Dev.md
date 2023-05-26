@@ -119,7 +119,15 @@ await startDevServer({
 
 ## 2.3 Error overlay
 
-Let's take an HTML file containing trying to load _main.js_ but the file does not exists:
+The error overlay is a visual element displayed when there is an error:
+
+![image](https://github.com/jsenv/core/assets/443639/3ecd51ac-7851-4201-93dd-30892e23f11c)
+
+Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) for more examples.
+
+The error overlay exists because web browsers are not displaying anything when there is an error. And this can be troublesome during dev as we introduce many kind of errors all the time.
+
+The following HTML was used to produce the error (it tries to load _main.js_ but the file does not exists):
 
 ```html
 <!DOCTYPE html>
@@ -137,21 +145,6 @@ Let's take an HTML file containing trying to load _main.js_ but the file does no
 </html>
 ```
 
-Executing this HTML file in a browser generates an error but it's not visible just by looking at the browser page:
-
-![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
-
-You have to open devtools to see the error:
-
-![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
-
-This behaviour from web browsers can be troublesome during dev as we introduce all kind of errors all the time.
-To help developpers, jsenv dev server is displaying a visual element when there is an error called "error overlay":
-
-![image](https://github.com/jsenv/core/assets/443639/3ecd51ac-7851-4201-93dd-30892e23f11c)
-
-Check screenshots in [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) to see other examples of error.
-
 Error overlay can be disabled as follow:
 
 ```js
@@ -164,6 +157,14 @@ await startDevServer({
   },
 });
 ```
+
+In that case if there is an error nothing special will be displayed.
+
+![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
+
+Error is still visible in devtools:
+
+![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
 
 ## 2.4 autoreload
 
