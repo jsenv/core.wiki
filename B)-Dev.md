@@ -119,10 +119,53 @@ await startDevServer({
 
 ## 2.3 Error overlay
 
-TODO: 
-- [ ] A screenshot of error overlay
-- [ ] A link sowing the many examples triggering an error overlay
-- [ ] Explain how it is useful (see error without having to open console, click to open in editor, ...)
+Let's take an HTML file containing an error and see what happens when it's executed by a web browser
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+  </head>
+
+  <body>
+    Hello world
+    <script type="module">
+      import("./main.js");
+    </script>
+  </body>
+</html>
+```
+
+The error is that _main.js_ file does not exists but it's not visible just by looking at the browser page:
+
+![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/7db147c2-2529-451b-8459-4d9326014a0c)
+
+You have to open devtools to see the error:
+
+![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
+
+This behaviour from web browsers can be troublesome during dev as we introduce all kind of errors all the time.
+To help developpers, jsenv dev server is displaying a visual element when there is an error called "error overlay":
+
+![image](https://github.com/jsenv/core/assets/443639/3ecd51ac-7851-4201-93dd-30892e23f11c)
+
+Check screenshots in [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) to see other examples of error.
+
+Error overlay can be disabled as follow:
+
+```js
+import { startDevServer } from "@jsenv/core";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  supervisor: {
+    errorOverlay: false,
+  },
+});
+```
 
 ## 2.4 autoreload
 
