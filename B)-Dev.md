@@ -123,10 +123,6 @@ The error overlay is a visual element displayed when there is an error:
 
 ![image](https://github.com/jsenv/core/assets/443639/3ecd51ac-7851-4201-93dd-30892e23f11c)
 
-Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) for more examples.
-
-The error overlay exists because web browsers are not displaying anything when there is an error. And this can be troublesome during dev as we introduce many kind of errors all the time.
-
 The following HTML was used to produce the error (it tries to load _main.js_ but the file does not exists):
 
 ```html
@@ -144,6 +140,10 @@ The following HTML was used to produce the error (it tries to load _main.js_ but
   </body>
 </html>
 ```
+
+Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) for more examples.
+
+The error overlay exists because web browsers are not displaying anything when there is an error. And this can be troublesome during dev as we introduce many kind of errors all the time.
 
 Error overlay can be disabled as follow:
 
