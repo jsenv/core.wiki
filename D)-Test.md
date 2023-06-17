@@ -138,13 +138,13 @@ project/
     ... and so on ...
 ```
 
-Each test file can be executed in isolation, independently, directly in the browser. This can be done by visiting the url served by the web server:
+Each test file can be executed in isolation, independently, directly in the browser:
 
 ![Title 2023-05-10 14-21-49](https://github.com/jsenv/core/assets/443639/81e27d23-4c82-482b-8124-6e63a9e08dfb)
 
 The page is blank because _sum.test.html_ execution completed without error and without displaying something on the page. Some test could render some UI but it's not the case here.
 
-The best way to debug test execution is to use browser dev tools:
+Debugging test execution can be done using browser dev tools:
 
 ![Title 2023-05-10 14-18-33](https://github.com/jsenv/core/assets/443639/6be90afb-9092-452a-87b3-fc9eba240bfd)
 
