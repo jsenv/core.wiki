@@ -118,10 +118,10 @@ project/
   </tr>
   <tr>
     <td>
-      <img alt="title" src="./assets/dev_root_url.png" />
+      <img alt="title" src="https://github.com/jsenv/core/assets/443639/dc8438c9-5fa6-48be-a9aa-f9a51ddd21fc" />
     </td>
     <td>
-      <img alt="title" src="./assets/dev_root_url_2.png" />
+      <img alt="title" src="https://github.com/jsenv/core/assets/443639/b96f5db4-1f54-4932-b467-a28b71128988" />
     </td>
   </tr>
 </table>
