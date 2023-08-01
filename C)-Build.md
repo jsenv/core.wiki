@@ -73,7 +73,21 @@ build "./index.html"
 
 # 2. Features
 
-## 2.1 Entry points
+## 2.1 Build directory structure
+
+A typical build end up with a file structure similar to:
+
+```
+dist/
+  js/
+    main.js
+    app.js
+  css/
+    main.css
+  index.html
+```
+
+## 2.1.1 Entry points
 
 Entry points is an object describing the source files to build. Keys are relative path leading to a source file, value becomes the name of the file inside the build directory. It's possible to pass any type of file as entry point: HTML, CSS, JS, ...
 
@@ -92,18 +106,7 @@ await build({
 });
 ```
 
-The build directory generated will have a file structure similar to:
-
-```
-dist/
-  js/
-    main.js
-    app.js
-  css/
-    main.css
-  index_after_build.html
-  about_after_build.html
-```
+### 2.1.2 Assets directory
 
 It's also possible to regroup assets into a dedicated directory using `assetsDirectory` parameter:
 
@@ -130,8 +133,7 @@ dist/
       app.js
     css/
       main.css
-  index_after_build.html
-  about_after_build.html
+  index.html
 ```
 
 ## 2.2 Build specifiers
