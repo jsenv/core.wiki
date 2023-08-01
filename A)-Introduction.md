@@ -11,7 +11,7 @@ The scope of jsenv is the set of things it is meant to do:
 - build source files for production
 - start a server for build files
 
-Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy. It also means less tools to use and to maintain.
+Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy.
 
 # 2. Standard
 
@@ -23,7 +23,8 @@ One of the main strengh of jsenv, relying on standard, is the ablity to have mul
 - Experiment things in independent files
 - Create interactive documentation about your UI
 - Write tests directly inside HTML files
-- Many more things
+
+Jsenv is flexible so it will naturally complete or even replace some other tools. Less tools = less complexity and less work to maintain them.
 
 # 3. Directory structure
 
