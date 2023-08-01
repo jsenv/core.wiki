@@ -1,18 +1,17 @@
 Welcome in jsenv documentation for users!
 
-This documentation explains how to use jsenv.
+This documentation presents jsenv and how to use it.
 
 # 1. Scope
 
-The scope of jsenv is the set of situation where jsenv will be used to perform a task:
+The scope of jsenv is the set of things it is meant to do:
 
-- executing source file(s)
-- executing a single test
-- executing all tests
+- start a server for source files
+- execute all tests in a terminal
 - build source files for production
-- executing build files
+- start a server for build files
 
-Jsenv scope is large, meaning you have less tools to use and to maintain. It leads to a consistent dev experience where switching from a type of task to an other is quick and easy.
+Using Jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy. It also means less tools to use and to maintain.
 
 # 2. Standard
 
