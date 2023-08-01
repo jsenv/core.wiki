@@ -1,5 +1,5 @@
 This section demonstrates how to write and execute tests with jsenv. The tests will be executed in a web browser.  
-If you want to execute tests in Node.js go to [H) Test in Node.js](H\)-Test-in-Node.js).
+If you want to execute tests in Node.js go to [J) Test in Node.js](J\)-Test-in-Node.js).
  
 # 1. File structure
 
