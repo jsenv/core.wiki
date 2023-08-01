@@ -210,7 +210,7 @@ In that case a `<script>` tag is injected into `<head>`:
 </html>
 ```
 
-☝️ It means all other script have access to `window.__ENV__`
+☝️ This way all other script have access to `window.__ENV__`
 
 ## 4.2 placeholders
 
