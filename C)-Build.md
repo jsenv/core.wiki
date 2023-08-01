@@ -94,7 +94,7 @@ Entry points is an object describing the source files to build. Keys are relativ
 The following code is configuring two html files to build:
 
 ```js
-import { build } from "@jsenv/build"
+import { build } from "@jsenv/build";
 
 await build({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
@@ -136,7 +136,7 @@ dist/
   index.html
 ```
 
-## 2.2 Build specifiers
+## 2.2 Build urls
 
 Inside build files, url paths is absolute and versioned by default.
 
