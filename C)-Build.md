@@ -246,7 +246,7 @@ Effect of versioning disabled on a js module:
 
 ### 2.5.2 Base
 
-It's possible to control build url paths. The code below puts `"https://cdn.example.com"` in front of every url specifiers.
+The code below puts `"https://cdn.example.com"` in front of every url specifiers.
 
 ```js
 import { build } from "@jsenv/core"
