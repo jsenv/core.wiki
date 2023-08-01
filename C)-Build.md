@@ -75,9 +75,9 @@ build "./index.html"
 
 ## 2.1 Entry points
 
-Entry points is an object describing the source files to build. Keys are relative path leading to a source file, value becomes the name of the file inside the build directory.
+Entry points is an object describing the source files to build. Keys are relative path leading to a source file, value becomes the name of the file inside the build directory. It's possible to pass any type of file as entry point: HTML, CSS, JS, ...
 
-The following code is configuring two html files inside entryPoints. Please note it's possible to pass other type of files like CSS or JS.
+The following code is configuring two html files to build:
 
 ```js
 import { build } from "@jsenv/build"
@@ -92,7 +92,7 @@ await build({
 });
 ```
 
-The build directory generated will end up with a file structure similar to:
+The build directory generated will have a file structure similar to:
 
 ```
 dist/
@@ -105,7 +105,7 @@ dist/
   about_after_build.html
 ```
 
-The following code uses `assetsDirectory` to change that structure:
+It's also possible to regroup assets into a dedicated directory using `assetsDirectory` parameter:
 
 ```js
 import { build } from "@jsenv/core"
@@ -130,7 +130,8 @@ dist/
       app.js
     css/
       main.css
-  main.html
+  index_after_build.html
+  about_after_build.html
 ```
 
 ## 2.2 Browser support
