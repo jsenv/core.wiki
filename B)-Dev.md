@@ -1,5 +1,4 @@
-This page documents how jsenv can be used to start a server for source files.  
-This server is meant to be used locally, on your machine.
+This page documents how jsenv can be used to start a server for source files.
 
 Best parts of jsenv dev server:
 
