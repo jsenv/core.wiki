@@ -1,5 +1,3 @@
-# A) Introduction
-
 Welcome in jsenv documentation for users!
 
 This documentation is for people who wants to use jsenv for the first time. Or for people already using it.
