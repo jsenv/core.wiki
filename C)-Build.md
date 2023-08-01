@@ -134,97 +134,7 @@ dist/
   about_after_build.html
 ```
 
-## 2.2 Browser support
-
-By default build generates code compatible with the following browsers:
-
-- Chrome 64+
-- Safari 11.3+
-- Edge 79+
-- Firefox 67+
-- Opera 51+
-- Safari on IOS 12+
-- Samsung Internet 9.2+
-
-All things **part of web standards** for HTML, CSS and JavaScript are transformed accordingly. This includes for instance:
-
-- `<script type="module">`
-- top level `await`
-- import assertions
-- etc...
-
-The browser support can be increased or decreased using `runtimeCompat`:
-
-```diff
-import { build } from "@jsenv/core";
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl:new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./main.html": "index.html",
-  },
-+  runtimeCompat: {
-+    chrome: "55",
-+    edge: "15",
-+    firefox: "52",
-+    safari: "11",
-+  },
-});
-```
-
-Build ensure transformations are performed according to the browser support: if `<script type="module">` can be preserved, they will be.
-
-The maximum compatibility that can be achieved:
-
-- Chrome 7+
-- Safari 5.1+
-- Edge 12+
-- Firefox 2+
-- Opera 12+
-- Safari on IOS 6+
-- Samsung Internet 1+
-
-## 2.3 Same build for all browsers
-
-When `runtimeCompat` contains browsers not supporting `<script type="module"></script>` it is tempting to think the good thing to do is to generate 2 builds and use [`<script nomodule>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-nomodule)<sup>↗</sup>.
-
-<!-- prettier-ignore -->
-```html
-<!-- this is NOT what jsenv does -->
-<script
- type="module"
- src="/dist/main.js"
-></script>
-<script
-  nomodule
-  src="/dist/main.nomodule.js"
-></script>
-```
-
-This has been tried on a big codebase served to a lot of users.
-The result: there is no significant performance impact for users.
-Moreover generating a second set of files has costs:
-
-- Manual tests must be runned also on old browsers
-- Automated tests as well
-- Finally it takes more time to generate the build
-
-For these reasons jsenv generates a single `<script>` tag.
-
-```html
-<!-- this is what jsenv does -->
-<script src="/dist/main.nomodule.js"></script>
-```
-
-> **Note**
-> It's still possible to obtain X set of files by calling `build` multiple times with their own `runtimeCompat` and `buildDirectoryUrl`.
-
-## 2.4 Polyfills
-
-Build does not inject polyfills. If code uses `Promise` and needs to be compatible with browsers that do not support `Promise`, the polyfill must be added. (suggestion: https://polyfill.io<sup>↗</sup>).
-
-## 2.5 Build specifiers
+## 2.2 Build specifiers
 
 Inside build files, url paths is absolute and versioned by default.
 
@@ -244,7 +154,7 @@ import { answer } "/js/file.js?v=16e5f70d";
 console.log(answer);
 ```
 
-### 2.5.1 Versioning
+### 2.2.1 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
@@ -296,7 +206,7 @@ Effect of versioning disabled on a js module:
 + import "/js/file.js"
 ```
 
-### 2.5.2 Base
+### 2.2.2 Base
 
 The code below puts `"https://cdn.example.com"` in front of every url specifiers.
 
@@ -319,6 +229,101 @@ Applied to an import inside a js module it would have the following effect:
 - import "/js/file.js?v=16e5f70d"
 + import "https://cdn.example.com/js/file.js?v=16e5f70d"
 ```
+
+## 2.3 Precise cache invalidation
+
+TODO:
+- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
+
+## 2.4 Browser support
+
+By default build generates code compatible with the following browsers:
+
+- Chrome 64+
+- Safari 11.3+
+- Edge 79+
+- Firefox 67+
+- Opera 51+
+- Safari on IOS 12+
+- Samsung Internet 9.2+
+
+All things **part of web standards** for HTML, CSS and JavaScript are transformed accordingly. This includes for instance:
+
+- `<script type="module">`
+- top level `await`
+- import assertions
+- etc...
+
+The browser support can be increased or decreased using `runtimeCompat`:
+
+```diff
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
++  runtimeCompat: {
++    chrome: "55",
++    edge: "15",
++    firefox: "52",
++    safari: "11",
++  },
+});
+```
+
+Build ensure transformations are performed according to the browser support: if `<script type="module">` can be preserved, they will be.
+
+The maximum compatibility that can be achieved:
+
+- Chrome 7+
+- Safari 5.1+
+- Edge 12+
+- Firefox 2+
+- Opera 12+
+- Safari on IOS 6+
+- Samsung Internet 1+
+
+## 2.5 Same build for all browsers
+
+When `runtimeCompat` contains browsers not supporting `<script type="module"></script>` it is tempting to think the good thing to do is to generate 2 builds and use [`<script nomodule>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-nomodule)<sup>↗</sup>.
+
+<!-- prettier-ignore -->
+```html
+<!-- this is NOT what jsenv does -->
+<script
+ type="module"
+ src="/dist/main.js"
+></script>
+<script
+  nomodule
+  src="/dist/main.nomodule.js"
+></script>
+```
+
+This has been tried on a big codebase served to a lot of users.
+The result: there is no significant performance impact for users.
+Moreover generating a second set of files has costs:
+
+- Manual tests must be runned also on old browsers
+- Automated tests as well
+- Finally it takes more time to generate the build
+
+For these reasons jsenv generates a single `<script>` tag.
+
+```html
+<!-- this is what jsenv does -->
+<script src="/dist/main.nomodule.js"></script>
+```
+
+> **Note**
+> It's still possible to obtain X set of files by calling `build` multiple times with their own `runtimeCompat` and `buildDirectoryUrl`.
+
+## 2.6 Polyfills
+
+Build does not inject polyfills. If code uses `Promise` and needs to be compatible with browsers that do not support `Promise`, the polyfill must be added. (suggestion: https://polyfill.io<sup>↗</sup>).
 
 ## 2.7 bundling
 
@@ -425,22 +430,17 @@ TODO:
 - [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
 - [ ] href use the versioned url
 
-## 2.10 Precise cache invalidation
-
-TODO:
-- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
-
-## 2.11 plugins
+## 2.10 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-## 2.12 Symbiosis with service worker
+## 2.11 Symbiosis with service worker
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
 
-## 2.13 sourcemaps
+## 2.12 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#28-sourcemaps) but default value is `"none"`
 
