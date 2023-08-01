@@ -192,33 +192,9 @@ import { answer } "/js/file.js?v=16e5f70d";
 console.log(answer);
 ```
 
-### 2.5.1 Versioning
+### 2.5.1 Versionin
 
-Versioning can be disabled as follow:
-
-```js
-import { build } from "@jsenv/core"
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl:new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./main.html": "index.html",
-  },
-  versioning: false,
-});
-```
-
-Effect of disabling versioning on a js module:
-
-```diff
-- import "/js/file.js?v=16e5f70d"
-+ import "/js/file.js"
-```
-
-### 2.5.1 versioningMethod
-
-When versioningMethod is not specified, the version is injected as url search param
+When versioning method is not specified, the version is injected as url search param
 
 ```js
 import "/js/file.js?v=16e5f70d"
@@ -239,9 +215,33 @@ await build({
 });
 ```
 
+Effect of `"filename"` versioning method on a js module:
+
 ```diff
 - import "/js/file.js?v=16e5f70d"
 + import "/js/file-16e5f70d.js"
+```
+
+Finally versioning can be disabled as follow:
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
+  versioning: false,
+});
+```
+
+Effect of versioning disabled on a js module:
+
+```diff
+- import "/js/file.js?v=16e5f70d"
++ import "/js/file.js"
 ```
 
 ### 2.5.2 Base
