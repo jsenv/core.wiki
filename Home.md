@@ -1,18 +1,5 @@
 Welcome to jsenv documentation wiki!
 
-| Link                                                             | Description                                            |
-| ---------------------------------------------------------------- | ------------------------------------------------------ |
-| [A) Getting started](A\)-Getting-started)                        | Showcasing jsenv usage in small demos                  |
-| [B) Dev](B\)-Dev)                                                | Start a server for source files                        |
-| [C) Build](C\)-Build)                                            | Generate a build from source files                     |
-| [D) Test](D\)-Test)                                              | Write and execute test files in browser(s)             |
-| [E) Referencing files](E\)-Referencing-files)                    | How to reference files within a file                   |  
-| [F) Features](F\)-Features)                                      | List of features provided by jsenv for convenience     |
-| [G) Jsenv plugins](G\)-Jsenv-plugins)                            | List of official plugins                               |
-| [H) Jsenv plugin API](H\)-Jsenv-plugin-API)                      | Document jsenv plugin API                              |
-| [I) Test in Node.js](I\)-Test-in-Node.js)                        | Write and execute test files in Node.js                |
-| [J) Build in Node.js](J\)-Build-in-Node.js)                      | Generate a build from source files for Node.js         |
-
 <table>
  <tr>
   <td width="2000px" align="right" nowrap>
