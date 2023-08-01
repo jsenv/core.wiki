@@ -176,23 +176,38 @@ Build does not inject polyfills. If code uses `Promise` and needs to be compatib
 
 Inside build files, url paths is absolute and versioned by default.
 
-Example on a js module:
-
-_src/index.js_:
+Example on _src/index.js_:
 
 ```js
-import "./file.js";
+import { answer } from "./file.js";
+
+console.log(answer);
 ```
 
 _dist/index.js_:
 
 ```js
-import "/js/file.js?v=16e5f70d";
+import { answer } "/js/file.js?v=16e5f70d";
+
+console.log(answer);
 ```
 
 ### 2.5.1 Versioning
 
-Versioning can be disabled by passing `versioning:false` to build.
+Versioning can be disabled as follow:
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
+  versioning: false,
+});
+```
 
 Effect of disabling versioning on a js module:
 
@@ -209,16 +224,29 @@ When versioningMethod is not specified, the version is injected as url search pa
 import "/js/file.js?v=16e5f70d"
 ```
 
-When versioningMethod is `"filename"` the version is part of the file name in the build directory.
+The following code configure version to be part of the file name in the build directory instead of being a search param.
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
+  versioningMethod: "filename",
+});
+```
 
 ```diff
 - import "/js/file.js?v=16e5f70d"
 + import "/js/file-16e5f70d.js"
 ```
 
-### 2.5.2 Build url path
+### 2.5.2 Base
 
-It's possible to control build url paths. The code below puts `"https://cdn.example.com"` base in front of every url specifiers.
+It's possible to control build url paths. The code below puts `"https://cdn.example.com"` in front of every url specifiers.
 
 ```js
 import { build } from "@jsenv/core"
@@ -230,7 +258,7 @@ await build({
     "./main.html": "index.html",
   },
   base: "https://cdn.example.com",
-})
+});
 ```
 
 Applied to an import inside a js module it would have the following effect: 
