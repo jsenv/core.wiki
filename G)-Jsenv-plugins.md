@@ -198,10 +198,16 @@ console.log(window.__ENV__);
 It's also possible to inject variables into an HTML file.
 In that case a `<script>` tag is injected into `<head>` as follows:
 
-```html
-<script>
-  window.__ENV__ = "dev";
-</script>
+```diff
+<html>
+  <head>
++    <script>
++      window.__ENV__ = "dev";
++    </script>
+  </head>
+  <body>
+  </body>
+</html>
 ```
 
 ## 4.2 placeholders
