@@ -1,5 +1,14 @@
 This page documents how jsenv can be used to generate an optimized version of source files into a directory.
 
+Best parts of jsenv build:
+
+- Large browser support
+- Compatible with web workers
+- Support inline content and top level await
+- Precise cache invalidation
+- Generated file structure is clean and configurable
+- File concatenation via bundling is easy to configure
+
 # 1. How to build source files
 
 A build will be added to a project with the following file structure:
@@ -23,7 +32,6 @@ project/
     index.html
   package.json
 ```
-
 
 _scripts/build.mjs_:
 
