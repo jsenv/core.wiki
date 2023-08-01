@@ -196,7 +196,7 @@ console.log(window.__ENV__);
 ```
 
 It's also possible to inject variables into an HTML file.
-In that case a `<script>` tag is injected into `<head>` as follows:
+In that case a `<script>` tag is injected into `<head>`:
 
 ```diff
 <html>
@@ -209,6 +209,8 @@ In that case a `<script>` tag is injected into `<head>` as follows:
   </body>
 </html>
 ```
+
+☝️ It means all other script have access to `window.__ENV__`
 
 ## 4.2 placeholders
 
