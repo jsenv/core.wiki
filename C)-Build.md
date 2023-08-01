@@ -285,7 +285,7 @@ TODO:
 
 ## 2.12 sourcemaps
 
-Same as `sourcemaps` in [B) Dev](./B\)-Dev#315-sourcemaps) but default value is `"none"`
+Same as `sourcemaps` in [B) Dev](./B\)-Dev#28-sourcemaps) but default value is `"none"`
 
 # 3. How to serve build files
 
