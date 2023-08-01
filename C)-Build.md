@@ -172,9 +172,27 @@ For these reasons jsenv generates a single `<script>` tag.
 
 Build does not inject polyfills. If code uses `Promise` and needs to be compatible with browsers that do not support `Promise`, the polyfill must be added. (suggestion: https://polyfill.io<sup>↗</sup>).
 
-## 2.5 versioning
+## 2.5 Build specifiers
 
-Boolean controlling if url specifiers are versioned inside build file contents.
+Inside build files, url paths is absolute and versioned by default.
+
+Example on a js module:
+
+_src/index.js_:
+
+```js
+import "./file.js";
+```
+
+_dist/index.js_:
+
+```js
+import "/js/file.js?v=16e5f70d";
+```
+
+### 2.5.1 Versioning
+
+Versioning can be disabled by passing `versioning:false` to build.
 
 Effect of disabling versioning on a js module:
 
@@ -196,6 +214,30 @@ When versioningMethod is `"filename"` the version is part of the file name in th
 ```diff
 - import "/js/file.js?v=16e5f70d"
 + import "/js/file-16e5f70d.js"
+```
+
+### 2.5.2 Build url path
+
+It's possible to control build url paths. The code below puts `"https://cdn.example.com"` base in front of every url specifiers.
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
+  base: "https://cdn.example.com",
+})
+```
+
+Applied to an import inside a js module it would have the following effect: 
+
+```diff
+- import "/js/file.js?v=16e5f70d"
++ import "https://cdn.example.com/js/file.js?v=16e5f70d"
 ```
 
 ## 2.6 Build directory structure
@@ -240,18 +282,7 @@ dist/
   main.html
 ```
 
-## 2.7 base
-
-A string used to prefix all asset url specifiers.
-
-Using `base: "https://cdn.example.com"` puts base in front of every url specifiers. Applied to an import inside a js module it would have the following effect: 
-
-```diff
-- import "/js/file.js"
-+ import "https://cdn.example.com/js/file.js"
-```
-
-## 2.8 bundling
+## 2.7 bundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 
@@ -282,7 +313,7 @@ await build({
 
 Or pass `bundling: false` to disable bundling entirely.
 
-### 2.8.1 Js module chunks
+### 2.7.1 Js module chunks
 
 `chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
@@ -310,7 +341,7 @@ await build({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-## 2.9 minification
+## 2.8 minification
 
 Minification decreases file size.
 
@@ -347,7 +378,7 @@ await build({
 
 Or pass `minification: false` to disable minification entirely.
 
-## 2.10 Resource hints
+## 2.9 Resource hints
 
 TODO:
 - [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
@@ -356,22 +387,22 @@ TODO:
 - [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
 - [ ] href use the versioned url
 
-## 2.11 Precise cache invalidation
+## 2.10 Precise cache invalidation
 
 TODO:
 - [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
 
-## 2.12 plugins
+## 2.11 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-## 2.13 Symbiosis with service worker
+## 2.12 Symbiosis with service worker
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
 
-## 2.14 sourcemaps
+## 2.13 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#28-sourcemaps) but default value is `"none"`
 
