@@ -55,10 +55,10 @@ The following commands can be used to skip the prompt
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="E)-Referencing-files">< E) Referencing files</a>
+   <a href="G)-Jsenv-plugins">< G) Jsenv plugins</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
+   <a href="I)-Test-in-Node.js">> I) Test in Node.js</a>
   </td>
  </tr>
 <table>
