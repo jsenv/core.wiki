@@ -84,7 +84,7 @@ npm run test
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="Home">< Home</a>
+   <a href="https://github.com/jsenv/core#jsenvcore-">< Main documentation</a>
   </td>
   <td width="2000px" align="right" nowrap>
    <a href="B)-Dev">> B) Dev</a>
