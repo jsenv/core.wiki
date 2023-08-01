@@ -75,12 +75,63 @@ build "./index.html"
 
 ## 2.1 Entry points
 
-TODO:
-- [ ] Explain entryPoints parameter.
-  - There can be many
-  - Used to decide name of files in dist directory
-  - Entry point is usually HTML but it can be js, css, svg, ...
-  - "Object describing project entry points. Keys are relative path leading to files, values becomes the name of the file inside the build directory."
+Entry points is an object describing the source files to build. Keys are relative path leading to a source file, value becomes the name of the file inside the build directory.
+
+The following code is configuring two html files inside entryPoints. Please note it's possible to pass other type of files like CSS or JS.
+
+```js
+import { build } from "@jsenv/build"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index_after_build.html",
+    "./about.html": "about_after_build.html",
+  },
+});
+```
+
+The build directory generated will end up with a file structure similar to:
+
+```
+dist/
+  js/
+    main.js
+    app.js
+  css/
+    main.css
+  index_after_build.html
+  about_after_build.html
+```
+
+The following code uses `assetsDirectory` to change that structure:
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  },
+  assetsDirectory: "assets/",
+})
+```
+
+Resulting in the following structure in the build directory:
+
+```
+dist/
+  assets/
+    js/
+      main.js
+      app.js
+    css/
+      main.css
+  main.html
+```
 
 ## 2.2 Browser support
 
@@ -266,48 +317,6 @@ Applied to an import inside a js module it would have the following effect:
 ```diff
 - import "/js/file.js?v=16e5f70d"
 + import "https://cdn.example.com/js/file.js?v=16e5f70d"
-```
-
-## 2.6 Build directory structure
-
-For a build directory named "dist" a typical build end up with a file structure similar to:
-
-```
-dist/
-  js/
-    main.js
-    app.js
-  css/
-    main.css
-  main.html
-```
-
-The following code uses `assetsDirectory` to change that structure:
-
-```js
-import { build } from "@jsenv/core"
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./index.html": "index.html"
-  },
-  assetsDirectory: "assets/",
-})
-```
-
-Resulting in the following structure in the build directory:
-
-```
-dist/
-  assets/
-    js/
-      main.js
-      app.js
-    css/
-      main.css
-  main.html
 ```
 
 ## 2.7 bundling
