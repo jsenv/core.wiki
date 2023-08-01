@@ -201,9 +201,9 @@ In that case a `<script>` tag is injected into `<head>` as follows:
 ```diff
 <html>
   <head>
-+    <script>
-+      window.__ENV__ = "dev";
-+    </script>
++   <script>
++     window.__ENV__ = "dev";
++   </script>
   </head>
   <body>
   </body>
