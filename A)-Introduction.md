@@ -11,7 +11,7 @@ The scope of jsenv is the set of things it is meant to do:
 - build source files for production
 - start a server for build files
 
-Using Jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy. It also means less tools to use and to maintain.
+Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy. It also means less tools to use and to maintain.
 
 # 2. Standard
 
