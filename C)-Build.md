@@ -192,7 +192,7 @@ import { answer } "/js/file.js?v=16e5f70d";
 console.log(answer);
 ```
 
-### 2.5.1 Versionin
+### 2.5.1 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
