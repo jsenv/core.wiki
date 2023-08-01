@@ -492,7 +492,7 @@ await startDevServer({
    <a href="F)-Features">< F) Features</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Jsenv-plugin-API">> H) Demo</a>
+   <a href="H)-Demo">> H) Demo</a>
   </td>
  </tr>
 <table>
