@@ -51,3 +51,14 @@ The following commands can be used to skip the prompt
 | `npm create jsenv@latest -- --web-react`    |
 | `npm create jsenv@latest -- --node-package` |
 -->
+
+<table>
+ <tr>
+  <td width="2000px" align="left" nowrap>
+   <a href="E)-Referencing-files">< E) Referencing files</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
+  </td>
+ </tr>
+<table>
