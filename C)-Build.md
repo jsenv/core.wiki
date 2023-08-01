@@ -255,7 +255,7 @@ Using `base: "https://cdn.example.com"` puts base in front of every url specifie
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 
-The bundler used under the hood is described in the table below:
+The bundlers used under the hood are described in the table below:
 
 | File type | bundler used under the hood                                                |
 | --------- | -------------------------------------------------------------------------- |
@@ -282,7 +282,7 @@ await build({
 
 Or pass `bundling: false` to disable bundling entirely.
 
-### 3.1.1 Js module chunks
+### 2.6.1 Js module chunks
 
 `chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
@@ -344,6 +344,8 @@ await build({
   },
 });
 ```
+
+Or pass `minification: false` to disable minification entirely.
 
 ## 2.8 Resource hints
 
