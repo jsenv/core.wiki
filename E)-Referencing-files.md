@@ -11,7 +11,7 @@ It's recommended to prefer leading slash instead of `"../"`:
 
 ```diff
 -  background-image: url(../../logo.png);
-+  background-image: url(/src/logo.png);
++  background-image: url(/logo.png);
 ```
 
 - :+1: create consistent specifiers
