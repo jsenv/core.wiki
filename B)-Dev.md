@@ -1,6 +1,12 @@
 This page documents how jsenv can be used to start a server for source files.  
-This server is meant to be used locally, on your machine.  
-It reloads the page when a file is saved and provides many other features to help during development.
+This server is meant to be used locally, on your machine.
+
+Best parts of jsenv dev server:
+
+- Support any directory structure, allowing to put **all** source files into their own directory
+- Can serve any number of html files, you are not limited to a single _index.html_.
+- The code served is compatible with main browsers of the market, even old versions
+- Instruct browser to autoreload when a file is saved, with support for hot reloading
 
 # 1. How to start dev server
 
@@ -27,7 +33,7 @@ project/
 _src/index.html_:
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title>Title</title>
@@ -44,11 +50,11 @@ _src/index.html_:
 _scripts/dev.mjs_:
 
 ```js
-import { startDevServer } from "@jsenv/core"
+import { startDevServer } from "@jsenv/core";
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-})
+});
 ```
 
 Before starting dev server, install dependencies with the following command:
@@ -75,13 +81,50 @@ It will display the following output in the terminal:
 
 # 2. Features
 
-## 2.1 Root url equivalence
+## 2.1 Directory structure agnostic
 
-`/` is equivalent to `/index.html` as shown  by the following screenshots: 
+The dev server is compatible with _any_ directory structure, it does not assume anything.
+However it's recommended to have a directory dedicated to source files.
 
-`http://localhost:3456`                                  | `http://localhost:3456/index.html`
--------------------------------------------------------- | -----------------------------------
-![Title 2023-05-22 15-49-52](https://github.com/jsenv/core/assets/443639/c3753332-347c-45a4-af0a-78ad3d426973) | ![Title 2023-05-22 15-50-42](https://github.com/jsenv/core/assets/443639/351d7a19-5aee-48cd-b915-69880c6328b4)
+**Not ideal**: source files are mixed with other files
+
+```
+project/
+  index.html
+  package.json
+```
+
+**Better**: source files have their own directory
+
+```
+project/
+  src/
+    index.html
+  package.json
+```
+
+## 2.2 Root url equivalence
+
+`/` is equivalent to `/index.html` as shown by the following screenshots:
+
+<table>
+  <tr>
+    <th width="50%">
+      http://localhost:3456
+    </th>
+    <th>
+      http://localhost:3456/index.html
+    </th>
+  </tr>
+  <tr>
+    <td>
+      <img alt="title" src="./assets/dev_root_url.png" />
+    </td>
+    <td>
+      <img alt="title" src="./assets/dev_root_url_2.png" />
+    </td>
+  </tr>
+</table>
 
 The file served at `/` can be configured with `sourceMainFilePath`:
 
@@ -94,13 +137,19 @@ await startDevServer({
 });
 ```
 
-## 2.2 ribbon
+## 2.3 ribbon
 
-When a project has a server for build files it becomes hard to tell if a browser is displaying source files or build files. To differentiate them, one have to look at the url and know that server for source files is started on port `3456` and server for build files on `9779`:
+When a project has a server for build files it becomes hard to tell if a browser is displaying source files or build files.
 
-build server                               | dev server
------------------------------------------- | -----------------------------
-![title](https://github.com/jsenv/core/assets/443639/2b9c81f8-38be-424c-9fd9-6b64b9c061fe) | ![title](https://github.com/jsenv/core/assets/443639/a53b76db-9124-421f-a942-2d01a00d1d27)
+To differentiate them, one have to:
+
+1. look at the url
+2. check the port
+3. know which port belongs to which server
+
+| dev server                                                                                 | build server                                                                               |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| ![title](https://github.com/jsenv/core/assets/443639/2b9c81f8-38be-424c-9fd9-6b64b9c061fe) | ![title](https://github.com/jsenv/core/assets/443639/a53b76db-9124-421f-a942-2d01a00d1d27) |
 
 To avoid potential confusion jsenv dev server is injecting a visual marker into HTML files:
 
@@ -117,7 +166,7 @@ await startDevServer({
 });
 ```
 
-## 2.3 Error overlay
+## 2.4 Error overlay
 
 The error overlay is a visual element displayed when there is an error:
 
@@ -128,7 +177,7 @@ It complements error(s) displayed in browser devtools. Error overlay exists beca
 The following HTML was used to produce the error (it tries to load _main.js_ but the file does not exists):
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title>Title</title>
@@ -143,7 +192,7 @@ The following HTML was used to produce the error (it tries to load _main.js_ but
 </html>
 ```
 
-Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/0bc86149826da9b69ac6c90c3911de033087f68f/tests/dev_server/errors/sceenshots) for more examples.
+Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/942eea0c9bb6d531e85f22256f8b787ad5036a7a/tests/dev_server/errors/sceenshots) for more examples.
 
 Error overlay can be disabled as follow:
 
@@ -162,19 +211,34 @@ In that case opening the same HTML file does not display error overlay. So devto
 
 ![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
 
-## 2.4 autoreload
+## 2.5 Browser support
+
+The following browsers can be used to open files served by the dev server:
+
+- Chrome 64+
+- Safari 11.3+
+- Edge 79+
+- Firefox 67+
+- Opera 51+
+- Safari on IOS 12+
+- Samsung Internet 9.2+
+
+☝️ An other browser or an older version will likely fail to properly execute the code.
+
+## 2.6 Autoreload
 
 When a file is saved jsenv apply changes in all browser connected to the dev server.  
 Some changes can be applied without reloading the page, others will reload the page.
 
-TODO: 
+TODO:
+
 - [ ] Explain what is "partial reload" + when it can be used (css for instance)
 - [ ] screenshots
 - [ ] explain `import.meta.hot` to unlock partial reload on js
-- [ ] Explain what is "full reload" + when it is used 
+- [ ] Explain what is "full reload" + when it is used
 - [ ] screenshots
 
-### 2.4.1 Configure autoreload
+### 2.6.1 Configure autoreload
 
 By default the following files can trigger a reload:
 
@@ -196,11 +260,11 @@ await startDevServer({
   sourceFilesConfig: {
     "./**/*.js": true,
     "./**/*.css": false,
-  }
+  },
 });
 ```
 
-### 2.4.2 Disable autoreload
+### 2.6.2 Disable autoreload
 
 ```js
 import { startDevServer } from "@jsenv/core";
@@ -211,7 +275,7 @@ await startDevServer({
 });
 ```
 
-## 2.5 Compatibility with other frameworks
+## 2.7 Compatibility with frameworks
 
 Dev server capabilities can be enhanced using `plugins`.  
 The following code would allow to use react and jsx in source files:
@@ -222,17 +286,15 @@ import { jsenvPluginReact } from "@jsenv/plugin-react";
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  plugins: [
-    jsenvPluginReact()
-  ],
+  plugins: [jsenvPluginReact()],
 });
 ```
 
-See the list of plugins in [G) Jsenv plugins](G\)-Jsenv-plugins)
+See the list of plugins in [G) Jsenv plugins](<G)-Jsenv-plugins>)
 
-## 2.6 sourcemaps
+## 2.8 sourcemaps
 
-Dev server generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values: 
+Dev server generates source mappings and puts a comment into the generated files to let browser remap to original file contents. This behaviour can be configured with `sourcemaps` using one of the following values:
 
 | Value      | Description                                                                    |
 | ---------- | ------------------------------------------------------------------------------ |
@@ -242,7 +304,7 @@ Dev server generates source mappings and puts a comment into the generated files
 
 The default value is `"inline"`
 
-## 2.7 port
+## 2.9 port
 
 The default port listened is `3456`. It can be configured as shown below:
 
@@ -255,7 +317,7 @@ await startDevServer({
 });
 ```
 
-## 2.8 https
+## 2.10 https
 
 ```js
 import { startDevServer } from "@jsenv/core";
@@ -264,31 +326,18 @@ await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   https: {
     certificate: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----",
-    privateKey: "-----BEGIN RSA PRIVATE KEY-----...'-----END RSA PRIVATE KEY-----",
+    privateKey:
+      "-----BEGIN RSA PRIVATE KEY-----...'-----END RSA PRIVATE KEY-----",
   },
 });
 ```
 
 ☝️ The code above does not show the real value for `certificate` and `privateKey`. Usually these value are read from files generated by ssl commands. It's also possible to use [@jsenv/https-local](https://github.com/jsenv/https-local)<sup>↗</sup> to generate certificate and privateKey programmatically.
 
-## 2.9 Browser support
-
-The following browsers can be used to open files served by the dev server:
-
-- Chrome 64+        
-- Safari 11.3+     
-- Edge 79+       
-- Firefox 67+       
-- Opera 51+       
-- Safari on IOS 12+       
-- Samsung Internet 9.2+      
-
-☝️ An other browser or an older version will likely fail to properly execute the code.
-
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="A)-Getting started">< A) Getting started</a>
+   <a href="A)-Introduction">< A) Introduction</a>
   </td>
   <td width="2000px" align="right" nowrap>
    <a href="C)-Build">> C) Build</a>
