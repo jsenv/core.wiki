@@ -1,6 +1,6 @@
 Welcome in jsenv documentation for users!
 
-This documentation purpose is to help to discover and use jsenv.
+This documentation explains how to use jsenv.
 
 # 1. Scope
 
