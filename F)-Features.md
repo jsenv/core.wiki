@@ -242,10 +242,10 @@ Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="F)-Assets-and-workers">< F) Assets and workers</a>
+   <a href="E)-Referencing-files">< E) Referencing files</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-NPM-package">> H) NPM package</a>
+   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
   </td>
  </tr>
 <table>
