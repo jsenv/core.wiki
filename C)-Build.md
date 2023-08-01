@@ -87,7 +87,7 @@ dist/
   index.html
 ```
 
-## 2.1.1 Entry points
+### 2.1.1 Entry points
 
 Entry points is an object describing the source files to build. Keys are relative path leading to a source file, value becomes the name of the file inside the build directory. It's possible to pass any type of file as entry point: HTML, CSS, JS, ...
 
