@@ -2,11 +2,11 @@ This page documents how jsenv can be used to generate an optimized version of so
 
 Best parts of jsenv build:
 
+- Generated file structure is clean and configurable
+- Precise cache invalidation
 - Large browser support
 - Compatible with web workers
 - Support inline content and top level await
-- Precise cache invalidation
-- Generated file structure is clean and configurable
 - File concatenation via bundling is easy to configure
 
 # 1. How to build source files
