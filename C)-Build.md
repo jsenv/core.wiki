@@ -450,7 +450,39 @@ If something in the `runtimeCompat` configured for the build does not support im
 
 ## 2.7 Resource hints
 
-### 2.7.1 Useless hint removal
+If source file contains resource hints, they are updated by the build to reflect the state of the files after build.
+In some situations build will inject resource hints and remove useless ones.
+
+### 2.7.2 Resource hint injection
+
+In a project with the following file structure
+
+```
+project/
+ src/
+   boot.js
+   app.js
+   index.html
+   ...many js files...
+```
+
+With _index.html_ preloading _boot.js_ and _app.js_:
+
+```html
+<link rel="preload" href="./boot.js" as="script" crossorigin="" />
+<link rel="preload" href="./app.js" as="script" crossorigin="" />
+```
+
+During build, code shared by _boot.js_ and _app.js_ might be put into an intermediate file to improve code reuse.
+In that case build will inject a preload link to that new file introduced during build:
+
+```html
+<link rel="preload" href="/js/boot.js?v=12345678" as="script" crossorigin="" />
+<link rel="preload" href="/js/generated.js?v=12367845" as="script" crossorigin="" />
+<link rel="preload" href="/js/app.js?v=87654321" as="script" crossorigin="" />
+```
+
+### 2.7.1 Resource hint removal
 
 ```html
 <link rel="preload" href="./main.js" as="script" crossorigin="" />
@@ -471,13 +503,6 @@ A similar warning is logger whenever a file is no longer needed after build (lik
 ```
 
 Here again, remove the resource hint from the html file as it becomes useless after build.
-
-TODO:
-- [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
-- [ ] if file is bundled, resource hint is removed + a warning is logged (show example with source code + terminal output)
-- [ ] if there is useless resource hint(s), warning as well in the console (show example with source code + terminal output)
-- [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
-- [ ] href use the versioned url
 
 ## 2.8 plugins
 
