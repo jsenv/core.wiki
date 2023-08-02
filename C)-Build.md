@@ -191,7 +191,7 @@ await build({
 });
 ```
 
-Effect of `"filename"` versioning method on a js module:
+Effect of `"filename"` versioning method:
 
 ```diff
 - <script type="module" src="/js/main.js?v=16e5f70d"></script>
@@ -213,7 +213,7 @@ await build({
 });
 ```
 
-Effect of versioning disabled on a js module:
+Effect of versioning disabled:
 
 ```diff
 - <script type="module" src="/js/main.js?v=16e5f70d"></script>
