@@ -450,6 +450,28 @@ If something in the `runtimeCompat` configured for the build does not support im
 
 ## 2.7 Resource hints
 
+### 2.7.1 Useless hint removal
+
+```html
+<link rel="preload" href="./main.js" as="script" crossorigin="" />
+```
+
+☝️ Assuming nothing else in the code is referencing "main.js", the following warning is logged during build
+
+```console
+⚠ remove resource hint because cannot find "file:///demo/main.js" in the graph
+```
+
+To remove this warning, remove the resource hint from the html file.
+
+A similar warning is logger whenever a file is no longer needed after build (like when the file is bundled into an other). In that case the warning is a bit different
+
+```console
+⚠ remove resource hint on "file:///demo/main.js" because it was bundled
+```
+
+Here again, remove the resource hint from the html file as it becomes useless after build.
+
 TODO:
 - [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
 - [ ] if file is bundled, resource hint is removed + a warning is logged (show example with source code + terminal output)
