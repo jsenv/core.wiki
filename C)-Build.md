@@ -13,7 +13,9 @@ Best parts of jsenv build:
 
 # 1. How to build source files
 
-A build will be added to a project with the following file structure:
+This section shows how to build project source files using jsenv.
+
+## 1.1 Project file structure
 
 <pre>
 project/
@@ -45,9 +47,11 @@ await build({
   buildDirectoryUrl: new URL("../dist/", import.meta.url),
   entryPoints: {
     "./index.html": "index.html"
-  }
+  },
 });
 ```
+
+## 1.2 Generating a build
 
 Before generating a build, install dependencies with the following command:
 
