@@ -451,7 +451,7 @@ If something in the `runtimeCompat` configured for the build does not support im
 ## 2.7 Resource hints
 
 If source file contains resource hints, they are updated by the build to reflect the state of the files after build.
-In some situations build will inject resource hints and remove useless ones.
+In some situations build will also inject resource hints and/or remove useless ones.
 
 ### 2.7.2 Resource hint injection
 
