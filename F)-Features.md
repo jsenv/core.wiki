@@ -96,6 +96,99 @@ await build({
 });
 ```
 
+# 2. Injection
+
+## 2.1 globals
+
+Inject JS globals into HTML or JS file contents.
+
+```console
+npm i --save-dev @jsenv/plugin-globals
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginGlobals } from "@jsenv/plugin-globals";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  plugins: [
+    jsenvPluginGlobals({
+      "./main.js": (urlInfo, context) => {
+        return { __ENV__: context.dev ? "dev" : "build" }
+      },
+    }),
+  ],
+});
+```
+
+Assuming `"main.js"` content is the following:
+
+```js
+console.log(window.__ENV__);
+```
+
+The plugin would transform file content as follows:
+
+```diff
++ window.__ENV__ = "dev";
+console.log(window.__ENV__);
+```
+
+It's also possible to inject variables into an HTML file.
+In that case a `<script>` tag is injected into `<head>`:
+
+```diff
+<html>
+  <head>
++   <script>
++     window.__ENV__ = "dev";
++   </script>
+  </head>
+  <body>
+  </body>
+</html>
+```
+
+☝️ This way all other script have access to `window.__ENV__`
+
+## 2.2 placeholders
+
+Replace placeholders declared in file contents.
+
+```console
+npm i --save-dev @jsenv/plugin-placeholders
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  plugins: [
+    jsenvPluginPlaceholders({
+      "./main.js": (urlInfo, context) => {
+        return { __ENV__: context.dev ? "dev" : "build" }
+      },
+    }),
+  ],
+});
+```
+
+Assuming `"main.js"` content is the following:
+
+```js
+console.log(__ENV__);
+```
+
+The plugin would transform file content as follows:
+
+```diff
+- console.log(__ENV__);
++ console.log("dev");
+```
+
 # 3. Importing UMD
 
 UMD stands for Universal Module Definition. For a detailed explanation go to [What are UMD modules?](https://jameshfisher.com/2020/10/04/what-are-umd-modules/)<sup>↗</sup>.
