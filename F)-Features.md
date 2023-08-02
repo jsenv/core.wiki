@@ -267,7 +267,7 @@ Inlining can also be used to inline code written as js module:
 
 Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic)
 
-# 3. Importing UMD
+# 6. Importing UMD
 
 UMD stands for Universal Module Definition. For a detailed explanation go to [What are UMD modules?](https://jameshfisher.com/2020/10/04/what-are-umd-modules/)<sup>↗</sup>.
 
@@ -295,7 +295,7 @@ import "hls.js?as_js_module";
 window.Hls;
 ```
 
-# 4. Importing CommonJs
+# 7. Importing CommonJs
 
 Let's see what happens if we try to execute code using CommonJs in a browser.
 
@@ -332,6 +332,10 @@ Uncaught ReferenceError: module is not defined
 
 Obviously.  
 And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Jsenv plugins#commonjs](G\)-Jsenv-plugins#41-commonjs).
+
+# 8. Importing js classic
+
+TODO
 
 <table>
  <tr>
