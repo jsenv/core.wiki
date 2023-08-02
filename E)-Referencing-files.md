@@ -232,7 +232,7 @@ console.log(text);
 
 # 5. JS classic
 
-`document.currentScript.src` can be used as substitute of `import.meta.url` when js is executed by `<script></script>`.
+When js is executed by `<script></script>`, `import.meta.url` is not available. In that case `document.currentScript.src` can be used as a substitute
 
 ```html
 <script src="./file.js"></script>
@@ -248,7 +248,7 @@ img.src = imageUrl;
 document.body.appendChild(img);
 ```
 
-Finally when js is inline into html, use `window.location` instead of `document.currentScript.src`.
+Finally when js is inline into `<script>` inside html, use `window.location` instead of `document.currentScript.src`.
 
 ```diff
 <script>
