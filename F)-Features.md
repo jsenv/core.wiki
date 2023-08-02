@@ -110,97 +110,68 @@ else {
 }
 ```
 
-# 4. Injection
+# 4. Injections
 
-## 4.1 globals
+Jsenv can inject code in your files during dev and build. This can be used to inject variables in some file contents.
 
-Inject JS globals into HTML or JS file contents.
-
-```console
-npm i --save-dev @jsenv/plugin-globals
-```
+Assuming you have a file _main.js_ with the following content: 
 
 ```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginGlobals } from "@jsenv/plugin-globals";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  plugins: [
-    jsenvPluginGlobals({
-      "./main.js": (urlInfo, context) => {
-        return { __ENV__: context.dev ? "dev" : "build" }
-      },
-    }),
-  ],
-});
-```
-
-Assuming `"main.js"` content is the following:
-
-```js
+// eslint-disable-next-line no-undef
+window.__ENV__ = __ENV__;
 console.log(window.__ENV__);
 ```
 
-The plugin would transform file content as follows:
+Code below would replace "__ENV__" inside _main.js_ during dev and build.
 
 ```diff
+import { startDevServer } from "@jsenv/core";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
++ injections: {
++   "./main.js": () => {
++     return { __ENV__: "dev" }
++ },
+});
+
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: { "./main.html": "main.html" },
++ injections: {
++   "./main.js": () => {
++     return { __ENV__: "build" };
++ },
+});
+```
+
+During dev:
+
+```diff
+// eslint-disable-next-line no-undef
 + window.__ENV__ = "dev";
 console.log(window.__ENV__);
 ```
 
-It's also possible to inject variables into an HTML file.
-In that case a `<script>` tag is injected into `<head>`:
+During build:
 
 ```diff
-<html>
-  <head>
-+   <script>
-+     window.__ENV__ = "dev";
-+   </script>
-  </head>
-  <body>
-  </body>
-</html>
+// eslint-disable-next-line no-undef
++ window.__ENV__ = "build";
+console.log(window.__ENV__);
 ```
 
-☝️ This way all other script have access to `window.__ENV__`
-
-## 4.2 placeholders
-
-Replace placeholders declared in file contents.
-
-```console
-npm i --save-dev @jsenv/plugin-placeholders
-```
+You might want to put all injection logic into a single function, it's possible to influence the value to inject using `urlInfo` as show below:
 
 ```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  plugins: [
-    jsenvPluginPlaceholders({
-      "./main.js": (urlInfo, context) => {
-        return { __ENV__: context.dev ? "dev" : "build" }
-      },
-    }),
-  ],
-});
-```
-
-Assuming `"main.js"` content is the following:
-
-```js
-console.log(__ENV__);
-```
-
-The plugin would transform file content as follows:
-
-```diff
-- console.log(__ENV__);
-+ console.log("dev");
+injections: {
+  "./main.js": (urlInfo) => {
+    return { __ENV__: urlInfo.context.dev ? "dev": "build" };
+  },
+},
 ```
 
 # 5. Inlining
