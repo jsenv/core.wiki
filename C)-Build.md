@@ -120,6 +120,8 @@ await build({
 
 Build ensure transformations are performed according to the browser support: if `<script type="module">` can be preserved, they will be.
 
+### 2.1.1 Maximal browser support
+
 The maximum compatibility that can be achieved:
 
 - Chrome 7+
