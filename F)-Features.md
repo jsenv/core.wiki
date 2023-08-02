@@ -114,7 +114,7 @@ else {
 
 Jsenv can inject variables in file contents.
 
-Assuming you have a file _main.js_ with the following content: 
+For a file _main.js_ with the following content: 
 
 ```js
 // eslint-disable-next-line no-undef
@@ -122,7 +122,7 @@ window.__ENV__ = __ENV__;
 console.log(window.__ENV__);
 ```
 
-Code below replaces `__ENV__` inside _main.js_ during dev.
+Code below replaces `__ENV__` inside _main.js_ during dev before serving it to the browser.
 
 ```diff
 import { startDevServer } from "@jsenv/core";
@@ -135,6 +135,8 @@ await startDevServer({
 + },
 });
 ```
+
+The browser will see the following file content:
 
 ```diff
 // eslint-disable-next-line no-undef
@@ -157,6 +159,8 @@ await build({
 + },
 });
 ```
+
+The build file content:
 
 ```diff
 // eslint-disable-next-line no-undef
@@ -195,6 +199,19 @@ await build({
   entryPoints: { "./main.html": "main.html" },
   injections: getInjections(),
 });
+```
+
+Finally the function can be async:
+
+```js
+export const getInjections = () => {
+  return {
+    "./main.js": async (urlInfo) => {
+      const value = await Promise.resolve("toto");
+      return { __ENV__: value };
+    },
+  };
+};
 ```
 
 # 5. Inlining
