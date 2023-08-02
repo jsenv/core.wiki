@@ -67,7 +67,7 @@ _src/sum.test.html_
 </html>
 ```
 
-# 1.3 Executing tests
+## 1.3 Executing tests
 
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
@@ -132,7 +132,7 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-# 1.4 Executing a single test
+## 1.4 Executing a single test
 
 In a real project there would be many test files in the file structure:
 
