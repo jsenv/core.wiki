@@ -85,7 +85,7 @@ It will display the following output in the terminal:
 
 ## 2.1 Browser support
 
-Dev server support a large set of browsers, even if during dev you will likely use a very recent browser.
+Dev server support a large set of browsers (even if during dev you will likely use a very recent browser):
 
 - Chrome 64+
 - Safari 11.3+
@@ -95,7 +95,7 @@ Dev server support a large set of browsers, even if during dev you will likely u
 - Safari on IOS 12+
 - Samsung Internet 9.2+
 
-The build can [extend the browser support](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>)
+The build can [extend the browser support](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>) even further.
 
 ## 2.2 Directory structure agnostic
 
