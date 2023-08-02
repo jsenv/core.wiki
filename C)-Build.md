@@ -2,12 +2,14 @@ This page documents how jsenv can be used to generate an optimized version of so
 
 Best parts of jsenv build:
 
-- Generated file structure is clean and configurable
 - Precise cache invalidation
 - Large browser support
-- Compatible with web workers
-- Support inline content and top level await
-- File concatenation via bundling is easy to configure
+- Full support and usage of feature related to js modules
+  - `<script type="importmap">`
+  - `import.meta.url`, `import.meta.resolve`
+  - top level await
+  - worker type module
+- Automatic fallback from js module to js classic
 
 # 1. How to build source files
 
