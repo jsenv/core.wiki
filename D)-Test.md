@@ -8,6 +8,8 @@ Best parts of jsenv tests:
  
 # 1. How to write and execute tests
 
+This section shows how to write a test for a source file and execute it using jsenv.
+
 ## 1.1 File structure
 
 Let's write a test for _sum.js_:
