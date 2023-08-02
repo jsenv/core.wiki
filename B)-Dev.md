@@ -85,8 +85,7 @@ It will display the following output in the terminal:
 
 ## 2.1 Browser support
 
-During dev, 99% of the time you will use the latest browser version.  
-That being said jsenv dev server support a large set of browsers:
+Dev server support a large set of browsers, even if during dev you will likely use a very recent browser.
 
 - Chrome 64+
 - Safari 11.3+
@@ -96,7 +95,7 @@ That being said jsenv dev server support a large set of browsers:
 - Safari on IOS 12+
 - Samsung Internet 9.2+
 
-This browser support is the one during dev, it's possible to obtain an [extended browser support after build](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>)
+The build can [extend the browser support](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>)
 
 ## 2.2 Directory structure agnostic
 
