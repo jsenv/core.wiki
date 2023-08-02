@@ -49,7 +49,7 @@ project/
 node ./scripts/dev.mjs
 ```
 
-In general it's recommended to run these commands via NPM. To achieve this, commands can be aliased in _package.json_:
+In general it's recommended to run these commands via NPM. To achieve this, commands are aliased in _package.json_:
 
 ```json
 "scripts": {
