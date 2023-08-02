@@ -36,8 +36,6 @@ _src/index.html_:
 </html>
 ```
 
-## 1.2 Adding the server
-
 Adding the dev server have the following impacts on the file structure:
 
 ```diff
@@ -59,7 +57,7 @@ await startDevServer({
 });
 ```
 
-## 1.3 Starting the server
+## 1.2 Starting the server
 
 Before starting the server, install dependencies with the following command:
 
