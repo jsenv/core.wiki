@@ -252,8 +252,8 @@ Beware in case js is inline into `<script>` inside html because `document.curren
 
 ```diff
 <script>
-  - const jsonUrl = new URL("./data.json", document.currentScript.src);
-  + const jsonUrl = new URL('./file.json', window.location);
+-   const jsonUrl = new URL("./data.json", document.currentScript.src);
++   const jsonUrl = new URL('./file.json', window.location);
 </script>
 ```
 
