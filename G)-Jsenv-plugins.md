@@ -158,98 +158,7 @@ There is no plugin specific to build for now.
 
 # 4. Transversal plugins
 
-## 4.1 globals
-
-Inject JS globals into HTML or JS file contents.
-
-```console
-npm i --save-dev @jsenv/plugin-globals
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginGlobals } from "@jsenv/plugin-globals";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  plugins: [
-    jsenvPluginGlobals({
-      "./main.js": (urlInfo, context) => {
-        return { __ENV__: context.dev ? "dev" : "build" }
-      },
-    }),
-  ],
-});
-```
-
-Assuming `"main.js"` content is the following:
-
-```js
-console.log(window.__ENV__);
-```
-
-The plugin would transform file content as follows:
-
-```diff
-+ window.__ENV__ = "dev";
-console.log(window.__ENV__);
-```
-
-It's also possible to inject variables into an HTML file.
-In that case a `<script>` tag is injected into `<head>`:
-
-```diff
-<html>
-  <head>
-+   <script>
-+     window.__ENV__ = "dev";
-+   </script>
-  </head>
-  <body>
-  </body>
-</html>
-```
-
-☝️ This way all other script have access to `window.__ENV__`
-
-## 4.2 placeholders
-
-Replace placeholders declared in file contents.
-
-```console
-npm i --save-dev @jsenv/plugin-placeholders
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginPlaceholders } from "@jsenv/plugin-placeholders";
-
-await startDevServer({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  plugins: [
-    jsenvPluginPlaceholders({
-      "./main.js": (urlInfo, context) => {
-        return { __ENV__: context.dev ? "dev" : "build" }
-      },
-    }),
-  ],
-});
-```
-
-Assuming `"main.js"` content is the following:
-
-```js
-console.log(__ENV__);
-```
-
-The plugin would transform file content as follows:
-
-```diff
-- console.log(__ENV__);
-+ console.log("dev");
-```
-
-## 4.3 commonjs 
+## 4.1 commonjs 
 
 Transform file content written in commonjs into js modules. 
 
@@ -295,7 +204,7 @@ jsenvPluginCommonJs({
 });
 ```
 
-## 4.4 asJsClassic
+## 4.2 asJsClassic
 
 Transform file content written in js modules into js classic.
 
@@ -346,7 +255,7 @@ The example below enable conversion to js classic on _main.js_:
 </html>
 ```
 
-## 4.5 preact
+## 4.3 preact
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -370,7 +279,7 @@ await startDevServer({
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-## 3.6 react
+## 3.4 react
 
 ```console
 npm i --save-dev @jsenv/plugin-react
@@ -399,7 +308,7 @@ await startDevServer({
    <a href="F)-Features">< F) Features</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Demo">> H) Demo</a>
+   <a href="H)-Test-in-Node.js">> H) Test in Node.js</a>
   </td>
  </tr>
 <table>
