@@ -55,10 +55,10 @@ The following commands can be used to skip the prompt
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="G)-Jsenv-plugins">< G) Jsenv plugins</a>
+   <a href="I)-Build-for-Node.js">< I) Build for Node.js</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="I)-Test-in-Node.js">> I) Test in Node.js</a>
+   <a href="K)-Going-further">> K) Going further</a>
   </td>
  </tr>
 <table>
