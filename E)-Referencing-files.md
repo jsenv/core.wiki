@@ -234,6 +234,12 @@ console.log(text);
 
 `document.currentScript.src` can be used as substitute of `import.meta.url` when js is executed by `<script></script>`.
 
+```html
+<script src="./file.js"></script>
+```
+
+_file.js_:
+
 ```js
 const imageUrl = new URL("./img.png", document.currentScript.src);
 
@@ -245,8 +251,10 @@ document.body.appendChild(img);
 Finally when js is inline into html, use `window.location` instead of `document.currentScript.src`.
 
 ```diff
+<script>
 - const jsonUrl = new URL("./data.json", document.currentScript.src);
 + const jsonUrl = new URL('./file.json', window.location);
+</script>
 ```
 
 <table>
