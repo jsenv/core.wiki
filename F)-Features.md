@@ -112,7 +112,7 @@ else {
 
 # 4. Injections
 
-Jsenv can inject code variables in file contents.
+Jsenv can inject variables in file contents.
 
 Assuming you have a file _main.js_ with the following content: 
 
