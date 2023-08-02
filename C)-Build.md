@@ -244,7 +244,103 @@ dist/
   index.html
 ```
 
-## 2.5 Build urls
+## 2.5 bundling
+
+Bundling drastically reduces the number of files after build by concatenating file contents.
+
+The bundlers used under the hood are described in the table below:
+
+| File type | bundler used under the hood                                                |
+| --------- | -------------------------------------------------------------------------- |
+| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>                     |
+| css       | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
+
+Use an object to configure what is bundled:
+
+```js
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  },
+  bundling: {
+    js_module: false,
+    css: true
+  },
+});
+```
+
+Or pass `bundling: false` to disable bundling entirely.
+
+### 2.5.1 Js module chunks
+
+`chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
+
+```js
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  },
+  bundling: {
+    js_module: {
+      chunks: {
+        vendors: {
+          "file:///**/node_modules/": true,
+          "./a.js": true
+        },
+      }
+    },
+  },
+});
+```
+
+The source files not assigned by `chunks` are distributed optimally into build files.
+
+## 2.6 minification
+
+Minification decreases file size.
+
+The minifiers used under the hood are described in the table below:
+
+| File type                | Minifier used under the hood                                               |
+| ------------------------ | -------------------------------------------------------------------------- |
+| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>                     |
+| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup>       |
+| css                      | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
+| json                     | White spaces are removed using JSON.stringify                              |
+
+Use an object to configure what is minified:
+
+```js
+import { build } from "@jsenv/core";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./index.html": "index.html"
+  },
+  minification: {
+    html: false,
+    css: true,
+    js_classic: true,
+    js_module: true,
+    json: false,
+    svg: false,
+  },
+});
+```
+
+Or pass `minification: false` to disable minification entirely.
+
+## 2.7 Build urls
 
 Inside build files, url paths is absolute and versioned by default.
 
@@ -260,7 +356,7 @@ Becomes the following _dist/index.html_:
 <script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
-### 2.5.1 Base
+### 2.7.1 Base
 
 The code below puts `"https://cdn.example.com"` in front of every url specifiers.
 
@@ -284,7 +380,7 @@ And would have the following effect on urls inside _dist/index.html_:
 + <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
 ```
 
-### 2.5.2 Versioning
+### 2.7.2 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
@@ -336,106 +432,10 @@ Effect of versioning disabled:
 + <script type="module" src="/js/main.js"></script>
 ```
 
-## 2.6 Precise cache invalidation
+## 2.8 Precise cache invalidation
 
 TODO:
 - [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
-
-## 2.7 bundling
-
-Bundling drastically reduces the number of files after build by concatenating file contents.
-
-The bundlers used under the hood are described in the table below:
-
-| File type | bundler used under the hood                                                |
-| --------- | -------------------------------------------------------------------------- |
-| js module | [rollup](https://github.com/rollup/rollup)<sup>↗</sup>                     |
-| css       | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
-
-Use an object to configure what is bundled:
-
-```js
-import { build } from "@jsenv/core";
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./index.html": "index.html"
-  },
-  bundling: {
-    js_module: false,
-    css: true
-  },
-});
-```
-
-Or pass `bundling: false` to disable bundling entirely.
-
-### 2.7.1 Js module chunks
-
-`chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
-
-```js
-import { build } from "@jsenv/core";
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./index.html": "index.html"
-  },
-  bundling: {
-    js_module: {
-      chunks: {
-        vendors: {
-          "file:///**/node_modules/": true,
-          "./a.js": true
-        },
-      }
-    },
-  },
-});
-```
-
-The source files not assigned by `chunks` are distributed optimally into build files.
-
-## 2.8 minification
-
-Minification decreases file size.
-
-The minifiers used under the hood are described in the table below:
-
-| File type                | Minifier used under the hood                                               |
-| ------------------------ | -------------------------------------------------------------------------- |
-| js module and js classic | [terser](https://github.com/terser/terser)<sup>↗</sup>                     |
-| html and svg             | [html-minifier](https://github.com/kangax/html-minifier)<sup>↗</sup>       |
-| css                      | [lightningcss](https://github.com/parcel-bundler/lightningcss)<sup>↗</sup> |
-| json                     | White spaces are removed using JSON.stringify                              |
-
-Use an object to configure what is minified:
-
-```js
-import { build } from "@jsenv/core";
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl: new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./index.html": "index.html"
-  },
-  minification: {
-    html: false,
-    css: true,
-    js_classic: true,
-    js_module: true,
-    json: false,
-    svg: false,
-  },
-});
-```
-
-Or pass `minification: false` to disable minification entirely.
 
 ## 2.9 Resource hints
 
