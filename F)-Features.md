@@ -346,9 +346,36 @@ Uncaught ReferenceError: module is not defined
 Obviously.  
 And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Jsenv plugins#commonjs](G\)-Jsenv-plugins#41-commonjs).
 
-# 8. Importing js classic
+# 8. Loading js module with `<script></script>`
 
-TODO
+Let's see what happens if we try to load a js module with a regular script tag
+
+_index.html_:
+
+```html
+<script src="./file.js">
+```
+
+_file.js_:
+
+```js
+console.log(import.meta.url);
+```
+
+Opening _index.html_ in a browser would lead to the following error: 
+
+```console
+Uncaught SyntaxError: Cannot use import statement outside a module
+```
+
+It is normal, you have to use `<script type="module">` to load a js module.
+
+However in some cases we want the best of both worlds:
+
+- All the features of js modules (import, import.meta, top level await, ...)
+- The behaviour of classic script tag: prevent execution of further scripts until this one is done
+
+It's possible to obtain this thanks to `jsenvPluginAsJsClassic` documented in [G) Jsenv plugins#asJsClassic](G\)-Jsenv-plugins#42-asjsclassic).
 
 <table>
  <tr>
