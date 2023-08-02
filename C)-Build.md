@@ -122,7 +122,7 @@ Build ensure transformations are performed according to the browser support: if 
 
 ### 2.1.1 Maximal browser support
 
-The maximum compatibility that can be achieved:
+The maximum compatibility that can be obtained after build is:
 
 - Chrome 7+
 - Safari 5.1+
