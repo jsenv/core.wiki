@@ -10,15 +10,7 @@ Best parts of jsenv tests:
 
 This section shows how to write a test for a source file and execute it using jsenv.
 
-## 1.1 File structure
-
-Let's write a test for _sum.js_:
-
-```js
-export const sum = (a, b) => a + b
-```
-
-_sum.js_ is part of the following file structure:
+## 1.1 Project file structure
 
 <pre>
 project/
@@ -27,6 +19,12 @@ project/
     index.html
   package.json
 </pre>
+
+Let's write a test for _sum.js_:
+
+```js
+export const sum = (a, b) => a + b
+```
 
 In order to test _sum.js_ a few files will be needed. The impacts on the file structure are summarized below:
 
