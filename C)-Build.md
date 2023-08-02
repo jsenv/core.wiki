@@ -244,7 +244,7 @@ dist/
   index.html
 ```
 
-## 2.3 bundling
+## 2.3 Bundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 
@@ -303,7 +303,7 @@ await build({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-## 2.4 minification
+## 2.4 Minification
 
 Minification decreases file size.
 
