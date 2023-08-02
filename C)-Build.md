@@ -132,7 +132,7 @@ The maximum compatibility that can be obtained after build is:
 - Safari on IOS 6+
 - Samsung Internet 1+
 
-## 2.2 Same build for all browsers
+### 2.1.2 Same build for all browsers
 
 When `runtimeCompat` contains browsers not supporting `<script type="module"></script>` it is tempting to think the good thing to do is to generate 2 builds and use [`<script nomodule>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-nomodule)<sup>↗</sup>.
 
@@ -167,11 +167,11 @@ For these reasons jsenv generates a single `<script>` tag.
 > **Note**
 > It's still possible to obtain X set of files by calling `build` multiple times with their own `runtimeCompat` and `buildDirectoryUrl`.
 
-## 2.3 Polyfills
+### 2.1.3 Polyfills
 
 Build does not inject polyfills. If code uses `Promise` and needs to be compatible with browsers that do not support `Promise`, the polyfill must be added. (suggestion: https://polyfill.io<sup>↗</sup>).
 
-## 2.4 Build directory structure
+## 2.2 Build directory structure
 
 A typical build end up with a file structure similar to:
 
@@ -185,7 +185,7 @@ dist/
   index.html
 ```
 
-### 2.4.1 Entry points
+### 2.2.1 Entry points
 
 Entry points is an object describing the source files to build. It can be any type of file: HTML, CSS, JS, ...<br />
 Entry point values are used to control the name of the source file inside the build directory:
@@ -214,7 +214,7 @@ dist/
   about_after_build.html
 ```
 
-### 2.4.2 Assets directory
+### 2.2.2 Assets directory
 
 It's also possible to regroup assets into a dedicated directory using `assetsDirectory` parameter:
 
@@ -244,7 +244,7 @@ dist/
   index.html
 ```
 
-## 2.5 bundling
+## 2.3 bundling
 
 Bundling drastically reduces the number of files after build by concatenating file contents.
 
@@ -275,7 +275,7 @@ await build({
 
 Or pass `bundling: false` to disable bundling entirely.
 
-### 2.5.1 Js module chunks
+### 2.3.1 Js module chunks
 
 `chunks` parameter can be used to assign source files to build files. The code below puts the content of node module files and _a.js_ inside _vendors.js_:
 
@@ -303,7 +303,7 @@ await build({
 
 The source files not assigned by `chunks` are distributed optimally into build files.
 
-## 2.6 minification
+## 2.4 minification
 
 Minification decreases file size.
 
@@ -340,7 +340,7 @@ await build({
 
 Or pass `minification: false` to disable minification entirely.
 
-## 2.7 Build urls
+## 2.5 Build urls
 
 Inside build files, url paths is absolute and versioned by default.
 
@@ -356,7 +356,7 @@ Becomes the following _dist/index.html_:
 <script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
-### 2.7.1 Base
+### 2.5.1 Base
 
 The code below puts `"https://cdn.example.com"` in front of every url specifiers.
 
@@ -380,7 +380,7 @@ And would have the following effect on urls inside _dist/index.html_:
 + <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
 ```
 
-### 2.7.2 Versioning
+### 2.5.2 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
@@ -432,12 +432,12 @@ Effect of versioning disabled:
 + <script type="module" src="/js/main.js"></script>
 ```
 
-## 2.8 Precise cache invalidation
+## 2.6 Precise cache invalidation
 
 TODO:
 - [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
 
-## 2.9 Resource hints
+## 2.7 Resource hints
 
 TODO:
 - [ ] When code splitting introduce intermediate files, resource hints are injected (show example with source code + terminal output) 
@@ -446,17 +446,17 @@ TODO:
 - [ ] Attributes are updated to match the generated files (rel="modulepreload", crossorigin, ...) (show example with source code + terminal output)
 - [ ] href use the versioned url
 
-## 2.10 plugins
+## 2.8 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
 Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
-## 2.11 Symbiosis with service worker
+## 2.9 Symbiosis with service worker
 
 TODO: 
 - [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
 
-## 2.12 sourcemaps
+## 2.10 sourcemaps
 
 Same as `sourcemaps` in [B) Dev](./B\)-Dev#28-sourcemaps) but default value is `"none"`
 
