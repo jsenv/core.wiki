@@ -1,34 +1,23 @@
 Welcome in jsenv documentation for users!
 
-This documentation presents jsenv and how to use it.
+# 1. Overview
 
-# 1. Scope
+Jsenv is a tool to develop test and build projects using JavaScript. It provides:
 
-The scope of jsenv is the set of things it is meant to do:
+- a dev server: start a server for source files with autoreload
+- a test runner: execute all test files in browsers or Node.js
+- a build: generate an optimized version of source files into a directory
+- a build server: start a server for build files
 
-- start a server for source files
-- execute all tests in a terminal
-- build source files for production
-- start a server for build files
-
-Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy.
-
-# 2. Standard
-
+Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy.  
 Jsenv promotes standards and does not impose any constraints on your files or the code written inside. This helps your code to be portable to other environment(s).
 
-One of the main strengh of jsenv, relying on standard, is the ablity to have multiple HTML file in your source code. This flexibility allows to:
+# 2. Directory structure
 
-- Have more than one entry point
-- Experiment things in independent files
-- Create interactive documentation about your UI
-- Write tests directly inside HTML files
+This section show the directory and file structure of a project using jsenv.
+There is no constraints on the directory and file structure, it's just an example:
 
-Jsenv is flexible so it will naturally complete or even replace some other tools. Less tools = less complexity and less work to maintain them.
-
-# 3. Directory structure
-
-Let's examine the directory structure of a project using jsenv.
+_Directory structure_:
 
 ```console
 project/ -> root directory
@@ -38,9 +27,7 @@ project/ -> root directory
   package.json
 ```
 
-This is just an example, jsenv can be used on any directory structure.
-
-A typical web project would have at least the following files:
+_File structure_:
 
 ```console
 project/
@@ -54,6 +41,7 @@ project/
     index.html
   package.json
 ```
+
 
 `scripts/*` can be executed directly with node.
 
@@ -78,8 +66,6 @@ npm run dev
 npm run build
 npm run test
 ```
-
-☝️ Others parts of the documentation will use NPM to run commands.
 
 <table>
  <tr>
