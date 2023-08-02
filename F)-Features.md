@@ -265,7 +265,9 @@ Inlining can also be used to inline code written as js module:
 </html>
 ```
 
-Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic)
+
+
+Read more about `as_js_classic` query parameter in [G) Jsenv plugins#asJsClassic](G\)-Jsenv-plugins#42-asjsclassic)
 
 # 6. Importing UMD
 
