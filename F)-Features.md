@@ -368,11 +368,11 @@ Opening _index.html_ in a browser would lead to the following error:
 Uncaught SyntaxError: Cannot use import statement outside a module
 ```
 
-It is normal, you have to use `<script type="module">` to load a js module.
+It is normal, `<script type="module">` must be used to load js module.
 
-However in some cases we want the best of both worlds:
+However in specific cases we want things from both worlds:
 
-- All the features of js modules (import, import.meta, top level await, ...)
+- Features from js modules (import and dynamic import)
 - The behaviour of classic script tag: prevent execution of further scripts until this one is done
 
 It's possible to obtain this thanks to `jsenvPluginAsJsClassic` documented in [G) Jsenv plugins#asJsClassic](G\)-Jsenv-plugins#42-asjsclassic).
