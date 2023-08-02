@@ -1,8 +1,14 @@
 This page documents how jsenv can be used to write and execute tests. The tests will be executed in a web browser.
   
 If you want to execute tests in Node.js go to [H) Test in Node.js](H\)-Test-in-Node.js).
+
+Best parts of jsenv tests:
+
+- TODO
  
-# 1. File structure
+# 1. How to write and execute tests
+
+## 1.1 File structure
 
 Let's write a test for _sum.js_:
 
@@ -34,7 +40,7 @@ project/
   package.json
 ```
 
-# 2. Writing test
+## 1.2 Writing test
 
 _src/sum.test.html_
 
@@ -61,7 +67,7 @@ _src/sum.test.html_
 </html>
 ```
 
-# 3. Executing tests
+# 1.3 Executing tests
 
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
@@ -126,7 +132,7 @@ total duration: 0.8 second
 ----------------------------------------
 ```
 
-# 4. Executing a single test
+# 1.4 Executing a single test
 
 In a real project there would be many test files in the file structure:
 
@@ -149,7 +155,7 @@ Debugging test execution can be done using browser dev tools:
 
 ![Title 2023-05-10 14-18-33](https://github.com/jsenv/core/assets/443639/6be90afb-9092-452a-87b3-fc9eba240bfd)
 
-# 5. Assertion library
+# 2. Assertion library
 
 To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
 In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
@@ -166,15 +172,15 @@ const expected = 3
 + assert({ actual, expected })
 ```
 
-# 6. Features
+# 3. Features
 
-## 6.1 web server autostart
+## 3.1 web server autostart
 
 TODO
 - [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
 - [ ] A word to say that any standard web server can be used
 
-## 6.2 Executing on more browsers
+## 3.2 Executing on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
@@ -226,7 +232,7 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-## 6.3 Allocated time
+## 3.3 Allocated time
 
 Each file is given 30s to execute.
 If this duration is exceeded the browser tab is closed and execution is considered as failed.
@@ -256,18 +262,18 @@ await executeTestPlan({
 })
 ```
 
-## 6.4 Configuring logs
+## 3.4 Configuring logs
 
 TODO:
 - [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
 - [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
 
-## 6.5 importmap
+## 3.5 importmap
 
 TODO:
 - [ ] Explain that importmap can be used in the HTML file to mock file during test execution
 
-## 6.6 Code coverage
+## 3.6 Code coverage
 
 It's possible to collect code coverage while executing tests:
 
@@ -349,7 +355,7 @@ It's still possible to obtain coverage from all browsers by using coverageMethod
 
 ![image](https://github.com/jsenv/core/assets/443639/f797f2f9-c985-4349-be28-9afdf78452be)
 
-## 6.7 Isolated tab
+## 3.7 Isolated tab
 
 Each test is executed in a browser tab using one instance of the browser.
 It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
@@ -358,7 +364,7 @@ It's possible, but a bit slower, to dedicate a browser instance per test using t
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
 ``` 
 
-## 6.8 Keep browser opened
+## 3.8 Keep browser opened
 
 During test executions browser are opened in headless mode and once all tests are executed all browsers are closed.  
 It's possible to display browser and keep them opened using `keepRunning: true`:
@@ -384,7 +390,7 @@ await executeTestPlan({
 });
 ```
 
-## 6.9 Configuring execution
+## 3.9 Configuring execution
 
 The following code forwards custom launch options to playwright
 
@@ -417,9 +423,9 @@ await executeTestPlan({
 
 See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 
-# 7. JavaScript API
+# 4. JavaScript API
 
-## 7.1 testPlanReport
+## 4.1 testPlanReport
 
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 
