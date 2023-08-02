@@ -112,7 +112,7 @@ else {
 
 # 4. Injections
 
-Jsenv can inject code in your files during dev and build. This can be used to inject variables in some file contents.
+Jsenv can inject code variables in file contents.
 
 Assuming you have a file _main.js_ with the following content: 
 
@@ -122,7 +122,7 @@ window.__ENV__ = __ENV__;
 console.log(window.__ENV__);
 ```
 
-Code below would replace "__ENV__" inside _main.js_ during dev and build.
+Code below replaces `__ENV__` inside _main.js_ during dev.
 
 ```diff
 import { startDevServer } from "@jsenv/core";
@@ -134,7 +134,17 @@ await startDevServer({
 +     return { __ENV__: "dev" }
 + },
 });
+```
 
+```diff
+// eslint-disable-next-line no-undef
++ window.__ENV__ = "dev";
+console.log(window.__ENV__);
+```
+
+Code below replaces `__ENV__` inside _main.js_ during build.
+
+```js
 import { build } from "@jsenv/core";
 
 await build({
@@ -148,30 +158,43 @@ await build({
 });
 ```
 
-During dev:
-
-```diff
-// eslint-disable-next-line no-undef
-+ window.__ENV__ = "dev";
-console.log(window.__ENV__);
-```
-
-During build:
-
 ```diff
 // eslint-disable-next-line no-undef
 + window.__ENV__ = "build";
 console.log(window.__ENV__);
 ```
 
-You might want to put all injection logic into a single function, it's possible to influence the value to inject using `urlInfo` as show below:
+It's possible to share the injection logic into a single function as shown below:
 
 ```js
-injections: {
-  "./main.js": (urlInfo) => {
-    return { __ENV__: urlInfo.context.dev ? "dev": "build" };
-  },
-},
+// inside utils.mjs
+export const getInjections = () => {
+  return {
+    "./main.js": (urlInfo) => {
+      return { __ENV__: urlInfo.context.dev ? "dev" : "build" };
+    },
+  };
+};
+
+// inside dev.mjs
+import { startDevServer } from "@jsenv/core";
+import { getInjections } from "./utils.mjs";
+
+await startDevServer({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  injections: getInjections(),
+});
+
+// inside build.mjs
+import { build } from "@jsenv/core";
+import { getInjections } from "./utils.mjs";
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl: new URL("../dist/", import.meta.url),
+  entryPoints: { "./main.html": "main.html" },
+  injections: getInjections(),
+});
 ```
 
 # 5. Inlining
