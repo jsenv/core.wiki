@@ -4,7 +4,10 @@ If you want to execute tests in Node.js go to [H) Test in Node.js](H\)-Test-in-N
 
 Best parts of jsenv tests:
 
-- TODO
+- A test file is executed like a regular file
+  - **debugging a test file === debugging a source file**
+  - Test files are not full of new concepts to learn: switching from source files to test files is easy 
+- Ability to decide where to execute tests: Chrome, Firefox, Safari
  
 # 1. How to write and execute tests
 
