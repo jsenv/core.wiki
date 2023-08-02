@@ -95,8 +95,7 @@ dist/
 
 ### 2.1.1 Entry points
 
-Entry points is an object describing the source files to build. It can be any type of file: HTML, CSS, JS, ...
-
+Entry points is an object describing the source files to build. It can be any type of file: HTML, CSS, JS, ...<br />
 Entry point values are used to control the name of the source file inside the build directory:
 
 ```js
@@ -157,28 +156,24 @@ dist/
 
 Inside build files, url paths is absolute and versioned by default.
 
-Example on _src/index.js_:
+Example on _src/index.html_:
 
-```js
-import { answer } from "./file.js";
-
-console.log(answer);
+```html
+<script type="module" src="./main.js"></script>
 ```
 
-_dist/index.js_:
+_dist/index.html_:
 
-```js
-import { answer } "/js/file.js?v=16e5f70d";
-
-console.log(answer);
+```html
+<script type="module" src="/js/file.js?v=16e5f70d"></script>
 ```
 
 ### 2.2.1 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
-```js
-import "/js/file.js?v=16e5f70d"
+```html
+<script type="module" src="/js/file.js?v=16e5f70d"></script>
 ```
 
 The following code configure version to be part of the file name in the build directory instead of being a search param.
@@ -199,8 +194,8 @@ await build({
 Effect of `"filename"` versioning method on a js module:
 
 ```diff
-- import "/js/file.js?v=16e5f70d"
-+ import "/js/file-16e5f70d.js"
+- <script type="module" src="/js/file.js?v=16e5f70d"></script>
++ <script type="module" src="/js/file-16e5f70d.js"></script>
 ```
 
 Finally versioning can be disabled as follow:
@@ -221,8 +216,8 @@ await build({
 Effect of versioning disabled on a js module:
 
 ```diff
-- import "/js/file.js?v=16e5f70d"
-+ import "/js/file.js"
+- <script type="module" src="/js/file.js?v=16e5f70d"></script>
++ <script type="module" src="/js/file.js"></script>
 ```
 
 ### 2.2.2 Base
@@ -245,8 +240,8 @@ await build({
 Applied to an import inside a js module it would have the following effect: 
 
 ```diff
-- import "/js/file.js?v=16e5f70d"
-+ import "https://cdn.example.com/js/file.js?v=16e5f70d"
+- <script type="module" src="/js/file.js?v=16e5f70d"></script>
++ <script type="module" src="https://cdn.example.com/js/file.js?v=16e5f70d"></script>
 ```
 
 ## 2.3 Precise cache invalidation
