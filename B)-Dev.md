@@ -89,8 +89,8 @@ However it's recommended to have a directory dedicated to source files.
 
 ```
 project/
+  .gitignore
   index.html
-  package.json
 ```
 
 **Better**: source files have their own directory
@@ -99,7 +99,7 @@ project/
 project/
   src/
     index.html
-  package.json
+  .gitignore
 ```
 
 ## 2.2 Root url equivalence
