@@ -168,7 +168,31 @@ Becomes the following _dist/index.html_:
 <script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
-### 2.2.1 Versioning
+### 2.2.1 Base
+
+The code below puts `"https://cdn.example.com"` in front of every url specifiers.
+
+```js
+import { build } from "@jsenv/core"
+
+await build({
+  sourceDirectoryUrl: new URL("../src/", import.meta.url),
+  buildDirectoryUrl:new URL("../dist/", import.meta.url),
+  entryPoints: {
+    "./main.html": "index.html",
+  },
+  base: "https://cdn.example.com",
+});
+```
+
+And would have the following effect on urls inside _dist/index.html_: 
+
+```diff
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
+```
+
+### 2.2.2 Versioning
 
 When versioning method is not specified, the version is injected as url search param
 
@@ -218,30 +242,6 @@ Effect of versioning disabled:
 ```diff
 - <script type="module" src="/js/main.js?v=16e5f70d"></script>
 + <script type="module" src="/js/main.js"></script>
-```
-
-### 2.2.2 Base
-
-The code below puts `"https://cdn.example.com"` in front of every url specifiers.
-
-```js
-import { build } from "@jsenv/core"
-
-await build({
-  sourceDirectoryUrl: new URL("../src/", import.meta.url),
-  buildDirectoryUrl:new URL("../dist/", import.meta.url),
-  entryPoints: {
-    "./main.html": "index.html",
-  },
-  base: "https://cdn.example.com",
-});
-```
-
-Applied to an import inside a js module it would have the following effect: 
-
-```diff
-- <script type="module" src="/js/main.js?v=16e5f70d"></script>
-+ <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
 ```
 
 ## 2.3 Precise cache invalidation
