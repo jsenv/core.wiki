@@ -1,16 +1,17 @@
-Welcome in jsenv documentation for users!
+This page contains information that helps to discover jsenv and gives context for the rest of the documentation.
 
 # 1. Overview
 
-Jsenv is a tool to develop test and build projects using JavaScript. It provides:
+Jsenv is a tool to develop test and build projects using JavaScript. This tool makes a special effort to let you free to code as you want. Jsenv is simple, easy to understand and well documented.
 
-- a dev server: start a server for source files with autoreload, see [B) Dev](<B)-Dev>)
-- a test runner: execute all test files in browsers or Node.js
-- a build: generate an optimized version of source files into a directory
-- a build server: start a server for build files
+Jsenv cares a lot about the developper experience, especially when it comes to tests.
 
-Using jsenv for all these tasks leads to a consistent dev experience where switching from a type of task to an other is quick and easy.  
-Jsenv promotes standards and does not impose any constraints on your files or the code written inside. This helps your code to be portable to other environment(s).
+The pillars of jsenv are:
+
+1. A dev server serving source files with autoreload
+2. A build generating an optimized version of source files into a directory
+3. A build server serving build files
+4. A test runner executing test files in web browser(s)
 
 # 2. Directory structure
 
@@ -41,7 +42,6 @@ project/
     index.html
   package.json
 ```
-
 
 `scripts/*` can be executed directly with node.
 
