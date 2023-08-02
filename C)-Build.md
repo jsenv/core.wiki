@@ -434,7 +434,19 @@ Effect of versioning disabled:
 
 ## 2.6 Precise cache invalidation
 
-Jsenv put version in build urls to [enable long term cache](https://bundlers.tooling.report/hashing/)<sup>↗</sup>. Build also [avoid cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup> using [`<script type="importmap">`](https://github.com/WICG/import-maps)<sup>↗</sup> with a fallback when not supported by browser specified in `runtimeCompat`.
+Build [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup> using [`<script type="importmap">`](https://github.com/WICG/import-maps)<sup>↗</sup>. 
+
+The following browsers are supporting importmap:
+
+- Chrome 89+
+- Safari 16.4+
+- Edge 89+
+- Firefox 108+
+- Opera 76+
+- Safari on IOS 16.4+
+- Samsung Internet 15+
+
+If something in the `runtimeCompat` configured for the build does not support importmap, build converts js modules to the [systemjs format](https://github.com/systemjs/systemjs). This allow to keep versioning urls without introducing cascading hash changes.
 
 ## 2.7 Resource hints
 
