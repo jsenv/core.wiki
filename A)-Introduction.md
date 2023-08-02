@@ -4,7 +4,7 @@ Welcome in jsenv documentation for users!
 
 Jsenv is a tool to develop test and build projects using JavaScript. It provides:
 
-- a dev server: start a server for source files with autoreload
+- a dev server: start a server for source files with autoreload, see [B) Dev](<B)-Dev>)
 - a test runner: execute all test files in browsers or Node.js
 - a build: generate an optimized version of source files into a directory
 - a build server: start a server for build files
