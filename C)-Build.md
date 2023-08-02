@@ -2,7 +2,6 @@ This page documents how jsenv can be used to generate an optimized version of so
 
 Best parts of jsenv build:
 
-- Precise cache invalidation
 - Large browser support
 - Full support and usage of feature related to js modules
   - `<script type="importmap">`
@@ -10,6 +9,7 @@ Best parts of jsenv build:
   - top level await
   - worker type module
 - Automatic fallback from js module to js classic
+- Precise cache invalidation
 
 # 1. How to build source files
 
