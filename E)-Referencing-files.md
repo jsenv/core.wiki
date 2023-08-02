@@ -232,7 +232,7 @@ console.log(text);
 
 # 5. JS classic
 
-When js is executed by `<script></script>`, `import.meta.url` is not available. In that case `document.currentScript.src` can be used as a substitute
+When js is loaded by `<script></script>`, `import.meta.url` is not available. In that case `document.currentScript.src` must be used.
 
 ```html
 <script src="./file.js"></script>
@@ -248,12 +248,12 @@ img.src = imageUrl;
 document.body.appendChild(img);
 ```
 
-Finally when js is inline into `<script>` inside html, use `window.location` instead of `document.currentScript.src`.
+Beware in case js is inline into `<script>` inside html because `document.currentScript.src` returns `undefined`. In that case `window.location` must be used.
 
 ```diff
 <script>
-- const jsonUrl = new URL("./data.json", document.currentScript.src);
-+ const jsonUrl = new URL('./file.json', window.location);
+  - const jsonUrl = new URL("./data.json", document.currentScript.src);
+  + const jsonUrl = new URL('./file.json', window.location);
 </script>
 ```
 
