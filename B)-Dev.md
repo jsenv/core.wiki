@@ -8,10 +8,9 @@ Best parts of jsenv dev server:
 
 # 1. How to start dev server
 
-This section shows how to add jsenv dev server inside a project, jsenv dev server to an existing project.
-We are going to do this inside the following file structure:
+This section shows how to start jsenv dev server inside a project.
 
-## 1.1 Initial file structure
+## 1.1 Project file structure
 
 <pre>
 project/
@@ -37,7 +36,7 @@ _src/index.html_:
 </html>
 ```
 
-## 1.2 Adding jsenv dev server
+## 1.2 Adding the server
 
 Adding the dev server have the following impacts on the file structure:
 
@@ -60,15 +59,15 @@ await startDevServer({
 });
 ```
 
-## 1.3 Starting the dev server
+## 1.3 Starting the server
 
-Before starting dev server, install dependencies with the following command:
+Before starting the server, install dependencies with the following command:
 
 ```console
 npm i --save-dev @jsenv/core
 ```
 
-Everything is ready, dev server can be started with the following command:
+Everything is ready, server can be started with the following command:
 
 ```console
 node ./scripts/dev.mjs
