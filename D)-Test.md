@@ -23,7 +23,7 @@ project/
 Let's write a test for _sum.js_:
 
 ```js
-export const sum = (a, b) => a + b
+export const sum = (a, b) => a + b;
 ```
 
 In order to test _sum.js_ a few files will be needed. The impacts on the file structure are summarized below:
@@ -55,12 +55,12 @@ _src/sum.test.html_
 
   <body>
     <script type="module">
-      import { sum } from "./sum.js"
+      import { sum } from "./sum.js";
 
-      const actual = sum(1, 2)
-      const expected = 3
+      const actual = sum(1, 2);
+      const expected = 3;
       if (actual !== expected) {
-        throw new Error(`sum(1,2) should return 3, got ${actual}`)
+        throw new Error(`sum(1,2) should return 3, got ${actual}`);
       }
     </script>
   </body>
@@ -72,18 +72,18 @@ _src/sum.test.html_
 _scripts/dev.mjs_: start a web server that is needed to executed _sum.test.html_ in a browser.
 
 ```js
-import { startDevServer } from "@jsenv/core"
+import { startDevServer } from "@jsenv/core";
 
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   port: 3456,
-})
+});
 ```
 
 _scripts/test.mjs_: execute test file(s).
 
 ```js
-import { executeTestPlan, chromium } from "@jsenv/test"
+import { executeTestPlan, chromium } from "@jsenv/test";
 
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
@@ -99,7 +99,7 @@ await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-})
+});
 ```
 
 Before executing test, install dependencies with the following commands
@@ -161,15 +161,15 @@ To have a basic example, the part of the code comparing `actual` and `expected` 
 In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
 
 ```diff
-+ import { assert } from "@jsenv/assert"
-import { sum } from "./sum.js"
++ import { assert } from "@jsenv/assert";
+import { sum } from "./sum.js";
 
-const actual = sum(1, 2)
-const expected = 3
+const actual = sum(1, 2);
+const expected = 3;
 - if (actual !== expected) {
--   throw new Error(`sum(1,2) should return 3, got ${actual}`)
+-   throw new Error(`sum(1,2) should return 3, got ${actual}`);
 - }
-+ assert({ actual, expected })
++ assert({ actual, expected });
 ```
 
 # 3. Features
@@ -183,7 +183,7 @@ TODO
 ## 3.2 Executing on more browsers
 
 ```js
-import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test"
+import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test";
 
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
@@ -205,7 +205,7 @@ await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-})
+});
 ```
 
 The terminal output would be the following:
@@ -242,7 +242,7 @@ This duration can be configured as shown below:
 import {
   executeTestPlan,
   chromium,
-} from "@jsenv/test"
+} from "@jsenv/test";
 
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
@@ -259,7 +259,7 @@ await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-})
+});
 ```
 
 ## 3.4 Configuring logs
@@ -361,7 +361,7 @@ Each test is executed in a browser tab using one instance of the browser.
 It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
 
 ```js
-import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test"
+import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test";
 ``` 
 
 ## 3.8 Keep browser opened
@@ -398,7 +398,7 @@ The following code forwards custom launch options to playwright
 import {
   executeTestPlan,
   chromium
-} from "@jsenv/test"
+} from "@jsenv/test";
 
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
@@ -418,7 +418,7 @@ await executeTestPlan({
     rootDirectoryUrl: new URL("../src/", import.meta.url),
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
-})
+});
 ```
 
 See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
@@ -430,9 +430,9 @@ See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 The value returned by `executeTestPlan` is an object called `testPlanReport`.  
 
 ```js
-import { executeTestPlan } from "@jsenv/test"
+import { executeTestPlan } from "@jsenv/test";
 
-const testPlanReport = await executeTestPlan()
+const testPlanReport = await executeTestPlan();
 ```
 
 It contains all execution results and a few more infos
