@@ -8,7 +8,7 @@ Best parts of jsenv dev server:
 
 # 1. How to start dev server
 
-This section shows how to start jsenv dev server inside a project.
+This section shows how to serve a project source files using jsenv.
 
 ## 1.1 Project file structure
 
