@@ -496,7 +496,7 @@ In that case build will inject a preload link to that new file introduced during
 
 To remove this warning, remove the resource hint from the html file.
 
-A similar warning is logger whenever a file is no longer needed after build (like when the file is bundled into an other). In that case the warning is a bit different
+A similar warning is logged whenever a file is no longer needed after build (like when the file is bundled into an other). In that case the warning is a bit different
 
 ```console
 ⚠ remove resource hint on "file:///demo/main.js" because it was bundled
