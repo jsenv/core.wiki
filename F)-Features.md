@@ -96,73 +96,7 @@ await build({
 });
 ```
 
-# 2. Importing UMD
-
-UMD stands for Universal Module Definition. For a detailed explanation go to [What are UMD modules?](https://jameshfisher.com/2020/10/04/what-are-umd-modules/)<sup>↗</sup>.
-
-Such code can be imported directly as shown in the example below applied to jQuery:
-
-```js
-import "jquery";
-
-const jquery = window.$;
-```
-
-But some packages would throw in this situation with the following error:
-
-```console
-Cannot set property 'xxx' of undefined`
-```
-
-This happens because in a js module, `this` at the top level is `undefined`. hls.js library suffers from this for instance, see [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup>.
-
-In this situation put "as_js_module" query param on the import:
-
-```js
-import "hls.js?as_js_module";
-
-window.Hls;
-```
-
-# 3. Importing CommonJs
-
-Let's see what happens if we try to execute code using CommonJs in a browser.
-
-> This example is simplified but correspond to what happens when code is importing from a package written in CommonJs, like react.
-
-_index.html_:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Title</title>
-    <meta charset="utf-8">
-    <link rel="icon" href="data:,">
-  </head>
-
-  <body>
-    <script type="module" src="./main.js"></script>
-  </body>
-</html>
-```
-
-_main.js_:
-
-```js
-module.exports = 42;
-```
-
-Opening _index.html_ in a browser would lead to the following error: 
-
-```console
-Uncaught ReferenceError: module is not defined
-```
-
-Obviously.  
-And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Jsenv plugins#commonjs](G\)-Jsenv-plugins#41-commonjs).
-
-# 5. import.meta.dev
+# 3. import.meta.dev
 
 `import.meta.dev` can be used to make code behave differently during dev and after build.<br />
 During build code specific to dev is marked as dead and removed. 
@@ -176,9 +110,9 @@ else {
 }
 ```
 
-# 2. Injection
+# 4. Injection
 
-## 2.1 globals
+## 4.1 globals
 
 Inject JS globals into HTML or JS file contents.
 
@@ -232,7 +166,7 @@ In that case a `<script>` tag is injected into `<head>`:
 
 ☝️ This way all other script have access to `window.__ENV__`
 
-## 2.2 placeholders
+## 4.2 placeholders
 
 Replace placeholders declared in file contents.
 
@@ -269,8 +203,7 @@ The plugin would transform file content as follows:
 + console.log("dev");
 ```
 
-
-# 6. Inlining
+# 5. Inlining
 
 It can be handy to put code that is meant to be inlined in a separate file.  
 This is doable by adding `inline` query parameter when referencing a file.
@@ -332,7 +265,73 @@ Inlining can also be used to inline code written as js module:
 </html>
 ```
 
-Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic) 
+Read more about `as_js_classic` query parameter in [jsenvPluginAsJsClassic](I\)-Jsenv-plugins#6-jsenvPluginAsJsClassic)
+
+# 3. Importing UMD
+
+UMD stands for Universal Module Definition. For a detailed explanation go to [What are UMD modules?](https://jameshfisher.com/2020/10/04/what-are-umd-modules/)<sup>↗</sup>.
+
+Such code can be imported directly as shown in the example below applied to jQuery:
+
+```js
+import "jquery";
+
+const jquery = window.$;
+```
+
+But some packages would throw in this situation with the following error:
+
+```console
+Cannot set property 'xxx' of undefined`
+```
+
+This happens because in a js module, `this` at the top level is `undefined`. hls.js library suffers from this for instance, see [video-dev/hls.js/#2911](https://github.com/video-dev/hls.js/issues/2911)<sup>↗</sup>.
+
+In this situation put "as_js_module" query param on the import:
+
+```js
+import "hls.js?as_js_module";
+
+window.Hls;
+```
+
+# 4. Importing CommonJs
+
+Let's see what happens if we try to execute code using CommonJs in a browser.
+
+> This example is simplified but correspond to what happens when code is importing from a package written in CommonJs, like react.
+
+_index.html_:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8">
+    <link rel="icon" href="data:,">
+  </head>
+
+  <body>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+```
+
+_main.js_:
+
+```js
+module.exports = 42;
+```
+
+Opening _index.html_ in a browser would lead to the following error: 
+
+```console
+Uncaught ReferenceError: module is not defined
+```
+
+Obviously.  
+And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Jsenv plugins#commonjs](G\)-Jsenv-plugins#41-commonjs).
 
 <table>
  <tr>
