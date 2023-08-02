@@ -434,8 +434,7 @@ Effect of versioning disabled:
 
 ## 2.6 Precise cache invalidation
 
-TODO:
-- [ ] Jsenv maintains a global mapping leading to versioned urls -> when a file is modified, only that file cache needs to be invalidated (maybe a link to https://bundlers.tooling.report/hashing/avoid-cascade/?)
+Jsenv put version in build urls to [enable long term cache](https://bundlers.tooling.report/hashing/)<sup>↗</sup>. Build also [avoid cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup> using [`<script type="importmap">`](https://github.com/WICG/import-maps)<sup>↗</sup> with a fallback when not supported by browser specified in `runtimeCompat`.
 
 ## 2.7 Resource hints
 
