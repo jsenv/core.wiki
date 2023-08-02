@@ -83,7 +83,21 @@ It will display the following output in the terminal:
 
 # 2. Features
 
-## 2.1 Directory structure agnostic
+## 2.1 Browser support
+
+The following browsers can be used to open files served by the dev server:
+
+- Chrome 64+
+- Safari 11.3+
+- Edge 79+
+- Firefox 67+
+- Opera 51+
+- Safari on IOS 12+
+- Samsung Internet 9.2+
+
+☝️ An other browser or an older version will likely fail to properly execute the code.
+
+## 2.2 Directory structure agnostic
 
 The dev server is compatible with _any_ directory structure, it does not assume anything.
 However it's recommended to have a directory dedicated to source files.
@@ -105,7 +119,7 @@ project/
   .gitignore
 ```
 
-## 2.2 Root url equivalence
+## 2.3 Root url equivalence
 
 `/` is equivalent to `/index.html` as shown by the following screenshots:
 
@@ -139,7 +153,7 @@ await startDevServer({
 });
 ```
 
-## 2.3 ribbon
+## 2.4 ribbon
 
 When a project has a server for build files it becomes hard to tell if a browser is displaying source files or build files.
 
@@ -168,7 +182,7 @@ await startDevServer({
 });
 ```
 
-## 2.4 Error overlay
+## 2.5 Error overlay
 
 The error overlay is a visual element displayed when there is an error:
 
@@ -212,20 +226,6 @@ await startDevServer({
 In that case opening the same HTML file does not display error overlay. So devtools must be opened to see the error:
 
 ![image](https://github.com/jsenv/core/assets/443639/f2d9463c-b576-417b-8389-e0650df953f7)
-
-## 2.5 Browser support
-
-The following browsers can be used to open files served by the dev server:
-
-- Chrome 64+
-- Safari 11.3+
-- Edge 79+
-- Firefox 67+
-- Opera 51+
-- Safari on IOS 12+
-- Samsung Internet 9.2+
-
-☝️ An other browser or an older version will likely fail to properly execute the code.
 
 ## 2.6 Autoreload
 
