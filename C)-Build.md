@@ -156,16 +156,16 @@ dist/
 
 Inside build files, url paths is absolute and versioned by default.
 
-Example on _src/index.html_:
+_src/index.html_:
 
 ```html
 <script type="module" src="./main.js"></script>
 ```
 
-_dist/index.html_:
+Becomes the following _dist/index.html_:
 
 ```html
-<script type="module" src="/js/file.js?v=16e5f70d"></script>
+<script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
 ### 2.2.1 Versioning
@@ -173,7 +173,7 @@ _dist/index.html_:
 When versioning method is not specified, the version is injected as url search param
 
 ```html
-<script type="module" src="/js/file.js?v=16e5f70d"></script>
+<script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
 The following code configure version to be part of the file name in the build directory instead of being a search param.
@@ -194,8 +194,8 @@ await build({
 Effect of `"filename"` versioning method on a js module:
 
 ```diff
-- <script type="module" src="/js/file.js?v=16e5f70d"></script>
-+ <script type="module" src="/js/file-16e5f70d.js"></script>
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="/js/main-16e5f70d.js"></script>
 ```
 
 Finally versioning can be disabled as follow:
@@ -216,8 +216,8 @@ await build({
 Effect of versioning disabled on a js module:
 
 ```diff
-- <script type="module" src="/js/file.js?v=16e5f70d"></script>
-+ <script type="module" src="/js/file.js"></script>
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="/js/main.js"></script>
 ```
 
 ### 2.2.2 Base
@@ -240,8 +240,8 @@ await build({
 Applied to an import inside a js module it would have the following effect: 
 
 ```diff
-- <script type="module" src="/js/file.js?v=16e5f70d"></script>
-+ <script type="module" src="https://cdn.example.com/js/file.js?v=16e5f70d"></script>
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
 ```
 
 ## 2.3 Precise cache invalidation
