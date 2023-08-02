@@ -85,7 +85,8 @@ It will display the following output in the terminal:
 
 ## 2.1 Browser support
 
-The following browsers can be used to open files served by the dev server:
+During dev, 99% of the time you will use the latest browser version.  
+That being said jsenv dev server support a large set of browsers:
 
 - Chrome 64+
 - Safari 11.3+
@@ -95,7 +96,7 @@ The following browsers can be used to open files served by the dev server:
 - Safari on IOS 12+
 - Samsung Internet 9.2+
 
-☝️ An other browser or an older version will likely fail to properly execute the code.
+This browser support is the one during dev, it's possible to obtain an [extended browser support after build](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>)
 
 ## 2.2 Directory structure agnostic
 
