@@ -3,13 +3,13 @@ This page documents how jsenv can be used to start a server for source files.
 Best parts of jsenv dev server:
 
 - Support any directory structure, allowing to put **all** source files into their own directory
-- Can serve any number of html files, you are not limited to a single _index.html_.
 - The code served is compatible with main browsers of the market, even old versions
 - Instruct browser to autoreload when a file is saved, with support for hot reloading
 
 # 1. How to start dev server
 
-The dev server will be added to a project with the following file structure:
+This section explains how jsenv dev server can be added to a project.  
+We are going to do this inside the following file structure:
 
 <pre>
 project/
