@@ -146,7 +146,7 @@ console.log(window.__ENV__);
 
 Code below replaces `__ENV__` inside _main.js_ during build.
 
-```js
+```diff
 import { build } from "@jsenv/core";
 
 await build({
@@ -168,7 +168,7 @@ The build file content:
 console.log(window.__ENV__);
 ```
 
-It's possible to share the injection logic into a single function as shown below:
+It's possible to put injection logic into a single function:
 
 ```js
 // inside utils.mjs
@@ -201,7 +201,7 @@ await build({
 });
 ```
 
-Finally the function can be async:
+And the function can be async:
 
 ```js
 export const getInjections = () => {
