@@ -8,8 +8,10 @@ Best parts of jsenv dev server:
 
 # 1. How to start dev server
 
-This section explains how jsenv dev server can be added to a project.  
+This section shows how to add jsenv dev server inside a project, jsenv dev server to an existing project.
 We are going to do this inside the following file structure:
+
+## 1.1 Initial file structure
 
 <pre>
 project/
@@ -17,17 +19,6 @@ project/
     index.html
   package.json
 </pre>
-
-Adding the dev server have the following impacts on that file structure:
-
-```diff
-project/
-+ scripts/
-+    dev.mjs
-  src/
-    index.html
-  package.json
-```
 
 _src/index.html_:
 
@@ -46,6 +37,19 @@ _src/index.html_:
 </html>
 ```
 
+## 1.2 Adding jsenv dev server
+
+Adding the dev server have the following impacts on the file structure:
+
+```diff
+project/
++ scripts/
++    dev.mjs
+  src/
+    index.html
+  package.json
+```
+
 _scripts/dev.mjs_:
 
 ```js
@@ -55,6 +59,8 @@ await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
 });
 ```
+
+## 1.3 Starting the dev server
 
 Before starting dev server, install dependencies with the following command:
 
