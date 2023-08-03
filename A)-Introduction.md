@@ -2,7 +2,7 @@ This page contains information that helps to discover jsenv and gives context fo
 
 # 1. Overview
 
-Jsenv is a tool to develop test and build projects using JavaScript. This tool makes a special effort to let you free to organize as you want. Jsenv is simple, easy to understand and well documented.
+Jsenv is a tool to develop test and build projects using JavaScript. Jsenv is simple, easy to understand and well documented.
 
 Jsenv cares a lot about the developper experience, especially when it comes to tests.
 
