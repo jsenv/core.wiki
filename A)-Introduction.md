@@ -1,4 +1,4 @@
-This page contains information that helps to discover jsenv and gives context for the rest of the documentation.
+This page contains information that helps to discover jsenv and gives context useful for the rest of the documentation.
 
 # 1. Overview
 
