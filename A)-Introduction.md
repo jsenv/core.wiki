@@ -27,11 +27,11 @@ When coding, we spend most of our time working on source files. At some point we
 This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
 Jsenv makes a special effort to [provide a solution](<D)-Test>) where switching from source files to test files is easy.
 
-## 2.2 Other
+## 2.2 Others
 
 - A [large browser support during dev](<B)-Dev#21-browser-support>). Because not everyone wants to use latest chrome during dev and it is useful to reproduce bug specific to certain browsers.
 - A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some product still needs to support old versions of Firefox, Chrome and Safari.
-- A [single set of files during build](<C)-Build#212-same-build-for-all-browsers>). Because one is simpler to properly support in every aspects.
+- A [single set of files during build](<C)-Build#212-same-build-for-all-browsers>). Because a single one is simpler to properly support in every aspects.
 - Versioning during build is robust and [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup>
 - Ability to [execute tests in multiple browsers](<D)-Test#32-executing-on-more-browsers>): Chrome, Safari, Firefox
 - An advanced support of top level await, allowing to use it everywhere
