@@ -206,7 +206,9 @@ jsenvPluginCommonJs({
 
 ## 4.2 asJsClassic
 
-Transform file content written in js modules into js classic.
+When you must use a regular `<script>` for technical reasons but would be happy to have import to split code in several files and dynamic import to lazy load.
+
+This plugin transform file content written in js modules into js classic. 
 
 ```console
 npm i --save-dev @jsenv/plugin-as-js-classic
