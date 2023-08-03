@@ -17,7 +17,7 @@ It will prompt to choose one of the available demo:
 ```
 
 
-Selecting "web" will copy [create-jsenv/demo-web](https://github.com/jsenv/core/tree/main/packages/create-jsenv/demo-web/)<sup>↗</sup> files into a directory:
+Selecting "web" will copy [create-jsenv/demo-web](https://github.com/jsenv/core/tree/bc7fb0aa2c8ced1db4d7583a2ea1858be464c23b/packages/related/create-jsenv/demo-web)<sup>↗</sup> files into a directory:
 
 ```console
 ✔ Select a demo: › web
