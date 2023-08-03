@@ -36,7 +36,7 @@ Jsenv makes a special effort to [provide a solution](<D)-Test>) where switching 
 - Ability to [execute tests in multiple browsers](<D)-Test#32-executing-on-more-browsers>): Chrome, Safari, Firefox
 - An advanced support of top level await, allowing to use it everywhere
 - An advanced support of web workers including worker type module
-- Unlock js module features on a regular `<script>` when needed. If you need the behaviour of `<script>` which is to block other `<script>` tag in the page, you'll be happy to still have the power of js modules at your disposal: import to split code in several files and dynamic import to lazy load.
+- Unlock js module features on a regular `<script>` when needed. If you need the behaviour of `<script>` which is to block other `<script>` tag in the page, you'll be happy to still have the power of js modules, like imports, at your disposal. 
 
 # 3. Directory structure
 
