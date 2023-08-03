@@ -511,7 +511,9 @@ Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
 ## 2.9 Symbiosis with service worker
 
-To illustrate build behaviour regarding service worker let's see an HTML file regiserting a service worker.
+Let's see what happens when a source file is registering a service worker.
+
+_index.html_:
 
 ```html
 <!doctype html>
@@ -547,7 +549,9 @@ self.addEventListener("install", (event) => {
 });
 ```
 
-Build detects _sw.js_ is a service worker entry file because it detect the call to `navigator.serviceWorker.register`. During build, code is injected at the top of service worker entry files. This is to give the list of resources generated during build.
+The build would recognize _sw.js_ is a service worker entry file because it detects the call to `navigator.serviceWorker.register`.
+
+In that scenario build injects code at the top of _sw.js_:
 
 ```diff
 + self.resourcesFromJsenvBuild = {
@@ -561,11 +565,12 @@ Build detects _sw.js_ is a service worker entry file because it detect the call 
 + };
 ```
 
-As a result the service worker can put all urls into browser cache. This can make the page work offline for instance.
+Thanks to this the service worker becomes aware of all the files generated during the build. It can use this information to put all urls into browser cache and make the page work offline for instance.
+
 To do this the code inside _sw.js_ need to be adjusted a bit:
 
 ```diff
-const urls = ["/'];
+  const urls = ["/'];
 
 + const resourcesFromJsenvBuild = self.resourcesFromJsenvBuild;
 + if (resourcesFromJsenvBuild) {
@@ -574,6 +579,8 @@ const urls = ["/'];
 +   });
 + }
 ```
+
+In case you don't have your own service worker already you can use [@jsenv/service-worker](https://github.com/jsenv/core/tree/main/packages/independent/service-worker)
 
 ## 2.10 sourcemaps
 
