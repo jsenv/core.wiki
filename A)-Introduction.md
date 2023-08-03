@@ -28,7 +28,7 @@ Jsenv makes a special effort to [provide a solution](<D)-Test>) where switching 
 ## 2.2 And all this
 
 - A [large browser support during dev](<B)-Dev#21-browser-support>). Because not everyone wants to use latest chrome during dev and it is useful to reproduce bug specific to certain browsers.
-- A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some company still needs to support old versions of Firefox, Chrome and Safari.
+- A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some product still needs to support old versions of Firefox, Chrome and Safari.
 - A [single set of files during build](<C)-Build#212-same-build-for-all-browsers>). Because in reality you won't have resources to properly support an other set of files specific to old browsers.
 - Versioning during build is robust and [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup>
 - Ability to [execute tests in multiple browsers](<D)-Test#32-executing-on-more-browsers>): Chrome, Safari, Firefox
