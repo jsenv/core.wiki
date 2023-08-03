@@ -30,8 +30,8 @@ Jsenv was first created to address this and provide a solution where switching f
 - A [large browser support during dev](<B)-Dev#21-browser-support>). Because not everyone wants to use latest chrome during dev and it is useful to reproduce bug specific to certain browsers.
 - A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some company still needs to support old versions of Firefox, Chrome and Safari.
 - A [single set of files during build](<C)-Build#212-same-build-for-all-browsers>). Because in reality you won't have resources to properly support an other set of files specific to old browsers.
-- Versioning during build is robust and [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)]<sup>↗</sup>
-- Ability to execute tests in multiple runtime(s): Chrome, Safari, Firefox, Node.js
+- Versioning during build is robust and [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)<sup>↗</sup>
+- Ability to [execute tests in multiple browsers](<D)-Test#32-executing-on-more-browsers>): Chrome, Safari, Firefox
 - An advanced support of top level await, allowing to use it everywhere
 - An advanced support of web workers including worker type module
 - Unlock js module features on a regular `<script>` when needed. If you need the behaviour of `<script>` which is to block other `<script>` tag in the page, you'll be happy to still have the power of js modules at your disposal: import to split code in several files and dynamic import to lazy load.
