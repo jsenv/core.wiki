@@ -15,6 +15,8 @@ The pillars of jsenv are:
 
 # 2. Why Jsenv
 
+## 2.1 To reduce cognitive load inside test files
+
 When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different: 
 - code does not execute as it would in source files 
 - some tools are used differently in test files, some cannot be used at all
@@ -23,7 +25,7 @@ When coding, we spend most of our time working on source files. At some point we
 This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
 Jsenv was first created to address this and provide a solution where switching from source files to test files is easy.
 
-Jsenv also has the following unique characterisics:
+## 2.2 And all this
 
 - A [large browser support during dev](<B)-Dev#21-browser-support>). Because not everyone wants to use latest chrome during dev and it is useful to reproduce bug specific to certain browsers.
 - A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some company still needs to support old versions of Firefox, Chrome and Safari.
