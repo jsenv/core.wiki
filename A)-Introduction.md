@@ -23,8 +23,7 @@ When coding, we spend most of our time working on source files. At some point we
 - you are forced to code in a certain way that is completely different from the one in source files
 
 This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
-Jsenv was first created to address this and [provide a solution](<D)-Test>) where switching from source files to test files is easy.
-
+Jsenv makes a special effort to [provide a solution](<D)-Test>) where switching from source files to test files is easy.
 
 ## 2.2 And all this
 
