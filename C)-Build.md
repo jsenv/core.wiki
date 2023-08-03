@@ -511,8 +511,69 @@ Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
 ## 2.9 Symbiosis with service worker
 
-TODO: 
-- [ ] If a service worker is used, jsenv build injects resources info into service worker. Can be used to let service worker put all resources into browser cache and make page work offline for instance.
+To illustrate build behaviour regarding service worker let's see an HTML file regiserting a service worker.
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+  </head>
+
+  <body>
+    Hello world
+    <script type="module" src="./main.js"></script>
+    <script>
+      window.navigator.serviceWorker.register("./sw.js")
+    </script>
+  </body>
+</html>
+```
+
+_sw.js_:
+
+```js
+const urls = ["/"];
+
+const addUrlsToCache = async (urls) => {
+  const cache = await caches.open("v1");
+  await cache.addAll(urls);
+};
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(addUrlsToCache(urls));
+});
+```
+
+Build detects _sw.js_ is a service worker entry file because it detect the call to `navigator.serviceWorker.register`. During build, code is injected at the top of service worker entry files. This is to give the list of resources generated during build.
+
+```diff
++ self.resourcesFromJsenvBuild = {
++  "/main.html": {
++    "version": "a3b3b305"
++  },
++  "/js/main.js": {
++    "version": "54f517a9",
++    "versionedUrl": "/js/main.js?v=54f517a9"
++  },
++ };
+```
+
+As a result the service worker can put all urls into browser cache. This can make the page work offline for instance.
+To do this the code inside _sw.js_ need to be adjusted a bit:
+
+```diff
+const urls = ["/'];
+
++ const resourcesFromJsenvBuild = self.resourcesFromJsenvBuild;
++ if (resourcesFromJsenvBuild) {
++   Object.keys(resourcesFromJsenvBuild).forEach((key) => {
++     urls.push(resourcesFromJsenvBuild[key].versionedUrl);
++   });
++ }
+```
 
 ## 2.10 sourcemaps
 
