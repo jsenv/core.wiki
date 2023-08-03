@@ -15,7 +15,7 @@ The pillars of jsenv are:
 3. A build server serving build files
 4. A test runner executing test files in web browser(s)
 
-# 2. jsenv best partd
+# 2. The best parts
 
 ## 2.1 Reduce cognitive load inside test files
 
