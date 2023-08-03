@@ -13,7 +13,28 @@ The pillars of jsenv are:
 3. A build server serving build files
 4. A test runner executing test files in web browser(s)
 
-# 2. Directory structure
+# 2. Why Jsenv
+
+When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different: 
+- code does not execute as it would in source files 
+- some tools are used differently in test files, some cannot be used at all
+- you are forced to code in a certain way that is completely different from the one in source files
+
+This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
+Jsenv was first created to address this and provide a solution where switching from source files to test files is easy.
+
+Jsenv also has the following unique characterisics:
+
+- A [large browser support during dev](<B)-Dev#21-browser-support>). Because not everyone wants to use latest chrome during dev and it is useful to reproduce bug specific to certain browsers.
+- A [large browser support after build](<C)-Build#211-maximal-browser-support>). Because some company still needs to support old versions of Firefox, Chrome and Safari.
+- A [single set of files during build](<C)-Build#212-same-build-for-all-browsers>). Because in reality you won't have resources to properly support an other set of files specific to old browsers.
+- Versioning during build is robust and [avoids cascading hash changes](https://bundlers.tooling.report/hashing/avoid-cascade/)]<sup>↗</sup>
+- Ability to execute tests in multiple runtime(s): Chrome, Safari, Firefox, Node.js
+- An advanced support of top level await, allowing to use it everywhere
+- An advanced support of web workers including worker type module
+- Unlock js module features on a regular `<script>`. If you need the behaviour of a regular `<script>` which is to block other `<script>` tag in the page, you'll be happy to still have the power of js modules at your disposal: import to split code in several files and dynamic import to lazy load.
+
+# 3. Directory structure
 
 This section show the directory and file structure of a project using jsenv.
 There is no constraints on the directory and file structure, it's just an example:
