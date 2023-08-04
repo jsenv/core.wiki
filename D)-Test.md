@@ -177,11 +177,20 @@ const expected = 3;
 
 # 3. Features
 
-## 3.1 web server autostart
+## 3.1 Web server autostart
 
-TODO
-- [ ] Explain that executeTestPlan check if `webServer.origin` is listened and, if not, does a dynamic import on `webServer.moduleUrl`
-- [ ] A word to say that any standard web server can be used
+`executeTestPlan` check if there is a server listening at `webServer.origin`.  
+
+If yes:
+
+1. Tests are executed (they will use the server already started at `webServer.origin`
+
+If no:
+
+1. `webServer.moduleUrl` or `webServer.command` is executed in a separate process 
+2. Code waits for the server to be started, if not started in less than 5s an error is thrown.
+3. Test are executed 
+4. The server is stopped by killing the process used to start it
 
 ## 3.2 Executing on more browsers
 
