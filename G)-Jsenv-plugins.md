@@ -310,7 +310,7 @@ There is no plugin specific to build for now.
    <a href="F)-Features">< F) Features</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Test-in-Node.js">> H) Test in Node.js</a>
+   <a href="H)-Demo">> H) Demo</a>
   </td>
  </tr>
 <table>
