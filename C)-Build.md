@@ -511,7 +511,7 @@ Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
 
 ## 2.9 Symbiosis with service worker
 
-Let's see what happens when a source file is registering a service worker.
+Let's see what happens during build when some code registers a service worker:
 
 _index.html_:
 
@@ -549,9 +549,8 @@ self.addEventListener("install", (event) => {
 });
 ```
 
-The build would recognize _sw.js_ is a service worker entry file because it detects the call to `navigator.serviceWorker.register`.
-
-In that scenario build injects code at the top of _sw.js_:
+First thing: build recognize `navigator.serviceWorker.register` and consider _sw.js_ is a service worker entry file.
+Second thing: build injects code at the top of _sw.js_:
 
 ```diff
 + self.resourcesFromJsenvBuild = {
@@ -575,7 +574,10 @@ To do this the code inside _sw.js_ need to be adjusted a bit:
 + const resourcesFromJsenvBuild = self.resourcesFromJsenvBuild;
 + if (resourcesFromJsenvBuild) {
 +   Object.keys(resourcesFromJsenvBuild).forEach((key) => {
-+     urls.push(resourcesFromJsenvBuild[key].versionedUrl);
++     const resource = resourcesFromJsenvBuild[key]
++     if (resource.versionedUrl) {
++       urls.push(resource.versionedUrl);
++     }
 +   });
 + }
 ```
