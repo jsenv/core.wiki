@@ -278,7 +278,7 @@ Inlining can also be used to inline code written as js module:
 
 
 
-Read more about `as_js_classic` query parameter in [G) Plugins#asJsClassic](G\)-Plugins#42-asjsclassic)
+Read more about `as_js_classic` query parameter in [G) Plugins#asJsClassic](G\)-Plugins#22-asjsclassic)
 
 # 6. Importing UMD
 
@@ -344,7 +344,7 @@ Uncaught ReferenceError: module is not defined
 ```
 
 Obviously.  
-And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Plugins#commonjs](G\)-Plugins#41-commonjs).
+And jsenv won't try to perform automatic module conversion. The conversion to js modules must be done using `jsenvPluginCommonJs` documented in [G) Plugins#commonjs](G\)-Plugins#21-commonjs).
 
 # 8. Loading js module with `<script></script>`
 
@@ -375,7 +375,7 @@ However in specific cases we want things from both worlds:
 - Features from js modules (import and dynamic import)
 - The behaviour of classic script tag: prevent execution of further scripts until this one is done
 
-It's possible to obtain this thanks to `jsenvPluginAsJsClassic` documented in [G) Plugins#asJsClassic](G\)-Plugins#42-asjsclassic).
+It's possible to obtain this thanks to `jsenvPluginAsJsClassic` documented in [G) Plugins#asJsClassic](G\)-Plugins#22-asjsclassic).
 
 <table>
  <tr>
