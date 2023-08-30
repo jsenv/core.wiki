@@ -383,7 +383,7 @@ It's possible to obtain this thanks to `jsenvPluginAsJsClassic` documented in [G
    <a href="E)-Referencing-files">< E) Referencing files</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="G)-Jsenv-plugins">> G) Jsenv plugins</a>
+   <a href="G)-Plugins">> G) Plugins</a>
   </td>
  </tr>
 <table>
