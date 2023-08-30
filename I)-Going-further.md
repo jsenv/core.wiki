@@ -14,7 +14,10 @@ It represents the two JavaScript runtimes supported by jsenv.
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="H)-Demo">< H) Demo</a>
+   <a href="H)-Demos">< H) Demos</a>
+  </td>
+  <td width="2000px" align="right" nowrap>
+   <a href="J)-Test-in-Node.js">> J) Test in Node.js</a>
   </td>
  </tr>
 <table>
