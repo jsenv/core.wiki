@@ -1,6 +1,4 @@
-This page contains information that helps to discover jsenv and gives context useful for the rest of the documentation.
-
-If you can't wait to try jsenv, go to [demo page](<https://github.com/jsenv/core/wiki/J)-Demo>)
+This page helps to discover jsenv, if you can't wait to try it, go directly to [J) Demo](<https://github.com/jsenv/core/wiki/J)-Demo>)
 
 # 1. Overview
 
