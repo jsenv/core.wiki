@@ -1,4 +1,4 @@
-This page helps to discover jsenv, if you can't wait to try it, go directly to [J) Demo](<https://github.com/jsenv/core/wiki/J)-Demo>)
+This page helps to discover jsenv but if you can't wait to try it go directly to [J) Demo](<https://github.com/jsenv/core/wiki/J)-Demo>)
 
 # 1. Overview
 
