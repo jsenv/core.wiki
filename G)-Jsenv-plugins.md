@@ -15,7 +15,7 @@ await startDevServer({
 });
 ```
 
-Plugins are enabled on build as follows: 
+Plugins are enabled during build as follows: 
 
 ```js
 import { build } from "@jsenv/core"
@@ -30,15 +30,163 @@ await build({
 
 A plugin is either:
 
+- transversal: must be passed both to `startDevServer` and `build`.
 - dev only: must be passed to `startDevServer`; Passing it to `build` have no effect. 
 - build only: must be passed to `build`; Passing it to `startDevServer` have no effect.  
-- transversal: must be passed both to `startDevServer` and `build`.
 
-See [2. Dev plugins](#2-dev-plugins), [3. Build plugins](#3-build-plugins) and [4. Transversal plugins](#4-transversal-plugins).
+See [2. Transversal plugins](#2-transversal-plugins), [3. Dev plugins](#3-dev-plugins), [4. Build plugins](#4-build-plugins).
 
-# 2. Dev plugins
+# 2. Transversal plugins
 
-## 2.1 explorer
+## 2.1 commonjs 
+
+Transform file content written in commonjs into js modules. 
+
+```console
+npm i --save-dev @jsenv/plugin-commonjs
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginCommonJs({
+      include: {
+        "./main.js": true,
+      }
+    }),
+  ],
+});
+```
+
+Example of code converted from commonjs to js module:
+
+```diff
+- require("./file.js");
+- module.exports.answer = 42;
+- console.log(process.env.NODE_ENV);
+
++ import("./file.js");
++ export const answer = 42;
++ console.log("development"); // would be "production" after build
+```
+
+Usually it's a package (a node module) that is written in commonjs format.
+In that case configure `include` like this:
+
+```js
+jsenvPluginCommonJs({
+  include: {
+    "file:///**/node_modules/react/": true,
+  },
+});
+```
+
+## 2.2 asJsClassic
+
+When you must use a regular `<script>` for technical reasons but would be happy to have import to split code in several files and dynamic import to lazy load.
+
+This plugin transform file content written in js modules into js classic. 
+
+```console
+npm i --save-dev @jsenv/plugin-as-js-classic
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginAsJsClassic(),
+  ],
+});
+```
+
+Example of code converted from js module to js classic:
+
+```diff
+- import { foo } from "./foo.js";
+- console.log(import.meta.url);
+- console.log(foo);
+
++ const foo = 42;
++ console.log(document.currentScript.src);
++ console.log(foo);
+```
+
+☝️ The content of "./foo.js" was `export const foo = 42;`
+
+Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
+The example below enable conversion to js classic on _main.js_:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Title</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+  </head>
+
+  <body>
+    <script src="./main.js?as_js_classic"></script>
+  </body>
+</html>
+```
+
+## 2.3 preact
+
+```console
+npm i --save-dev @jsenv/plugin-preact
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginPreact } from "@jsenv/plugin-preact";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginPreact(),
+  ],
+});
+```
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsxDEV } from "preact-jsx-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "preact-jsx-runtime";` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Inject preact devtools during dev
+6. Inject name on preact hooks for preact devtools
+
+## 2.4 react
+
+```console
+npm i --save-dev @jsenv/plugin-react
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginReact } from "@jsenv/plugin-react";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginReact(),
+  ],
+});
+```
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsx } from "react/jsx-dev-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "react/jsx-runtime";` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Transpiles react packages from commonjs to js modules
+
+# 3. Dev plugins
+
+## 3.1 explorer
 
 Explorer adds a new behaviour on dev server root url. It will show an HTML page listing a subset of files from the source directory.  
 It is very useful when a project contains multiple HTML files. 
@@ -108,7 +256,7 @@ The page now displays "main files" and "spec files":
 ![Exploring 2023-05-22 16-02-14](https://github.com/jsenv/core/assets/443639/b9d4c7d1-5db7-4cc5-b1b9-fcb3e138b7bb)
 
 
-## 2.2 toolbar
+## 3.2 toolbar
 
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
@@ -152,157 +300,9 @@ The toolbar is composed as follows:
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
 
-# 3. Build plugins
+# 4. Build plugins
 
 There is no plugin specific to build for now.
-
-# 4. Transversal plugins
-
-## 4.1 commonjs 
-
-Transform file content written in commonjs into js modules. 
-
-```console
-npm i --save-dev @jsenv/plugin-commonjs
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginCommonJs } from "@jsenv/plugin-commonjs";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginCommonJs({
-      include: {
-        "./main.js": true,
-      }
-    }),
-  ],
-});
-```
-
-Example of code converted from commonjs to js module:
-
-```diff
-- require("./file.js");
-- module.exports.answer = 42;
-- console.log(process.env.NODE_ENV);
-
-+ import("./file.js");
-+ export const answer = 42;
-+ console.log("development"); // would be "production" after build
-```
-
-Usually it's a package (a node module) that is written in commonjs format.
-In that case configure `include` like this:
-
-```js
-jsenvPluginCommonJs({
-  include: {
-    "file:///**/node_modules/react/": true,
-  },
-});
-```
-
-## 4.2 asJsClassic
-
-When you must use a regular `<script>` for technical reasons but would be happy to have import to split code in several files and dynamic import to lazy load.
-
-This plugin transform file content written in js modules into js classic. 
-
-```console
-npm i --save-dev @jsenv/plugin-as-js-classic
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginAsJsClassic(),
-  ],
-});
-```
-
-Example of code converted from js module to js classic:
-
-```diff
-- import { foo } from "./foo.js";
-- console.log(import.meta.url);
-- console.log(foo);
-
-+ const foo = 42;
-+ console.log(document.currentScript.src);
-+ console.log(foo);
-```
-
-☝️ The content of "./foo.js" was `export const foo = 42;`
-
-Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
-The example below enable conversion to js classic on _main.js_:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Title</title>
-    <meta charset="utf-8" />
-    <link rel="icon" href="data:," />
-  </head>
-
-  <body>
-    <script src="./main.js?as_js_classic"></script>
-  </body>
-</html>
-```
-
-## 4.3 preact
-
-```console
-npm i --save-dev @jsenv/plugin-preact
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginPreact } from "@jsenv/plugin-preact";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginPreact(),
-  ],
-});
-```
-
-1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsxDEV } from "preact-jsx-runtime";` in jsx files during dev
-3. Inject `import { jsx } from "preact-jsx-runtime";` in jsx files during build
-4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
-5. Inject preact devtools during dev
-6. Inject name on preact hooks for preact devtools
-
-## 3.4 react
-
-```console
-npm i --save-dev @jsenv/plugin-react
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginReact } from "@jsenv/plugin-react";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginReact(),
-  ],
-});
-```
-
-1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsx } from "react/jsx-dev-runtime";` in jsx files during dev
-3. Inject `import { jsx } from "react/jsx-runtime";` in jsx files during build
-4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
-5. Transpiles react packages from commonjs to js modules
 
 <table>
  <tr>
