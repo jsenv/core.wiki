@@ -1,4 +1,4 @@
-Official plugins written and maintained by jsenv.
+Official jsenv plugins written and maintained by jsenv.
 
 # 1. Dev, build, transversal
 
