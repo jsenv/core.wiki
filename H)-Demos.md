@@ -55,10 +55,10 @@ The following commands can be used to skip the prompt
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
-   <a href="I)-Build-for-Node.js">< I) Build for Node.js</a>
+   <a href="G)-Plugins">< G) Plugins</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="K)-Going-further">> K) Going further</a>
+   <a href="I)-Going-further">> I) Going further</a>
   </td>
  </tr>
 <table>
