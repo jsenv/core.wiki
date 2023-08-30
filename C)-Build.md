@@ -549,7 +549,7 @@ self.addEventListener("install", (event) => {
 });
 ```
 
-First thing: build recognize `navigator.serviceWorker.register` and consider _sw.js_ is a service worker entry file.
+First thing: build recognize `navigator.serviceWorker.register` and consider _sw.js_ is a service worker entry file.  
 Second thing: build injects code at the top of _sw.js_:
 
 ```diff
