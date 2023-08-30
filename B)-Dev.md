@@ -95,7 +95,7 @@ Dev server support a large set of browsers:
 - Safari on IOS 12+
 - Samsung Internet 9.2+
 
-This is the list of browsers you can use during dev. The browser support of your users is the one obtained [after build](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>).
+This is the list of browsers that can be used during dev. The browser support [after build](<https://github.com/jsenv/core/wiki/C)-Build#211-maximal-browser-support>) is larger.
 
 ## 2.2 Directory structure agnostic
 
