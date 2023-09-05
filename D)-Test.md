@@ -6,8 +6,8 @@ Best parts of jsenv tests:
 
 - A test file is executed like a regular file
   - **debugging a test file === debugging a source file**
-  - Test files are not full of new concepts to learn: switching from source files to test files is easy 
-- Ability to decide where to execute tests: Chrome, Firefox, Safari
+  - switching from source files to test files is easy, it saves a lot of energy
+- Execute tests in Chrome, Firefox and Safari
  
 # 1. How to write and execute tests
 
