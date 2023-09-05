@@ -179,18 +179,18 @@ const expected = 3;
 
 ## 3.1 Web server autostart
 
-`executeTestPlan` check if there is a server listening at `webServer.origin`.  
+Your web server is automatically started if needed. This is done thanks to the `webServer` parameter.
 
-If yes:
+If there is a server listening at `webServer.origin`:  
 
-1. Tests are executed, using the server already started at `webServer.origin`
+1. Tests are executed, using the server already running.
 
-If no:
+If there is no server listening at `webServer.origin`:
 
 1. `webServer.moduleUrl` or `webServer.command` is executed in a separate process 
 2. Code waits for the server to be started, if not started in less than 5s an error is thrown.
 3. Test are executed, using the server started in step 1.
-4. The server is stopped by killing the process used to start it
+4. Once tests are done, server is stopped by killing the process used to start it
 
 ## 3.2 Executing on more browsers
 
