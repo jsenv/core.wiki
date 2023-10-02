@@ -38,7 +38,7 @@ _build.mjs_ | optimize files from _src/_ and write then into _dist/_  | [C) Buil
 _test.mjs_  | execute test files                                      | [D) Test](<D)-Test>)
 
 
-In general it's recommended to execute files via NPM.  
+In general it's recommended to execute files via an alias.  
 To achieve this, the following can be found in _package.json_:
 
 ```json
