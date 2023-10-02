@@ -2,8 +2,6 @@ This page shows how directory and files can be organized while using jsenv. A fe
 
 Jsenv impose zero constraints on your project file structure, you are free to organize files in a different manner.
 
-# 1. Directory structure
-
 ```console
 project/ -> root directory
   dist/ -> build files will be written here
@@ -12,7 +10,7 @@ project/ -> root directory
   package.json
 ```
 
-# 2. File structure
+# 1. File structure
 
 ```console
 project/
@@ -27,7 +25,7 @@ project/
   package.json
 ```
 
-# 3. Scripts
+# 2. Scripts
 
 Executable files are inside `scripts/*`. They can be executed directly with node.
 
