@@ -1,9 +1,7 @@
-This page helps to discover jsenv but if you prefer to try right away, go to [H) Demos](<H)-Demos>).
+This page shows how directory and files are organized in a project using jsenv.  
+There is no constraints on the directory and file structure, it's just an example.
 
 # 1. Directory structure
-
-This section show the directory and file structure of a project using jsenv.
-There is no constraints on the directory and file structure, it's just an example:
 
 _Directory structure_:
 
