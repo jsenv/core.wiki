@@ -41,7 +41,7 @@ node ./scripts/dev.mjs
 ```
 
 In general it's recommended to execute files via an alias.  
-To achieve this, the following can be found in _package.json_:
+To achieve this, the following can be added to _package.json_:
 
 ```json
 "scripts": {
@@ -58,8 +58,6 @@ npm run dev
 npm run build
 npm run test
 ```
-
-
 
 <table>
  <tr>
