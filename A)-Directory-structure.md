@@ -1,4 +1,5 @@
-This page shows how directory and files can be organized while using jsenv. A few key directories and files are introduced like "source files" and "build files".
+This page shows how directory and files can be organized while using jsenv.  
+A few key directories and files are introduced like "source files" and "build files".
 
 Jsenv impose zero constraints on your project structure, you are free to organize files in a different manner.
 
