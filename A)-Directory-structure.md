@@ -1,7 +1,5 @@
 This page shows how directory and files can be organized while using jsenv.  
-A few key directories and files are introduced like "source files" and "build files".
-
-Jsenv impose zero constraints on your project structure, you are free to organize files in a different manner.
+A few key directories and files are introduced like "source files" and "build files":
 
 ```console
 project/       -> root directory
@@ -10,6 +8,8 @@ project/       -> root directory
   src/         -> sources files
   package.json  
 ```
+
+Please note it's an example: jsenv impose zero constraints on your project structure.
 
 With a few files it gives the following result:
 
@@ -28,16 +28,17 @@ project/
 
 `scripts/` contains files executable directly with `node` command.
 
-```console
-node ./scripts/dev.mjs
-```
-
 File        | Description                                             |  Link to doc
 ----------- | ------------------------------------------------------- | -----------------------
 _dev.mjs_   | starts a dev server for files in _src/_                 | [B) Dev](<B)-Dev>) 
 _build.mjs_ | optimize files from _src/_ and write then into _dist/_  | [C) Build](<C)-Build>)
 _test.mjs_  | execute test files                                      | [D) Test](<D)-Test>)
 
+You can execute these files directory with `node`:
+
+```console
+node ./scripts/dev.mjs
+```
 
 In general it's recommended to execute files via an alias.  
 To achieve this, the following can be found in _package.json_:
@@ -57,6 +58,8 @@ npm run dev
 npm run build
 npm run test
 ```
+
+
 
 <table>
  <tr>
