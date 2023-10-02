@@ -310,7 +310,7 @@ There is no plugin specific to build for now.
    <a href="F)-Features">< F) Features</a>
   </td>
   <td width="2000px" align="right" nowrap>
-   <a href="H)-Demos">> H) Demos</a>
+   <a href="H)-Going further">> H) Going further</a>
   </td>
  </tr>
 <table>
