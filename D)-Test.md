@@ -1,6 +1,6 @@
 This page documents how jsenv can be used to write and execute tests. The tests will be executed in a web browser.
   
-If you want to execute tests in Node.js go to [J) Test in Node.js](J\)-Test-in-Node.js).
+If you want to execute tests in Node.js go to [I) Test in Node.js](<I)-Test-in-Node.js>).
 
 Best parts of jsenv tests:
 
