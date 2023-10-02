@@ -1,9 +1,8 @@
-This page shows how directory and files are organized in a project using jsenv.  
-There is no constraints on the directory and file structure, it's just an example.
+This page shows how directory and files can be organized while using jsenv. A few key directories and files are introduced like "source files" and "build files".
+
+Jsenv impose zero constraints on your project file structure, you are free to organize files in a different manner.
 
 # 1. Directory structure
-
-_Directory structure_:
 
 ```console
 project/ -> root directory
@@ -13,7 +12,7 @@ project/ -> root directory
   package.json
 ```
 
-_File structure_:
+# 2. File structure
 
 ```console
 project/
@@ -28,13 +27,16 @@ project/
   package.json
 ```
 
-`scripts/*` can be executed directly with node.
+# 3. Scripts
+
+Executable files are inside `scripts/*`. They can be executed directly with node.
 
 ```console
 node ./scripts/dev.mjs
 ```
 
-In general it's recommended to run these commands via NPM. To achieve this, commands are aliased in _package.json_:
+In general it's recommended to run these commands via NPM.  
+To achieve this, commands are aliased in _package.json_:
 
 ```json
 "scripts": {
