@@ -9,6 +9,16 @@ Best parts of jsenv tests:
   - switching from source files to test files is easy, it saves a lot of energy
 - Execute tests in Chrome, Firefox and Safari
  
+<!--
+When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different:
+
+- code does not execute as it would in source files
+- some tools are used differently in test files, some cannot be used at all
+- you are forced to code in a certain way that is completely different from the one in source files
+
+This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
+-->
+
 # 1. How to write and execute tests
 
 This section shows how to write a test for a source file and execute it using jsenv.
