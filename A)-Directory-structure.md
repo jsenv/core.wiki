@@ -25,20 +25,21 @@ project/
   package.json
 ```
 
-File        | Description                                                                     |  Link to doc
------------ | ------------------------------------------------------------------------------- | -----------
-_dev.mjs_   | starts a dev server for files in _src/_                                         | [B) Dev](<B)-Dev>).  
-_build.mjs_ | generate an optimized version of files inside _src/_ and write then in _dist/_  | [C) Build](<C)-Build>).  
-_test.mjs_  | execute test files                                                              | [D) Test](<D)-Test>)
-
 `scripts/` contains files executable directly with `node` command.
 
 ```console
 node ./scripts/dev.mjs
 ```
 
-In general it's recommended to run these commands via NPM.  
-To achieve this, commands are aliased in _package.json_:
+File        | Description                                             |  Link to doc
+----------- | ------------------------------------------------------- | -----------------------
+_dev.mjs_   | starts a dev server for files in _src/_                 | [B) Dev](<B)-Dev>) 
+_build.mjs_ | optimize files from _src/_ and write then into _dist/_  | [C) Build](<C)-Build>)
+_test.mjs_  | execute test files                                      | [D) Test](<D)-Test>)
+
+
+In general it's recommended to execute files via NPM.  
+To achieve this, the following can be found in _package.json_:
 
 ```json
 "scripts": {
@@ -48,7 +49,7 @@ To achieve this, commands are aliased in _package.json_:
 }
 ```
 
-Then runned using NPM:
+Allowing to execute files using NPM as follows:
 
 ```console
 npm run dev
