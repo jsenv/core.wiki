@@ -147,7 +147,7 @@ total duration: 0.8 second
 
 ## 1.4 Executing a single test
 
-In a real project there would be many test files in the file structure:
+In a real project there would be many test files:
 
 ```
 project/
