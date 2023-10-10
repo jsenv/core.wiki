@@ -8,8 +8,8 @@ Best parts of jsenv build:
   - `import.meta.url`, `import.meta.resolve`
   - top level await
   - worker type module
-- Automatic fallback from js module to js classic
 - Precise cache invalidation
+- Automatic fallback from js module to js classic
 
 # 1. How to build source files
 
