@@ -171,7 +171,7 @@ Debugging test execution can be done using browser dev tools:
 # 2. Assertion library
 
 To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
-In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](../assert). Note that any other assertion library would work.
+In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](https://github.com/jsenv/core/tree/main/packages/independent/assert). Note that any other assertion library would work.
 
 ```diff
 + import { assert } from "@jsenv/assert";
