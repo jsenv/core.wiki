@@ -4,12 +4,12 @@ If you want to execute tests in Node.js go to [I) Test in Node.js](<I)-Test-in-N
 
 Best parts of jsenv tests:
 
-- [Isolated environment](#37-isolated-tab) for each test file
+- [Isolated environment](#33-isolated-environment) for each test file
 - Each test file is executed like a standard file
   - [debugging a test file === debugging a source file](#14-executing-a-single-test)
   - switching from source files to test files is easy, it saves a lot of energy
 - Test files can be executed in [Chrome, Firefox and Safari](#32-execute-on-more-browsers)
-- [Execute tests concurrently](34-execute-tests-concurrently)
+- [Execute tests concurrently](#34-execute-tests-concurrently)
  
 <!--
 When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different:
