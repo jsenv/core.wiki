@@ -107,6 +107,7 @@ However it's recommended to have a directory dedicated to source files.
 ```
 project/
   node_modules/
+    foo/
   .gitignore
   index.html
   package.json
@@ -117,6 +118,7 @@ project/
 ```
 project/
   node_modules/
+    foo/
   src/
     index.html
   .gitignore
