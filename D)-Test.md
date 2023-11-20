@@ -324,18 +324,18 @@ await executeTestPlan({
 });
 ```
 
-## 3.4 Configuring logs
+## 3.6 Configuring logs
 
 TODO:
 - [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
 - [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
 
-## 3.5 importmap
+## 3.7 importmap
 
 TODO:
 - [ ] Explain that importmap can be used in the HTML file to mock file during test execution
 
-## 3.6 Code coverage
+## 3.8 Code coverage
 
 It's possible to collect code coverage while executing tests:
 
@@ -417,7 +417,7 @@ It's still possible to obtain coverage from all browsers by using coverageMethod
 
 ![image](https://github.com/jsenv/core/assets/443639/f797f2f9-c985-4349-be28-9afdf78452be)
 
-## 3.8 Keep browser opened
+## 3.9 Keep browser opened
 
 During test executions browser are opened in headless mode and once all tests are executed all browsers are closed.  
 It's possible to display browser and keep them opened using `keepRunning: true`:
@@ -443,7 +443,7 @@ await executeTestPlan({
 });
 ```
 
-## 3.9 Configuring runtime
+## 3.10 Configuring runtime
 
 The following code forwards custom launch options to playwright
 
