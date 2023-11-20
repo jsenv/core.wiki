@@ -4,10 +4,12 @@ If you want to execute tests in Node.js go to [I) Test in Node.js](<I)-Test-in-N
 
 Best parts of jsenv tests:
 
-- A test file is executed like a regular file
+- [Isolated environment](#37-isolated-tab) for each test file
+- Each test file is executed like a standard file
   - [debugging a test file === debugging a source file](#14-executing-a-single-test)
   - switching from source files to test files is easy, it saves a lot of energy
-- Execute tests in Chrome, Firefox and Safari
+- Test files can be executed in [Chrome, Firefox and Safari](#32-executing-on-more-browsers)
+- Test files can be executed [concurrently]()
  
 <!--
 When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different:
@@ -19,7 +21,7 @@ When coding, we spend most of our time working on source files. At some point we
 This huge gap between source files and test files creates a context switching costing a lot of cognitive energy.  
 -->
 
-# 1. How to write and execute tests
+# 1. Usage
 
 This section shows how to write a test for a source file and execute it using jsenv.
 
@@ -254,7 +256,44 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-## 3.3 Allocated time
+## 3.3 Isolated tab
+
+Each test is executed in a browser tab using one instance of the browser.
+It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
+
+```js
+import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test";
+``` 
+
+## 3.4 Executing tests concurrently
+
+By default tests are executed sequentially: test waits for the previous one to start. It's possible to execute them concurrently using `concurrency` parameter.
+
+```js
+import {
+  executeTestPlan,
+  chromium,
+} from "@jsenv/test";
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  concurrency: true,
+  testPlan: {
+    "./src/**/*.test.html": {
+      chromium: {
+        runtime: chromium(),
+      },
+    },
+  },
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
+});
+```
+
+## 3.5 Allocated time per test
 
 Each file is given 30s to execute.
 If this duration is exceeded the browser tab is closed and execution is considered as failed.
@@ -376,15 +415,6 @@ By default coverages from firefox and webkit are ignored because:
 It's still possible to obtain coverage from all browsers by using coverageMethodForBrowsers: "istanbul":
 
 ![image](https://github.com/jsenv/core/assets/443639/f797f2f9-c985-4349-be28-9afdf78452be)
-
-## 3.7 Isolated tab
-
-Each test is executed in a browser tab using one instance of the browser.
-It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
-
-```js
-import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test";
-``` 
 
 ## 3.8 Keep browser opened
 
