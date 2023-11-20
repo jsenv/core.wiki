@@ -20,7 +20,7 @@ import "/node_modules/amazing-package/index.js?v=1.0.0";
 
 ☝️ Here _amazing-package/package.json_ contains `"version": "1.0.0"`
 
-It allows to put node modules files into the browser cache according to the version found in its _package.json_. The cache duration is 1 year. A nice side effect: the version of the package being used is easy to spot.
+It allows to put node modules files into the browser cache according to the version found in its _package.json_. The cache duration is 1 year. A nice bonus: the version of the package being used is easy to spot.
 
 It is possible to control in which files node esm resolution applies, code below would enable it inside HTML and CSS:
 
@@ -132,6 +132,7 @@ await startDevServer({
 + injections: {
 +   "./main.js": () => {
 +     return { __ENV__: "dev" }
++   },
 + },
 });
 ```
@@ -156,6 +157,7 @@ await build({
 + injections: {
 +   "./main.js": () => {
 +     return { __ENV__: "build" };
++   },
 + },
 });
 ```
@@ -312,7 +314,7 @@ window.Hls;
 
 Let's see what happens if we try to execute code using CommonJs in a browser.
 
-> This example is simplified but correspond to what happens when code is importing from a package written in CommonJs, like react.
+> This example is simplified but correspond to what happens when code imports a package written in CommonJs, like react.
 
 _index.html_:
 
