@@ -106,14 +106,17 @@ However it's recommended to have a directory dedicated to source files.
 
 ```
 project/
+  node_modules/
   .gitignore
   index.html
+  package.json
 ```
 
 **Better**: source files have their own directory
 
 ```
 project/
+  node_modules/
   src/
     index.html
   .gitignore
