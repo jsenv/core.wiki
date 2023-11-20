@@ -126,6 +126,7 @@ project/
   src/
     index.html
   .gitignore
+  package.json
 ```
 
 ## 2.3 Root url equivalence
