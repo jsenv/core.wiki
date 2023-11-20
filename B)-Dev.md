@@ -198,7 +198,8 @@ The error overlay is a visual element displayed when there is an error:
 
 ![image](https://github.com/jsenv/core/assets/443639/3ecd51ac-7851-4201-93dd-30892e23f11c)
 
-It complements error(s) displayed in browser devtools. Error overlay exists because many errors happen during dev and it is very handy to have a feedback.
+It complements error(s) displayed in browser devtools.
+Error overlay exists because lots of errors occur during dev and it is handy to have a feedback without having to open browser devtools.
 
 The following HTML was used to produce the error (it tries to load _main.js_ but the file does not exists):
 
