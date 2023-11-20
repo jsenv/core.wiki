@@ -358,7 +358,7 @@ It's possible to configure the build urls to obtain the following:
 + <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
 ```
 
-Example of code putting `"https://cdn.example.com"` in front of every urls in the build file contents.
+Example of code putting `"https://cdn.example.com"` in front of every urls in the build file contents:
 
 ```js
 import { build } from "@jsenv/core"
@@ -375,7 +375,7 @@ await build({
 
 ### 2.5.2 Versioning
 
-When versioning method is not specified, the version is injected as url search param
+When versioning method is not specified, the version is injected as url search param:
 
 ```html
 <script type="module" src="/js/main.js?v=16e5f70d"></script>
@@ -386,6 +386,13 @@ Effect of filename versioning method:
 ```diff
 - <script type="module" src="/js/main.js?v=16e5f70d"></script>
 + <script type="module" src="/js/main-16e5f70d.js"></script>
+```
+
+Effect of disabling versioning:
+
+```diff
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="/js/main.js"></script>
 ```
 
 Example of code using filename versioning method:
@@ -403,7 +410,7 @@ await build({
 });
 ```
 
-Finally versioning can be disabled as follow:
+Example of code disabling versioning:
 
 ```js
 import { build } from "@jsenv/core"
@@ -416,13 +423,6 @@ await build({
   },
   versioning: false,
 });
-```
-
-Effect of versioning disabled:
-
-```diff
-- <script type="module" src="/js/main.js?v=16e5f70d"></script>
-+ <script type="module" src="/js/main.js"></script>
 ```
 
 ## 2.6 Precise cache invalidation
