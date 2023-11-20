@@ -108,6 +108,8 @@ However it's recommended to have a directory dedicated to source files.
 project/
   node_modules/
     foo/
+      foo.js
+      package.json
   .gitignore
   index.html
   package.json
@@ -119,6 +121,8 @@ project/
 project/
   node_modules/
     foo/
+      foo.js
+      package.json
   src/
     index.html
   .gitignore
