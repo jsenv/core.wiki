@@ -8,8 +8,8 @@ Best parts of jsenv tests:
 - Each test file is executed like a standard file
   - [debugging a test file === debugging a source file](#14-executing-a-single-test)
   - switching from source files to test files is easy, it saves a lot of energy
-- Test files can be executed in [Chrome, Firefox and Safari](#32-executing-on-more-browsers)
-- Test files can be executed [concurrently]()
+- Test files can be executed in [Chrome, Firefox and Safari](#32-execute-on-more-browsers)
+- [Execute tests concurrently](34-execute-tests-concurrently)
  
 <!--
 When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different:
@@ -170,7 +170,7 @@ Debugging test execution can be done using browser dev tools:
 
 ![Title 2023-05-10 14-18-33](https://github.com/jsenv/core/assets/443639/6be90afb-9092-452a-87b3-fc9eba240bfd)
 
-# 2. Assertion library
+# 2. Assertions
 
 To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
 In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](https://github.com/jsenv/core/tree/main/packages/independent/assert). Note that any other assertion library would work.
@@ -204,7 +204,7 @@ If there is no server listening at `webServer.origin`:
 3. Test are executed, using the server started in step 1.
 4. Once tests are done, server is stopped by killing the process used to start it
 
-## 3.2 Executing on more browsers
+## 3.2 Execute on more browsers
 
 ```js
 import { executeTestPlan, chromium, firefox, webkit } from "@jsenv/test";
@@ -256,16 +256,17 @@ total duration: 4.1 seconds
 ----------------------------------------
 ```
 
-## 3.3 Isolated tab
+## 3.3 Isolated environment
 
-Each test is executed in a browser tab using one instance of the browser.
-It's possible, but a bit slower, to dedicate a browser instance per test using the following runtimes:
+Each test is executed in a browser tab using one instance of the browser.  
+
+If you need to push isolation even further you can dedicate a browser instance per test using `chromiumIsolatedTab` instead of `chromium`. Also works for firefox and webkit.
 
 ```js
 import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test";
 ``` 
 
-## 3.4 Executing tests concurrently
+## 3.4 Execute tests concurrently
 
 By default tests are executed sequentially: test waits for the previous one to start. It's possible to execute them concurrently using `concurrency` parameter.
 
