@@ -137,40 +137,39 @@ const sheet = await import("./style.css", {
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 ```
 
-## 4.2 CSS urls
+## 4.2 Urls
+
+You can use [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL/URL)<sup>↗</sup>  constructor to reference an other file:
 
 ```js
+const textUrl = new URL("./file.txt", import.meta.url);
+```
+
+You can also use [import.meta.resolve](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta/resolve)<sup>↗</sup>:
+
+```diff
+- const textUrl = new URL("./file.txt", import.meta.url);
++ const textUrl = import.meta.resolve("./file.txt");
+```
+
+The way you want to use that url afterwards is up to you; some prevalant uses cases:
+
+```js
+// inject css in the document
 const cssUrl = new URL("./style.css", import.meta.url);
 const link = document.createElement("link");
 link.rel = "stylesheet";
 link.href = cssUrl;
 document.head.appendChild(link);
-```
 
-Or
-
-```diff
-- const cssUrl = new URL("./style.css", import.meta.url);
-+ const cssUrl = import.meta.resolve("./style.css");
-```
-
-## 4.3 Image urls
-
-```js
+// inject an image in the document
 const imageUrl = new URL("./img.png", import.meta.url);
 const img = document.createElement("img");
 img.src = imageUrl;
 document.body.appendChild(img);
 ```
 
-Or
-
-```diff
-- const imageUrl = new URL("./img.png", import.meta.url);
-+ const imageUrl = import.meta.resolve("./img.png");
-```
-
-## 4.4 Worker urls
+## 4.3 Worker urls
 
 Depending how the worker file is written one of the 2 solutions below must be used
 
@@ -248,7 +247,7 @@ img.src = imageUrl;
 document.body.appendChild(img);
 ```
 
-When js is inlined between `<script>` tags inside html `window.location` must be used. It is because in this situation `document.currentScript.src` would be `undefined`.
+When js is inlined between `<script>` tags inside html `window.location` must be used. 
 
 ```diff
 <script>
@@ -256,6 +255,8 @@ When js is inlined between `<script>` tags inside html `window.location` must be
 +   const jsonUrl = new URL('./file.json', window.location);
 </script>
 ```
+
+It is because in this situation `document.currentScript.src` would be `undefined`.
 
 <table>
  <tr>
