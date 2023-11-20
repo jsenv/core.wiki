@@ -6,7 +6,7 @@ Best parts of jsenv dev server:
 - Code served is compatible with main browsers of the market, even old versions
 - Instruct browser to autoreload when a file is saved, with support for hot reloading
 
-# 1. How to start dev server
+# 1. Usage
 
 This section shows how to serve a project source files using jsenv.
 
