@@ -248,7 +248,7 @@ img.src = imageUrl;
 document.body.appendChild(img);
 ```
 
-Beware in case js is inline into `<script>` inside html because `document.currentScript.src` returns `undefined`. In that case `window.location` must be used.
+When js is inlined between `<script>` tags inside html `window.location` must be used. It is because in this situation `document.currentScript.src` would be `undefined`.
 
 ```diff
 <script>
