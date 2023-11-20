@@ -443,7 +443,7 @@ await executeTestPlan({
 });
 ```
 
-## 3.9 Configuring execution
+## 3.9 Configuring runtime
 
 The following code forwards custom launch options to playwright
 
