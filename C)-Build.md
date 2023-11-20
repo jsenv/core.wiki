@@ -11,7 +11,7 @@ Best parts of jsenv build:
 - Precise cache invalidation
 - Automatic fallback from js module to js classic
 
-# 1. How to build source files
+# 1. Usage
 
 This section shows how to build project source files using jsenv.
 
@@ -90,13 +90,6 @@ By default build generates code compatible with the following browsers:
 - Opera 51+
 - Safari on IOS 12+
 - Samsung Internet 9.2+
-
-All things **part of web standards** for HTML, CSS and JavaScript are transformed accordingly. This includes for instance:
-
-- `<script type="module">`
-- top level `await`
-- import assertions
-- etc...
 
 The browser support can be increased or decreased using `runtimeCompat`:
 
@@ -216,7 +209,7 @@ dist/
 
 ### 2.2.2 Assets directory
 
-It's also possible to regroup assets into a dedicated directory using `assetsDirectory` parameter:
+It's possible to regroup assets into a dedicated directory using `assetsDirectory` parameter:
 
 ```js
 import { build } from "@jsenv/core"
@@ -246,7 +239,7 @@ dist/
 
 ## 2.3 Bundling
 
-Bundling drastically reduces the number of files after build by concatenating file contents.
+Bundling drastically reduces the number of files after build by concatenating file contents. It is enabled by default.
 
 The bundlers used under the hood are described in the table below:
 
@@ -305,7 +298,7 @@ The source files not assigned by `chunks` are distributed optimally into build f
 
 ## 2.4 Minification
 
-Minification decreases file size.
+Minification decreases file size. It is enabled by default.
 
 The minifiers used under the hood are described in the table below:
 
@@ -358,7 +351,14 @@ Becomes the following _dist/index.html_:
 
 ### 2.5.1 Base
 
-The code below puts `"https://cdn.example.com"` in front of every url specifiers.
+It's possible to configure the build urls to obtain the following:
+
+```diff
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
+```
+
+Example of code putting `"https://cdn.example.com"` in front of every urls in the build file contents.
 
 ```js
 import { build } from "@jsenv/core"
@@ -373,13 +373,6 @@ await build({
 });
 ```
 
-And would have the following effect on urls inside _dist/index.html_: 
-
-```diff
-- <script type="module" src="/js/main.js?v=16e5f70d"></script>
-+ <script type="module" src="https://cdn.example.com/js/main.js?v=16e5f70d"></script>
-```
-
 ### 2.5.2 Versioning
 
 When versioning method is not specified, the version is injected as url search param
@@ -388,7 +381,14 @@ When versioning method is not specified, the version is injected as url search p
 <script type="module" src="/js/main.js?v=16e5f70d"></script>
 ```
 
-The following code configure version to be part of the file name in the build directory instead of being a search param.
+Effect of filename versioning method:
+
+```diff
+- <script type="module" src="/js/main.js?v=16e5f70d"></script>
++ <script type="module" src="/js/main-16e5f70d.js"></script>
+```
+
+Example of code using filename versioning method:
 
 ```js
 import { build } from "@jsenv/core"
@@ -401,13 +401,6 @@ await build({
   },
   versioningMethod: "filename",
 });
-```
-
-Effect of `"filename"` versioning method:
-
-```diff
-- <script type="module" src="/js/main.js?v=16e5f70d"></script>
-+ <script type="module" src="/js/main-16e5f70d.js"></script>
 ```
 
 Finally versioning can be disabled as follow:
