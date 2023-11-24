@@ -260,10 +260,31 @@ total duration: 4.1 seconds
 
 Each test is executed in a browser tab using one instance of the browser.  
 
-If you need to push isolation even further you can dedicate a browser instance per test using `chromiumIsolatedTab` instead of `chromium`. Also works for firefox and webkit.
+If you need to push isolation even further you can dedicate a browser instance per test. Use `chromiumIsolatedTab` instead of `chromium`, same for firefox and webkit.
 
 ```js
-import { chromiumIsolatedTab, firefoxIsolatedTab, webkitIsolatedTab } from "@jsenv/test";
+import {
+  executeTestPlan,
+  chromiumIsolatedTab,
+  firefoxIsolatedTab,
+  webkitIsolatedTab
+} from "@jsenv/test";
+
+await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.html": {
+      chromium: {
+        runtime: chromiumIsolatedTab(),
+      },
+    },
+  },
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
+});
 ``` 
 
 ## 3.4 Execute tests concurrently
