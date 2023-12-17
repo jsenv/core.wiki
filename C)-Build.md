@@ -500,7 +500,7 @@ Here again, remove the resource hint from the html file as it becomes useless af
 ## 2.8 plugins
 
 Array of custom jsenv plugins that will be used while building files.  
-Read more in [I) Jsenv-plugins](I\)-Jsenv-plugins).
+Read more in [G) Plugins](G\)-Plugins).
 
 ## 2.9 Symbiosis with service worker
 
