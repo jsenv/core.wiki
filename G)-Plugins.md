@@ -86,26 +86,7 @@ jsenvPluginCommonJs({
 
 ## 2.2 asJsClassic
 
-When you must use a regular `<script>` for technical reasons but would be happy to have import to split code in several files and dynamic import to lazy load.
-
-This plugin transform file content written in js modules into js classic. 
-
-```console
-npm i --save-dev @jsenv/plugin-as-js-classic
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginAsJsClassic(),
-  ],
-});
-```
-
-Example of code converted from js module to js classic:
+This plugin transform file content written in js modules into js classic:
 
 ```diff
 - import { foo } from "./foo.js";
@@ -117,8 +98,9 @@ Example of code converted from js module to js classic:
 + console.log(foo);
 ```
 
-☝️ The content of "./foo.js" was `export const foo = 42;`
+☝️ The content of _./foo.js_ was `export const foo = 42;`
 
+It allow to use import to split code in several files and dynamic import to lazy load on classic script tag.
 Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
 The example below enable conversion to js classic on _main.js_:
 
@@ -135,6 +117,25 @@ The example below enable conversion to js classic on _main.js_:
     <script src="./main.js?as_js_classic"></script>
   </body>
 </html>
+```
+
+To enable this plugin, install it with npm:
+
+```console
+npm i --save-dev @jsenv/plugin-as-js-classic
+```
+
+And pass it via _plugins_ parameter:
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginAsJsClassic } from "@jsenv/plugin-as-js-classic";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginAsJsClassic(),
+  ],
+});
 ```
 
 ## 2.3 preact
