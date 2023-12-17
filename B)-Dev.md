@@ -303,7 +303,7 @@ await startDevServer({
 });
 ```
 
-See the list of plugins in [G) Jsenv plugins](<G)-Jsenv-plugins>)
+See the list of plugins in [G) Jsenv plugins](<G)-plugins>)
 
 ## 2.8 sourcemaps
 
