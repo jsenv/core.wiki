@@ -2,6 +2,12 @@ Official jsenv plugins written and maintained by jsenv.
 
 # 1. Dev, build, transversal
 
+A plugin is either:
+
+- transversal: must be passed both to `startDevServer` and `build`.
+- dev only: must be passed to `startDevServer`; Passing it to `build` have no effect. 
+- build only: must be passed to `build`; Passing it to `startDevServer` have no effect.  
+
 Plugins are enabled during dev as follows:
 
 ```js
@@ -27,12 +33,6 @@ await build({
   ],
 });
 ```
-
-A plugin is either:
-
-- transversal: must be passed both to `startDevServer` and `build`.
-- dev only: must be passed to `startDevServer`; Passing it to `build` have no effect. 
-- build only: must be passed to `build`; Passing it to `startDevServer` have no effect.  
 
 See [2. Transversal plugins](#2-transversal-plugins), [3. Dev plugins](#3-dev-plugins), [4. Build plugins](#4-build-plugins).
 
