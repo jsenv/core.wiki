@@ -288,7 +288,7 @@ The toolbar is composed as follows:
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-toolbar
