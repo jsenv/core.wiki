@@ -9,7 +9,6 @@ Best parts of jsenv build:
   - top level await
   - worker type module
 - [Precise cache invalidation](#26-precise-cache-invalidation)
-- Automatic fallback from js module to js classic
 
 # 1. Usage
 
