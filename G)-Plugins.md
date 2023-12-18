@@ -264,21 +264,6 @@ The page now displays "main files" and "spec files":
 Inject a toolbar in html files. 
 This toolbar display various info and can configure jsenv behaviour during dev; for instance to disable autoreload on change for a moment.
 
-```console
-npm i --save-dev @jsenv/plugin-toolbar
-```
-
-```js
-import { startDevServer } from "@jsenv/core";
-import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar";
-
-await startDevServer({
-  plugins: [
-    jsenvPluginToolbar(),
-  ],
-});
-```
-
 By default the toolbar is hidden, there is a discrete way to open it at the bottom right of the page.
 
 ![Title 2022-12-12 09-42-28](https://user-images.githubusercontent.com/443639/207000431-4948938b-a434-4a19-b80d-af918610382a.png)
@@ -302,6 +287,23 @@ The toolbar is composed as follows:
 | Server indicator    | Displays state of connection with jsenv dev server                    |
 | Settings button     | Button to open toolbar settings                                       |
 | Close button        | Button to close the toolbar                                           |
+
+### Installation and configuration
+
+```console
+npm i --save-dev @jsenv/plugin-toolbar
+```
+
+```js
+import { startDevServer } from "@jsenv/core";
+import { jsenvPluginToolbar } from "@jsenv/plugin-toolbar";
+
+await startDevServer({
+  plugins: [
+    jsenvPluginToolbar(),
+  ],
+});
+```
 
 # 4. Build plugins
 
