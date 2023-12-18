@@ -3,12 +3,12 @@ This page documents how jsenv can be used to generate an optimized version of so
 Best parts of jsenv build:
 
 - Large browser support
-- Full support and usage of feature related to js modules
+- Support all features related to js modules
   - `<script type="importmap">`
   - `import.meta.url`, `import.meta.resolve`
   - top level await
   - worker type module
-- Precise cache invalidation
+- [Precise cache invalidation](#26-precise-cache-invalidation)
 - Automatic fallback from js module to js classic
 
 # 1. Usage
