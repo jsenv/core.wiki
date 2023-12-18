@@ -40,7 +40,19 @@ See [2. Transversal plugins](#2-transversal-plugins), [3. Dev plugins](#3-dev-pl
 
 ## 2.1 commonjs 
 
-Transform file content written in commonjs into js modules. 
+Transform file content written in commonjs into js modules:
+
+```diff
+- require("./file.js");
+- module.exports.answer = 42;
+- console.log(process.env.NODE_ENV);
+
++ import("./file.js");
++ export const answer = 42;
++ console.log("development"); // would be "production" after build
+```
+
+### Installation and configuration
 
 ```console
 npm i --save-dev @jsenv/plugin-commonjs
@@ -59,18 +71,6 @@ await startDevServer({
     }),
   ],
 });
-```
-
-Example of code converted from commonjs to js module:
-
-```diff
-- require("./file.js");
-- module.exports.answer = 42;
-- console.log(process.env.NODE_ENV);
-
-+ import("./file.js");
-+ export const answer = 42;
-+ console.log("development"); // would be "production" after build
 ```
 
 Usually it's a package (a node module) that is written in commonjs format.
@@ -119,13 +119,11 @@ The example below enable conversion to js classic on _main.js_:
 </html>
 ```
 
-To enable this plugin, install it with npm:
+### Installation and configuration
 
 ```console
 npm i --save-dev @jsenv/plugin-as-js-classic
 ```
-
-And pass it via _plugins_ parameter:
 
 ```js
 import { startDevServer } from "@jsenv/core";
@@ -139,6 +137,15 @@ await startDevServer({
 ```
 
 ## 2.3 preact
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsxDEV } from "preact-jsx-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "preact-jsx-runtime";` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Inject preact devtools during dev
+6. Inject name on preact hooks for preact devtools
+
+### Installation and configuration
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -155,14 +162,15 @@ await startDevServer({
 });
 ```
 
-1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsxDEV } from "preact-jsx-runtime";` in jsx files during dev
-3. Inject `import { jsx } from "preact-jsx-runtime";` in jsx files during build
-4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
-5. Inject preact devtools during dev
-6. Inject name on preact hooks for preact devtools
-
 ## 2.4 react
+
+1. Transpile jsx in some files (".jsx" and ".tsx")
+2. Inject `import { jsx } from "react/jsx-dev-runtime";` in jsx files during dev
+3. Inject `import { jsx } from "react/jsx-runtime";` in jsx files during build
+4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
+5. Transpiles react packages from commonjs to js modules
+
+### Installation and configuration
 
 ```console
 npm i --save-dev @jsenv/plugin-react
@@ -179,18 +187,17 @@ await startDevServer({
 });
 ```
 
-1. Transpile jsx in some files (".jsx" and ".tsx")
-2. Inject `import { jsx } from "react/jsx-dev-runtime";` in jsx files during dev
-3. Inject `import { jsx } from "react/jsx-runtime";` in jsx files during build
-4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
-5. Transpiles react packages from commonjs to js modules
-
 # 3. Dev plugins
 
 ## 3.1 explorer
 
-Explorer adds a new behaviour on dev server root url. It will show an HTML page listing a subset of files from the source directory.  
+This plugin adds a new behaviour on dev server: the root url displays an HTML page listing a subset of files from the source directory:
+
+![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
+
 It is very useful when a project contains multiple HTML files. 
+
+### Installation and configuration
 
 ```console
 npm i --save-dev @jsenv/plugin-explorer
@@ -206,10 +213,6 @@ await startDevServer({
   ],
 });
 ```
-
-Screenshot after opening `http://localhost:3456`:
-
-![screenshot explorer.html](https://github.com/jsenv/core/assets/443639/4efd2fb9-4108-4413-86d0-3300a56e49d8)
 
 Your main HTML file can be opened by visiting the exact url, like `http://localhost:3456/index.html`:
 
@@ -255,7 +258,6 @@ await startDevServer({
 The page now displays "main files" and "spec files":
 
 ![Exploring 2023-05-22 16-02-14](https://github.com/jsenv/core/assets/443639/b9d4c7d1-5db7-4cc5-b1b9-fcb3e138b7bb)
-
 
 ## 3.2 toolbar
 
