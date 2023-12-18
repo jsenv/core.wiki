@@ -40,7 +40,7 @@ See [2. Transversal plugins](#2-transversal-plugins), [3. Dev plugins](#3-dev-pl
 
 ## 2.1 commonjs 
 
-Transform file content written in commonjs into js modules:
+This plugins transforms file content written in commonjs into js modules:
 
 ```diff
 - require("./file.js");
