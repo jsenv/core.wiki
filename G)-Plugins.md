@@ -52,7 +52,7 @@ Transform file content written in commonjs into js modules:
 + console.log("development"); // would be "production" after build
 ```
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-commonjs
@@ -119,7 +119,7 @@ The example below enable conversion to js classic on _main.js_:
 </html>
 ```
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-as-js-classic
@@ -145,7 +145,7 @@ await startDevServer({
 5. Inject preact devtools during dev
 6. Inject name on preact hooks for preact devtools
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-preact
@@ -170,7 +170,7 @@ await startDevServer({
 4. Inject `import.meta.hot` in jsx files (enable partial reload/HMR)
 5. Transpiles react packages from commonjs to js modules
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-react
@@ -197,7 +197,7 @@ This plugin adds a new behaviour on dev server: the root url displays an HTML pa
 
 It is very useful when a project contains multiple HTML files. 
 
-### Installation and configuration
+**Installation and configuration**
 
 ```console
 npm i --save-dev @jsenv/plugin-explorer
