@@ -464,6 +464,8 @@ await executeTestPlan({
 });
 ```
 
+In that case execution timeouts are disabled.
+
 ## 3.10 Configuring runtime
 
 The following code forwards custom launch options to playwright
@@ -499,14 +501,14 @@ See https://playwright.dev/docs/api/class-browsertype#browser-type-launch
 
 # 4. JavaScript API
 
-## 4.1 testPlanReport
+## 4.1 testPlanResult
 
-The value returned by `executeTestPlan` is an object called `testPlanReport`.  
+The value returned by `executeTestPlan` is an object called `testPlanResult`.  
 
 ```js
 import { executeTestPlan } from "@jsenv/test";
 
-const testPlanReport = await executeTestPlan();
+const testPlanResult = await executeTestPlan();
 ```
 
 It contains all execution results and a few more infos
