@@ -1,3 +1,5 @@
+⚠️ Documentation in progress ⚠️ 
+
 The HTML coverage can be opened in a browser:
 
 ![Code coverage report for sum js 2023-05-11 09-46-17](https://github.com/jsenv/core/assets/443639/4190f398-86e7-4fb9-8c80-c4651d5ef9fd)
