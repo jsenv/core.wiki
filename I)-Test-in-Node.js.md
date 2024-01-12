@@ -286,7 +286,11 @@ You'll need to create an importmap file and install [node-loader-importmap](http
 
 ## 5.5 Code coverage
 
-TODO: same as [D) Test#code_coverage](D\)-Test#66-code-coverage) except screenshots
+Code coverage can be collected while executing test files.
+
+![file js](https://github.com/jsenv/core/assets/443639/2bc5eb1d-c041-4f03-bd19-6a3db1a24883)
+
+Read more in [K) Test coverage](<K) Test coverage>)
 
 <table>
  <tr>
