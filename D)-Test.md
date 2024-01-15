@@ -414,6 +414,8 @@ if (window.navigator.userAgent.includes("Firefox")) {
 }
 ```
 
+We want to execute the file in Firefox, Chrome and Webkit and collect coverage:
+
 ```js
 import {
   executeTestPlan,
@@ -449,7 +451,7 @@ const testPlanResult = await executeTestPlan({
 reportCoverageAsHtml(testResult, new URL('./coverage/', import.meta.url));
 ```
 
-You would end up with the following coverage:
+The resulting coverage looks as follow:
 
 ![file js](https://github.com/jsenv/core/assets/443639/90c5fd38-028b-477a-8455-db52f0379bd2)
 
@@ -465,11 +467,11 @@ disable this warning with coverage.v8ConflictWarning: false
 force coverage using istanbul with coverage.methodForBrowsers: "istanbul"
 ```
 
-At this point either you disable the warning because coverage from chromium is enough with `coverage: { v8ConflictWarning: false }`.  
-Or you force chromium to use "istanbul" so that coverage can be merged with `coverage: { methodForBrowsers: "istanbul" }`
+At this point either you disable the warning with `coverage: { v8ConflictWarning: false }`.  
+
+Or you force chromium to use "istanbul" so that coverage can be merged with the one from firefox and webkit with `coverage: { methodForBrowsers: "istanbul" }`
 
 ![many_istanbul js](https://github.com/jsenv/core/assets/443639/efc740e4-7f99-4fa6-adf0-4b8e2be545de)
-
 
 ## 3.7 Keep browser opened
 
