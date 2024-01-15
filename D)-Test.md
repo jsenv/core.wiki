@@ -136,15 +136,15 @@ node ./scripts/test.mjs
 It will display the following output in the terminal:
 
 ```console
-✔ execution 1 of 1 completed (all completed)
-file: src/sum.test.html
-runtime: chromium/112.0.5615.29
-duration: 0.7 second
+------------ 1 execution to run -------------
+chromium (chromium@120.0.6099.28)
+---------------------------------------------
 
--------------- summary -----------------
+✔ 1/1 src/sum.test.html [0.4s]
+
+------------------ summary ------------------
 1 execution: all completed
-total duration: 0.8 second
-----------------------------------------
+duration: 2.1s
 ```
 
 ## 1.4 Executing a single test
@@ -232,47 +232,42 @@ await executeTestPlan({
 });
 ```
 
+Before executing tests, install firefox and webkit dependencies with the following command:
+
 ```console
 npm i --save-dev @playwright/browser-firefox
 npm i --save-dev @playwright/browser-webkit
 ```
 
-The terminal output would be the following:
+The terminal output:
 
 ```console
-✔ execution 1 of 3 completed (all completed)
-file: src/sum.test.html
-runtime: chromium/112.0.5615.29
-duration: 0.7 second
+------------ 3 executions to run ------------
+1 with chromium (chromium@120.0.6099.28)
+1 with firefox (firefox@119.0)
+1 with webkit (webkit@17.4)
+---------------------------------------------
 
-✔ execution 2 of 3 completed (all completed)
-file: src/sum.test.html
-runtime: firefox/111.0
-duration: 0.9 second
+✔ 1/3 src/sum.test.html [chromium/0.6s]
+✔ 2/3 src/sum.test.html [firefox/0.3s]
+✔ 3/3 src/sum.test.html [webkit/0.6s]
 
-✔ execution 3 of 3 completed (all completed)
-file: src/sum.test.html
-runtime: webkit/16.4
-duration: 0.4 second
-
--------------- summary -----------------
+------------------ summary ------------------
 3 executions: all completed
-total duration: 4.1 seconds
-----------------------------------------
+duration: 4.1s
 ```
 
 ## 3.3 Isolated environment
 
 Each test is executed in a browser tab using one instance of the browser.  
 
-If you need to push isolation even further you can dedicate a browser instance per test. Use `chromiumIsolatedTab` instead of `chromium`, same for firefox and webkit.
+If you need to push isolation even further you can dedicate a browser instance per test. 
+Use `chromiumIsolatedTab` instead of `chromium`. The same can be done for firefox and webkit.
 
 ```js
 import {
   executeTestPlan,
   chromiumIsolatedTab,
-  firefoxIsolatedTab,
-  webkitIsolatedTab
 } from "@jsenv/test";
 
 await executeTestPlan({
