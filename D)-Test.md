@@ -289,8 +289,8 @@ await executeTestPlan({
 
 ## 3.4 Parallelism
 
-By default tests are executed in parallel: executions are started one after an other without waiting for the previous one to finish.  
-It's possible to configure parallelism or disable it entirely using `parallel` parameter.
+Executions are started one after an other without waiting for the previous one to finish.  
+It's possible to configure parallelism using `parallel` parameter.
 
 ```js
 import {
@@ -329,6 +329,8 @@ Controls the maximum number of execution started in parallel.
 | 1             | Only one (disable parallelism)      |
 | 5             | 5                                   |
 | 90% (default) | 90% of CPU available on the machine |
+
+Parallelism can also be disabled with `parallel: false` which is equivalent to `parallel: { max: 1 }`.
 
 ### 3.4.2 parallel.maxCpu
 
