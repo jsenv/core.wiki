@@ -397,7 +397,6 @@ const testResult = await executeTestPlan({
     "./src/**/*.test.html": {
       chromium: {
         runtime: chromium(),
-        allocatedMs: 60_000,
       },
     },
   },
@@ -429,7 +428,6 @@ const testResult = await executeTestPlan({
     "./src/**/*.test.html": {
       chromium: {
         runtime: chromium(),
-        allocatedMs: 60_000,
       },
     },
   },
