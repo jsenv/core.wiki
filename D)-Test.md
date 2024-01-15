@@ -122,10 +122,10 @@ Before executing test, install dependencies with the following commands
 ```console
 npm i --save-dev @jsenv/core
 npm i --save-dev @jsenv/test
-npm i --save-dev playwright
+npm i --save-dev @playwright/browser-chromium
 ```
 
-☝️ [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used by `@jsenv/test` to start a web browser.  
+☝️ [playwright](https://github.com/microsoft/playwright)<sup>↗</sup> is used by `@jsenv/test` to start a web browser (chromium). 
 
 Everything is ready, test can be executed with the following command:
 
@@ -230,6 +230,11 @@ await executeTestPlan({
     moduleUrl: new URL("./dev.mjs", import.meta.url),
   },
 });
+```
+
+```console
+npm i --save-dev @playwright/browser-firefox
+npm i --save-dev @playwright/browser-webkit
 ```
 
 The terminal output would be the following:
