@@ -9,7 +9,7 @@ Best parts of jsenv tests:
   - [debugging a test file === debugging a source file](#14-executing-a-single-test)
   - switching from source files to test files is easy, it saves a lot of energy
 - Test files can be executed in [Chrome, Firefox and Safari](#32-execute-on-more-browsers)
-- [Execute tests concurrently](#34-execute-tests-concurrently)
+- [Smart parallelism](#34-parallelism)
  
 <!--
 When coding, we spend most of our time working on source files. At some point we switch from source files to test files. Suddenly things are different:
@@ -287,9 +287,10 @@ await executeTestPlan({
 });
 ``` 
 
-## 3.4 Execute tests concurrently
+## 3.4 Parallelism
 
-By default tests are executed sequentially: test waits for the previous one to start. It's possible to execute them concurrently using `concurrency` parameter.
+By default tests are executed in parallel: executions are started one after an other without waiting for the previous one to finish.  
+It's possible to configure parallelism or disable it entirely using `parallel` parameter.
 
 ```js
 import {
@@ -299,7 +300,11 @@ import {
 
 await executeTestPlan({
   rootDirectoryUrl: new URL("../", import.meta.url),
-  concurrency: true,
+  parallel: {
+    max: "50%",
+    maxCpu: "50%",
+    maxMemory: "50%",
+  },
   testPlan: {
     "./src/**/*.test.html": {
       chromium: {
@@ -314,6 +319,30 @@ await executeTestPlan({
   },
 });
 ```
+
+### 3.4.1 parallel.max
+
+Controls the maximum number of execution started in parallel.
+
+| max           | Max executions in parallel          |
+| ------------- | ----------------------------------- |
+| 1             | Only one (disable parallelism)      |
+| 5             | 5                                   |
+| 90% (default) | 90% of CPU available on the machine |
+
+### 3.4.2 parallel.maxCpu
+
+This parameter prevent an execution to be started in parallel when cpu usage is too high.  
+CPU usage means the total CPU usage of the machine, all processors combined.
+
+The default value is 90%.
+
+### 3.4.3 parallel.maxMemory
+
+This parameter prevent an execution to be started in parallel when memory usage is too high.  
+Memory usage means the total memory usage of the machine.
+
+The default value is 90%.
 
 ## 3.5 Allocated time per test
 
