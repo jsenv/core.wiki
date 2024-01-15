@@ -290,8 +290,6 @@ Code coverage can be collected while executing test files.
 
 ![file js](https://github.com/jsenv/core/assets/443639/2bc5eb1d-c041-4f03-bd19-6a3db1a24883)
 
-Read more in [K) Test coverage](<K) Test coverage>)
-
 <table>
  <tr>
   <td width="2000px" align="left" nowrap>
