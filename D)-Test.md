@@ -345,18 +345,7 @@ await executeTestPlan({
 });
 ```
 
-## 3.6 Configuring logs
-
-TODO:
-- [ ] Document logShortForCompletedExecutions: true (code example + screenshot)
-- [ ] Document logMergeForCompletedExecutions: true (code example + screenshot)
-
-## 3.7 importmap
-
-TODO:
-- [ ] Explain that importmap can be used in the HTML file to mock file during test execution
-
-## 3.8 Code coverage
+## 3.6 Code coverage
 
 Code coverage can be collected while executing test files.
 
@@ -364,7 +353,7 @@ Code coverage can be collected while executing test files.
 
 Read more in [K) Test coverage](<K) Test coverage>)
 
-## 3.9 Keep browser opened
+## 3.7 Keep browser opened
 
 During test executions browser are opened in headless mode and once all tests are executed all browsers are closed.  
 It's possible to display browser and keep them opened using `keepRunning: true`:
@@ -392,7 +381,7 @@ await executeTestPlan({
 
 In that case execution timeouts are disabled.
 
-## 3.10 Configuring runtime
+## 3.8 Configuring runtime
 
 The following code forwards custom launch options to playwright
 
