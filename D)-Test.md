@@ -381,7 +381,41 @@ const testResult = await executeTestPlan({
 reportCoverageAsHtml(testResult, new URL('./coverage/', import.meta.url));
 ```
 
-### 3.6.1 Coverage from multiple browsers
+### 3.6.1 Coverage json
+
+Coverage can be written to a json file.
+
+```js
+import {
+  executeTestPlan,
+  chromium,
+  reportCoverageAsJson
+} from "@jsenv/test";
+
+const testResult = await executeTestPlan({
+  rootDirectoryUrl: new URL("../", import.meta.url),
+  testPlan: {
+    "./src/**/*.test.html": {
+      chromium: {
+        runtime: chromium(),
+        allocatedMs: 60_000,
+      },
+    },
+  },
+  webServer: {
+    origin: "http://localhost:3456",
+    rootDirectoryUrl: new URL("../src/", import.meta.url),
+    moduleUrl: new URL("./dev.mjs", import.meta.url),
+  },
+  coverage: true,
+});
+
+reportCoverageAsJson(testResult, new URL('./coverage.json', import.meta.url));
+```
+
+This JSON file can be given to other tools, for example https://github.com/codecov/codecov-action.
+
+### 3.6.2 Coverage from multiple browsers
 
 Now let's say we want to get code coverage for the following file:
 
