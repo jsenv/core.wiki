@@ -520,7 +520,7 @@ reportCoverageAsHtml(testResult, new URL('./coverage/', import.meta.url));
 
 The resulting coverage looks as follow:
 
-![file js](https://github.com/jsenv/core/assets/443639/90c5fd38-028b-477a-8455-db52f0379bd2)
+![many js](https://github.com/jsenv/core/assets/443639/54e5ccd3-7a89-4c0c-8184-c7c644024ab7)
 
 And the following warnings in the console:
 
