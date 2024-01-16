@@ -86,7 +86,10 @@ jsenvPluginCommonJs({
 
 ## 2.2 asJsClassic
 
-When you want the behaviour of `<script>` (which is to block execution of following `<script>`) AND to write code as js module. 
+Use this plugin if: 
+
+1. you need to put your code in a classic `<script>` and not `<script type="module">`
+2. you still want the power of js modules (import, dynamic import, import.meta, ...)
 
 Conversion happens when a reference to a file uses "as_js_classic" query parameter:
 
@@ -116,8 +119,6 @@ Content of _main.js_ is transformed to be executable by a regular `<script>`:
 + console.log(document.currentScript.src);
 + console.log(foo);
 ```
-
-It allow to use features reserved to js modules (import, dynamic import, import.meta, ...) on a classic script.
 
 **Installation and configuration**
 
