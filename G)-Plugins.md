@@ -88,7 +88,7 @@ jsenvPluginCommonJs({
 
 Use this plugin if: 
 
-1. you need to put your code in a classic `<script>` and not `<script type="module">`
+1. your js must be executed by a classic `<script>` and not by `<script type="module">`
 2. you still want the power of js modules (import, dynamic import, import.meta, ...)
 
 Conversion happens when a reference to a file uses "as_js_classic" query parameter:
