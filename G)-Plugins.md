@@ -86,23 +86,9 @@ jsenvPluginCommonJs({
 
 ## 2.2 asJsClassic
 
-This plugin transform file content written in js modules into js classic:
+When you want the behaviour of `<script>` (which is to block execution of following `<script>`) AND to write code as js module. 
 
-```diff
-- import { foo } from "./foo.js";
-- console.log(import.meta.url);
-- console.log(foo);
-
-+ const foo = 42;
-+ console.log(document.currentScript.src);
-+ console.log(foo);
-```
-
-☝️ The content of _./foo.js_ was `export const foo = 42;`
-
-It allow to use import to split code in several files and dynamic import to lazy load on classic script tag.
-Conversion happens when a reference to a file uses "as_js_classic" query parameter. 
-The example below enable conversion to js classic on _main.js_:
+Conversion happens when a reference to a file uses "as_js_classic" query parameter:
 
 ```html
 <!DOCTYPE html>
@@ -118,6 +104,20 @@ The example below enable conversion to js classic on _main.js_:
   </body>
 </html>
 ```
+
+Content of _main.js_ is transformed to be executable by a regular `<script>`:
+
+```diff
+- import { foo } from "./foo.js";
+- console.log(import.meta.url);
+- console.log(foo);
+
++ const foo = 42;
++ console.log(document.currentScript.src);
++ console.log(foo);
+```
+
+It allow to use features reserved to js modules (import, dynamic import, import.meta, ...) on a classic script.
 
 **Installation and configuration**
 
