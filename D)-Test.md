@@ -324,27 +324,27 @@ await executeTestPlan({
 
 Controls the maximum number of execution started in parallel.
 
-| max            | Max executions in parallel                  |
-| -------------- | ------------------------------------------- |
-| 1              | Only one (disable parallelism)              |
-| 5              | 5                                           |
-| 100% (default) | 100% of processors available on the machine |
+| max | Max executions in parallel            |
+| --- | ------------------------------------- |
+| 1   | Only one (disable parallelism)        |
+| 5   | 5                                     |
+| 80% | 80% of cores available on the machine |
+
+The default value is 80%: For a machine with 10 processors, as long as there is less than 8 executions ongoing, remaining executions tries to start in parallel.
 
 Parallelism can also be disabled with `parallel: false` which is equivalent to `parallel: { max: 1 }`.
 
 ### 3.4.2 parallel.maxCpu
 
-This parameter prevent an execution to be started in parallel when cpu usage is too high.  
-CPU usage means the total CPU usage of the machine, all processors combined.
+This parameter prevent an execution to be started in parallel when the process cpu usage is too high.  
 
-The default value is 100%.
+The default value is 80%: As long as process cpu usage is below 80% of the total cpu available on the machine, remaining executions tries to start in parallel.
 
 ### 3.4.3 parallel.maxMemory
 
 This parameter prevent an execution to be started in parallel when memory usage is too high.  
-Memory usage means the total memory usage of the machine.
 
-The default value is 100%.
+The default value is 50%: As long as process memory usage is below 50% of the total memory available on the machine, remaining executions tries to start in parallel.
 
 ## 3.5 Allocated time per test
 
