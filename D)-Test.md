@@ -136,15 +136,16 @@ node ./scripts/test.mjs
 It will display the following output in the terminal:
 
 ```console
------------- 1 execution to run -------------
-chromium (chromium@120.0.6099.28)
----------------------------------------------
+------------ execution start -------------
+1 file matching "testPlan" in /demo/
+------------------------------------------
 
 ✔ 1/1 src/sum.test.html [0.4s]
 
------------------- summary ------------------
+------------------ execution end ---------
 1 execution: all completed
 duration: 2.1s
+------------------------------------------
 ```
 
 ## 1.4 Executing a single test
@@ -242,19 +243,18 @@ npm i --save-dev @playwright/browser-webkit
 The terminal output:
 
 ```console
------------- 3 executions to run ------------
-1 with chromium (chromium@120.0.6099.28)
-1 with firefox (firefox@119.0)
-1 with webkit (webkit@17.4)
----------------------------------------------
+------------ execution start ------------
+3 files matching "testPlan" in /demo/
+-----------------------------------------
 
 ✔ 1/3 src/sum.test.html [chromium/0.6s]
 ✔ 2/3 src/sum.test.html [firefox/0.3s]
 ✔ 3/3 src/sum.test.html [webkit/0.6s]
 
------------------- summary ------------------
+------------- execution end -------------
 3 executions: all completed
 duration: 4.1s
+-----------------------------------------
 ```
 
 ## 3.3 Isolated environment
