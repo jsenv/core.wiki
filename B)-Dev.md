@@ -152,7 +152,7 @@ project/
   </tr>
 </table>
 
-The file served at `/` can be configured with `sourceMainFilePath`:
+The file can be configured with `sourceMainFilePath`:
 
 ```js
 import { startDevServer } from "@jsenv/core";
