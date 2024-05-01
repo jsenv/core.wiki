@@ -9,7 +9,8 @@ project/       -> root directory
   package.json  
 ```
 
-Please note it's an example: jsenv impose zero constraints on your project structure.
+Please note it's an example: jsenv impose zero constraints on your project structure.  
+It works with directory containing multiples packages enabled by [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces) for example.
 
 With a few files it gives the following result:
 
