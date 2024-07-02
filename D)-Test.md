@@ -73,8 +73,8 @@ _src/sum.test.html_
       import { sum } from "./sum.js";
 
       const actual = sum(1, 2);
-      const expected = 3;
-      if (actual !== expected) {
+      const expect = 3;
+      if (actual !== expect) {
         throw new Error(`sum(1,2) should return 3, got ${actual}`);
       }
     </script>
@@ -173,7 +173,7 @@ Debugging test execution can be done using browser dev tools:
 
 # 2. Assertions
 
-To have a basic example, the part of the code comparing `actual` and `expected` was done without an assertion library.  
+To have a basic example, the part of the code comparing `actual` and `expect` was done without an assertion library.  
 In pratice a test would likely use one. The diff below shows how the assertion can be written using [@jsenv/assert](https://github.com/jsenv/core/tree/main/packages/independent/assert). Note that any other assertion library would work.
 
 ```diff
@@ -181,11 +181,11 @@ In pratice a test would likely use one. The diff below shows how the assertion c
 import { sum } from "./sum.js";
 
 const actual = sum(1, 2);
-const expected = 3;
-- if (actual !== expected) {
+const expect = 3;
+- if (actual !== expect) {
 -   throw new Error(`sum(1,2) should return 3, got ${actual}`);
 - }
-+ assert({ actual, expected });
++ assert({ actual, expect });
 ```
 
 # 3. Features
