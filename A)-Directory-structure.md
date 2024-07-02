@@ -1,4 +1,4 @@
-This page shows how directory and files can be organized while using jsenv.  
+This page shows how directory and files can be organized while using jsenv.
 A few key directories and files are introduced like "source files" and "build files":
 
 ```console
@@ -9,8 +9,7 @@ project/       -> root directory
   package.json  
 ```
 
-Please note it's an example: jsenv impose zero constraints on your project structure.  
-It works with directory containing multiples packages enabled by [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces) for example.
+Note that jsenv impose zero constraints on your project structure. Jsenv is compatible with any structure and understand multiples packages enabled by [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces).
 
 With a few files it gives the following result:
 
