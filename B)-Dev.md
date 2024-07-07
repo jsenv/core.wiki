@@ -219,7 +219,7 @@ The following HTML was used to produce the error (it tries to load _main.js_ but
 </html>
 ```
 
-Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/942eea0c9bb6d531e85f22256f8b787ad5036a7a/tests/dev_server/errors/sceenshots) for more examples.
+Check [tests/dev_server/errors/screenshots/](https://github.com/jsenv/core/tree/508cb090da57a9e2a7832a9ce793b244dd48029e/tests/dev_server/errors/snapshots/sceenshots) for more examples.
 
 Error overlay can be disabled as follow:
 
