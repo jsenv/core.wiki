@@ -27,7 +27,7 @@ This page showcases code using recent features. Keep in mind that when a feature
 
 - script type module
 - worker type module
-- import assertions
+- import attributes
 - document.adoptedStylesheets
 
 # 2. HTML
@@ -112,26 +112,26 @@ body {
 ```
 
 > **Note**  
-> "@import" cannot be used with [4.1 CSS import assertion](#41-css-import-assertion) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed<sup>↗</sup>
+> "@import" cannot be used with [4.1 CSS import](#41-css-import) as explained in https://web.dev/css-module-scripts/#@import-rules-not-yet-allowed<sup>↗</sup>
 
 # 4. JS module
 
 Js module refers to js executed in a context where is has access to `import` and `import.meta`.  
 In these files the following is recognized:
 
-## 4.1 CSS import assertion
+## 4.1 CSS import
 
 ```js
-import sheet from "./style.css" assert { type: "css" };
+import sheet from "./style.css" with { type: "css" };
 
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 ```
 
-And the dynamic import counterpart
+And the dynamic import equivalent
 
 ```js
 const sheet = await import("./style.css", {
-  assert: { type: "css" },
+  with: { type: "css" },
 });
 
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
@@ -199,32 +199,32 @@ Here again `import.meta.resolve` can be used
 +   import.meta.resolve("/worker.js");
 ```
 
-## 4.5 JSON import assertion
+## 4.5 JSON import
 
 ```js
-import data from "./data.json" assert { type: "json" };
+import data from "./data.json" with { type: "json" };
 
 console.log(data);
 ```
 
-And the dynamic import counterpart
+And the dynamic import equivalent
 
 ```js
 const jsonModule = await import("./data.json", {
-  assert: { type: "json" },
+  with: { type: "json" },
 });
 
 console.log(jsonModule.default);
 ```
 
-## 4.6 Text import assertion
+## 4.6 Text import
 
 Gives the textual content of a file within a js module.
 
 **not standard**: Jsenv support this but it's not part of web standards.
 
 ```js
-import text from "./data.txt" assert { type: "text" };
+import text from "./data.txt" with { type: "text" };
 
 console.log(text);
 ```
