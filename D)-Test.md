@@ -135,18 +135,7 @@ node ./scripts/test.mjs
 
 It will display the following output in the terminal:
 
-```console
------------- execution start -------------
-1 file matching "testPlan" in /demo/
-------------------------------------------
-
-✔ 1/1 src/sum.test.html [0.4s]
-
------------------- execution end ---------
-1 execution: all completed
-duration: 2.1s
-------------------------------------------
-```
+![test](https://github.com/jsenv/core/assets/443639/1edc3d51-9c73-4ed0-bd6d-2437858aa13e)
 
 ## 1.4 Executing a single test
 
@@ -242,20 +231,8 @@ npm i --save-dev @playwright/browser-webkit
 
 The terminal output:
 
-```console
------------- execution start ------------
-3 files matching "testPlan" in /demo/
------------------------------------------
+![test_more](https://github.com/jsenv/core/assets/443639/32c825c3-da89-42db-bcad-d58351a79b4c)
 
-✔ 1/3 src/sum.test.html [chromium/0.6s]
-✔ 2/3 src/sum.test.html [firefox/0.3s]
-✔ 3/3 src/sum.test.html [webkit/0.6s]
-
-------------- execution end -------------
-3 executions: all completed
-duration: 4.1s
------------------------------------------
-```
 
 ## 3.3 Isolated environment
 
