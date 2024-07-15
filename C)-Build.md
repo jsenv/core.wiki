@@ -66,15 +66,8 @@ node ./scripts/build.mjs
 
 It will display the following output in the terminal:
 
-```console
-build "./index.html"
-✔ generate source graph (done in 0.01 second)
-✔ generate build graph (done in 0.004 second)
-✔ inject version in urls (done in 0.003 second)
---- build files ---  
-- html : 1 (173 B / 100 %)
-- total: 1 (173 B / 100 %)
-```
+![build](https://github.com/user-attachments/assets/be0acaf4-6607-4b68-9602-4a78c0145713)
+
 
 # 2. Features
 
