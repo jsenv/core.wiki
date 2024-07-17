@@ -44,9 +44,7 @@ Use this plugin if:
 
 1. you want to import code written in commonJS format
 
-This plugins transforms file content written in commonjs into js modules.
-
-Content is transformed to be importable:
+This plugin transforms file content written in commonjs into js modules so it can be imported:
 
 ```diff
 - require("./file.js");
