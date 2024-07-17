@@ -40,14 +40,20 @@ See [2. Transversal plugins](#2-transversal-plugins), [3. Dev plugins](#3-dev-pl
 
 ## 2.1 commonjs 
 
-This plugins transforms file content written in commonjs into js modules:
+Use this plugin if: 
+
+1. you want to import code written in commonJS format
+
+This plugins transforms file content written in commonjs into js modules.
+
+Content is transformed to be importable:
 
 ```diff
 - require("./file.js");
 - module.exports.answer = 42;
 - console.log(process.env.NODE_ENV);
 
-+ import("./file.js");
++ import "./file.js";
 + export const answer = 42;
 + console.log("development"); // would be "production" after build
 ```
