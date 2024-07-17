@@ -1,5 +1,7 @@
 # 1. Node ESM resolution
 
+Jsenv implements Node ESM resolution on js imports.  
+
 Without node esm resolution, the following code would throw when executed in a browser:
 
 ```js
