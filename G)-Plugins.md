@@ -232,7 +232,9 @@ import { jsenvPluginExplorer } from "@jsenv/plugin-explorer";
 await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
-    jsenvPluginExplorer({ pathname: "/explore" }),
+    jsenvPluginExplorer({
+      pathname: "/explore",
+    }),
   ],
 });
 ```
@@ -246,6 +248,7 @@ await startDevServer({
   sourceDirectoryUrl: new URL("../src/", import.meta.url),
   plugins: [
     jsenvPluginExplorer({
+      pathname: "/explore",
       groups: {
         "main files": {
           "./**/*.html": true,
@@ -287,7 +290,7 @@ The toolbar is composed as follows:
 
 | Component           | Description                                                           |
 | ------------------- | --------------------------------------------------------------------- |
-| Index button        | Link to the index page                                                |
+| Index button        | Link to the explorer/index page                                       |
 | Execution indicator | Displays state of this HTML page execution                            |
 | Server indicator    | Displays state of connection with jsenv dev server                    |
 | Settings button     | Button to open toolbar settings                                       |
