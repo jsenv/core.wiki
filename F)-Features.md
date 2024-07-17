@@ -14,7 +14,15 @@ To be compatible with browsers, "amazing-package" is resolved and transformed in
 import "/node_modules/amazing-package/index.js";
 ```
 
-During dev import inside node modules are versioned using `"version"` found in their _package.json_:
+See some of the features provided by Node ESM resolution:
+
+- [Self referencing a package using its name](https://nodejs.org/docs/latest-v18.x/api/packages.html#self-referencing-a-package-using-its-name)<sup>↗</sup>
+- [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
+- [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
+
+## 1.1 Node module files during dev
+
+During dev import inside node modules are versioned by their _package.json_ `"version"` field:
 
 ```js
 import "/node_modules/amazing-package/index.js?v=1.0.0";
@@ -22,8 +30,10 @@ import "/node_modules/amazing-package/index.js?v=1.0.0";
 
 ☝️ Here _amazing-package/package.json_ contains `"version": "1.0.0"`
 
-It allows to put node modules files into the browser cache according to the version found in its _package.json_. The cache duration is 1 year. A nice bonus: the version of the package being used is easy to spot.
+It allows to put node modules files into the browser cache. The cache duration is **1 year**.  
+A nice bonus: the version of the package is easy to spot.
 
+<!--
 It is possible to control in which files node esm resolution applies, code below would enable it inside HTML and CSS:
 
 ```diff
@@ -51,19 +61,14 @@ await build({
 + },
 });
 ```
-
-Note that the whole Node ESM resolution is implemented so the following can also be used:
-
-- [Self referencing a package using its name](https://nodejs.org/docs/latest-v18.x/api/packages.html#self-referencing-a-package-using-its-name)<sup>↗</sup>
-- [Subpath exports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-exports)<sup>↗</sup>
-- [Subpath imports](https://nodejs.org/docs/latest-v18.x/api/packages.html#subpath-imports)<sup>↗</sup>
+-->
 
 # 2. Magic extensions
 
 > **Warning**
 > Magic extensions are fading away from the JavaScript ecosystem, it's recommended to avoid them. However many packages are still relying on this behaviour.
 
-Jsenv implements file magic extensions inside js modules.  
+Jsenv implements file magic extensions on js imports.  
 Without it the code below would throw 404 in a browser (assuming there is no "file" but "file.js")
 
 ```js
@@ -179,7 +184,9 @@ It's possible to put injection logic into a single function:
 export const getInjections = () => {
   return {
     "./main.js": (urlInfo) => {
-      return { __ENV__: urlInfo.context.dev ? "dev" : "build" };
+      return {
+        __ENV__: urlInfo.context.dev ? "dev" : "build"
+      };
     },
   };
 };
@@ -210,7 +217,7 @@ And the function can be async:
 ```js
 export const getInjections = () => {
   return {
-    "./main.js": async (urlInfo) => {
+    "./main.js": async () => {
       const value = await Promise.resolve("toto");
       return { __ENV__: value };
     },
@@ -279,8 +286,6 @@ Inlining can also be used to inline code written as js module:
   </body>
 </html>
 ```
-
-
 
 Read more about `as_js_classic` query parameter in [G) Plugins#asJsClassic](G\)-Plugins#22-asjsclassic)
 
